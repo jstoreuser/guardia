@@ -1,0 +1,1082 @@
+{
+  "_nota": "Mapa de realce por sospecha para el motivo dolor epigástrico, por la sospecha en general y no por este paciente. Cada item cita el apunte local (materiais/5 ano/...); linea es la del HTML crudo. Lo que no tuvo cita local quedó fuera.",
+  "motivo": "dolor epigástrico",
+  "sospechas": [
+    {
+      "id": "reflujo",
+      "label": "Reflujo o gastritis",
+      "items": [
+        {
+          "id": "como",
+          "tipo": "pregunta",
+          "por": "Quemazón que nace en el epigastrio: la pirosis.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/boca-esofago-reflujo-acalasia-esofagitis.html",
+            "linea": 2158,
+            "cita": "sensación incómoda de quemazón detrás del esternón que nace en el epigastrio"
+          }
+        },
+        {
+          "id": "irradia",
+          "tipo": "pregunta",
+          "por": "La pirosis puede irradiarse al cuello.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/boca-esofago-reflujo-acalasia-esofagitis.html",
+            "linea": 2158,
+            "cita": "puede irradiarse al cuello"
+          }
+        },
+        {
+          "id": "comida",
+          "tipo": "pregunta",
+          "por": "Aparece dentro de la hora de la ingestión.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/boca-esofago-reflujo-acalasia-esofagitis.html",
+            "linea": 2159,
+            "cita": "aparece dentro de los 60 minutos de la ingestión"
+          }
+        },
+        {
+          "id": "empeora",
+          "tipo": "pregunta",
+          "por": "Empeora con el ejercicio y acostado.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/boca-esofago-reflujo-acalasia-esofagitis.html",
+            "linea": 2159,
+            "cita": "durante el ejercicio y en decúbito dorsal"
+          }
+        },
+        {
+          "id": "calma",
+          "tipo": "pregunta",
+          "por": "Se alivia con agua o un antiácido.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/boca-esofago-reflujo-acalasia-esofagitis.html",
+            "linea": 2160,
+            "cita": "se alivia con agua o un antiácido"
+          }
+        },
+        {
+          "id": "antes",
+          "tipo": "pregunta",
+          "por": "En la úlcera el dolor viene en episodios de días a semanas, con períodos sin síntomas.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/ulcera-helicobacter-cancer-gastrico-gist.html",
+            "linea": 906,
+            "cita": "a veces en episodios de días a semanas separados por períodos sin síntomas"
+          }
+        },
+        {
+          "id": "materia",
+          "tipo": "pregunta",
+          "por": "Melena o hematemesis delatan la úlcera o la gastritis erosiva sangrante.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/ulcera-helicobacter-cancer-gastrico-gist.html",
+            "linea": 1494,
+            "cita": "La hemorragia digestiva alta se reconoce por hematemesis o melena"
+          }
+        },
+        {
+          "id": "medicacion",
+          "tipo": "pregunta",
+          "por": "Los AINE son un fármaco clave a investigar.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/vomitos-antiemeticos-gastritis-dispepsia.html",
+            "linea": 1067,
+            "cita": "la ingesta de fármacos (sobre todo AINE)"
+          }
+        },
+        {
+          "id": "fuma",
+          "tipo": "pregunta",
+          "por": "El cigarrillo prolonga la eliminación del ácido.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/boca-esofago-reflujo-acalasia-esofagitis.html",
+            "linea": 2240,
+            "cita": "dejar el alcohol y el cigarrillo"
+          }
+        },
+        {
+          "id": "alcohol",
+          "tipo": "pregunta",
+          "por": "El alcohol favorece el reflujo.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/boca-esofago-reflujo-acalasia-esofagitis.html",
+            "linea": 2240,
+            "cita": "dejar el alcohol y el cigarrillo"
+          }
+        },
+        {
+          "id": "ex_abdomen",
+          "tipo": "examen",
+          "por": "En la úlcera puede haber molestia a la palpación epigástrica.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/ulcera-helicobacter-cancer-gastrico-gist.html",
+            "linea": 906,
+            "cita": "con alguna molestia a la palpación epigástrica"
+          }
+        },
+        {
+          "id": "omeprazol",
+          "tipo": "medicacion",
+          "por": "Inhibidor de la bomba de protones: tratamiento de la úlcera y del reflujo persistente.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/ulcera-helicobacter-cancer-gastrico-gist.html",
+            "linea": 1186,
+            "cita": "inhibidor de la bomba de protones (omeprazol 40 mg por día)"
+          }
+        },
+        {
+          "id": "antiacido",
+          "tipo": "medicacion",
+          "por": "Primer escalón del reflujo leve o esporádico.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/boca-esofago-reflujo-acalasia-esofagitis.html",
+            "linea": 2249,
+            "cita": "Antiácidos: hidróxido de aluminio y magnesio"
+          }
+        }
+      ]
+    },
+    {
+      "id": "biliar",
+      "label": "Cólico biliar",
+      "items": [
+        {
+          "id": "comida",
+          "tipo": "pregunta",
+          "por": "Es típico el antecedente de una comida con fritos o grasas.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1185,
+            "cita": "Es típico el antecedente de una comida con fritos o grasas y el comienzo nocturno o posprandial"
+          }
+        },
+        {
+          "id": "cuando",
+          "tipo": "pregunta",
+          "por": "El comienzo es nocturno o posprandial.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1185,
+            "cita": "el comienzo nocturno o posprandial"
+          }
+        },
+        {
+          "id": "donde",
+          "tipo": "pregunta",
+          "por": "Dolor en hipocondrio derecho o epigastrio, de comienzo brusco.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1188,
+            "cita": "Dolor en hipocondrio derecho o epigastrio, de comienzo brusco, que dura de 1 a 4"
+          }
+        },
+        {
+          "id": "irradia",
+          "tipo": "pregunta",
+          "por": "Puede irradiar a la región subescapular y al hombro derecho.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1189,
+            "cita": "a la región lumbar o subescapular derecha y al hombro derecho"
+          }
+        },
+        {
+          "id": "como",
+          "tipo": "pregunta",
+          "por": "Es un dolor constante que sube, hace meseta y baja de a poco.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1192,
+            "cita": "es un dolor constante que aumenta, alcanza una meseta y desciende gradualmente"
+          }
+        },
+        {
+          "id": "nauseas",
+          "tipo": "pregunta",
+          "por": "Náuseas y vómitos acompañan al cólico.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1194,
+            "cita": "Náuseas y vómitos"
+          }
+        },
+        {
+          "id": "fiebre",
+          "tipo": "pregunta",
+          "por": "El cólico cursa sin fiebre; con fiebre ya se piensa en colecistitis.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1198,
+            "cita": "Sin fiebre"
+          }
+        },
+        {
+          "id": "calma",
+          "tipo": "pregunta",
+          "por": "El cólico calma con antiespasmódicos; la colecistitis no.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1301,
+            "cita": "Dolor 1 a 4 horas; calma con antiespasmódicos"
+          }
+        },
+        {
+          "id": "ex_murphy",
+          "tipo": "examen",
+          "por": "Murphy positivo: el dolor corta la inspiración bajo el reborde costal derecho.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1195,
+            "cita": "Signo de Murphy positivo"
+          }
+        },
+        {
+          "id": "ex_abdomen",
+          "tipo": "examen",
+          "por": "En un tercio se palpa la vesícula distendida y dolorosa.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1321,
+            "cita": "En un tercio de los pacientes se palpa la vesícula distendida, dolorosa"
+          }
+        },
+        {
+          "id": "ex_piel",
+          "tipo": "examen",
+          "por": "La ictericia es rara en la colecistitis; si está, pensar en vía biliar.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1321,
+            "cita": "Solo el 5 % tiene ictericia"
+          }
+        },
+        {
+          "id": "eco_abdomen",
+          "tipo": "estudio",
+          "por": "Ecografía de inmediato para ver el cálculo impactado.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1216,
+            "cita": "ecografía de inmediato, para ver si hay un cálculo impactado en el bacinete o en la ampolla de Vater"
+          }
+        },
+        {
+          "id": "hemograma",
+          "tipo": "estudio",
+          "por": "Leucocitosis con neutrofilia habla de colecistitis y no de cólico simple.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1340,
+            "cita": "el 75 % tiene leucocitosis con neutrofilia"
+          }
+        },
+        {
+          "id": "hepatograma",
+          "tipo": "estudio",
+          "por": "Transaminasas y fosfatasa alcalina pueden subir; la bilirrubina sugiere cálculo en el colédoco.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1340,
+            "cita": "El 40 % tiene un ligero aumento de las transaminasas y el 15 % una fosfatasa alcalina elevada"
+          }
+        },
+        {
+          "id": "amilasa",
+          "tipo": "estudio",
+          "por": "Amilasa y lipasa separan la pancreatitis, que es un diferencial.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1420,
+            "cita": "Pancreatitis aguda Amilasa y lipasa elevadas"
+          }
+        },
+        {
+          "id": "hioscina",
+          "tipo": "medicacion",
+          "por": "Anticolinérgico derivado de la atropina para el dolor del cólico.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1212,
+            "cita": "anticolinérgicos derivados de la atropina para el dolor"
+          }
+        },
+        {
+          "id": "metoclopramida",
+          "tipo": "medicacion",
+          "por": "Se da por vía intravenosa si hay vómitos.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1214,
+            "cita": "sonda nasogástrica si hay vómitos intensos, y metoclopramida intravenosa"
+          }
+        },
+        {
+          "id": "via",
+          "tipo": "medicacion",
+          "por": "Vía intravenosa con plan de hidratación.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1210,
+            "cita": "vía intravenosa con plan de hidratación, de por lo menos 2,5 litros"
+          }
+        },
+        {
+          "id": "fisiologica",
+          "tipo": "medicacion",
+          "por": "Hidratación amplia con solución fisiológica.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1446,
+            "cita": "plan de hidratación amplio, de 2,5 a 3 litros, con solución fisiológica"
+          }
+        },
+        {
+          "id": "ceftriaxona",
+          "tipo": "medicacion",
+          "por": "En la colecistitis hay que dar antibiótico que cubra gramnegativos.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1461,
+            "cita": "Primera opción, ceftriaxona 1 g cada 12 h"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sca",
+      "label": "Síndrome coronario agudo",
+      "items": [
+        {
+          "id": "irradia",
+          "tipo": "pregunta",
+          "por": "El angor típico se va al brazo izquierdo y al cuello; la mandíbula entra en ese mismo patrón.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+            "linea": 966,
+            "cita": "opresivo, al brazo izquierdo y al cuello"
+          }
+        },
+        {
+          "id": "como_aprieta",
+          "tipo": "pregunta",
+          "por": "Un dolor que aprieta y que no cambia con la respiración es el carácter del angor, no el de la acidez.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+            "linea": 1797,
+            "cita": "el angor es opresivo y no cambia con la respiración ni la posición"
+          }
+        },
+        {
+          "id": "sudor",
+          "tipo": "pregunta",
+          "por": "La sudoración acompaña al dolor coronario.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+            "linea": 967,
+            "cita": "con sudoración, náuseas, vómitos, disnea o síncope"
+          }
+        },
+        {
+          "id": "nauseas",
+          "tipo": "pregunta",
+          "por": "Náuseas y vómitos son parte del cortejo del infarto, sobre todo el inferior.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+            "linea": 967,
+            "cita": "con sudoración, náuseas, vómitos, disnea o síncope"
+          }
+        },
+        {
+          "id": "aire",
+          "tipo": "pregunta",
+          "por": "La disnea acompaña al angor y a veces lo reemplaza.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+            "linea": 967,
+            "cita": "con sudoración, náuseas, vómitos, disnea o síncope"
+          }
+        },
+        {
+          "id": "que_hacia",
+          "tipo": "pregunta",
+          "por": "El dolor que empieza en reposo, sin esfuerzo, es un criterio de angor inestable.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+            "linea": 894,
+            "cita": "Todo episodio anginoso en reposo."
+          }
+        },
+        {
+          "id": "antes",
+          "tipo": "pregunta",
+          "por": "El angor estable aparece siempre con el mismo esfuerzo y cede con el reposo; el que cambia ya es inestable.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/angor-factores-riesgo.html",
+            "linea": 1331,
+            "cita": "aparece siempre con el mismo esfuerzo, dura de 3 a 10 minutos y cede con el reposo o el nitrato"
+          }
+        },
+        {
+          "id": "antes_cuando",
+          "tipo": "pregunta",
+          "por": "Un angor de menos de 3 meses en alguien antes asintomático es angina inestable.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+            "linea": 895,
+            "cita": "La angina de reciente comienzo, en los últimos 3 meses, en un paciente antes asintomático"
+          }
+        },
+        {
+          "id": "familia",
+          "tipo": "pregunta",
+          "por": "El antecedente familiar cardiovascular es un factor de riesgo coronario.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/angor-factores-riesgo.html",
+            "linea": 930,
+            "cita": "las dislipidemias y los antecedentes familiares de enfermedad cardiovascular"
+          }
+        },
+        {
+          "id": "presion",
+          "tipo": "pregunta",
+          "por": "La hipertensión es el principal factor de riesgo coronario.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/angor-factores-riesgo.html",
+            "linea": 937,
+            "cita": "El principal factor de riesgo: 1 de cada 4 eventos coronarios"
+          }
+        },
+        {
+          "id": "fuma",
+          "tipo": "pregunta",
+          "por": "El tabaquismo es un factor de riesgo coronario mayor.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/angor-factores-riesgo.html",
+            "linea": 941,
+            "cita": "Triplica la mortalidad coronaria"
+          }
+        },
+        {
+          "id": "azucar",
+          "tipo": "pregunta",
+          "por": "La diabetes es factor de riesgo y además puede borrar el dolor.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/angor-factores-riesgo.html",
+            "linea": 945,
+            "cita": "1 de cada 4 infartados es diabético"
+          }
+        },
+        {
+          "id": "ex_cor",
+          "tipo": "examen",
+          "por": "Durante el dolor puede haber galope de tercer o cuarto ruido.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/angor-factores-riesgo.html",
+            "linea": 1705,
+            "cita": "galope de tercer o cuarto ruido, que desaparece con el angor"
+          }
+        },
+        {
+          "id": "ex_yugular",
+          "tipo": "examen",
+          "por": "Yugulares ingurgitadas con pulmones claros e hipotensión sugieren infarto del ventrículo derecho.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+            "linea": 1895,
+            "cita": "pero con ingurgitación yugular marcada"
+          }
+        },
+        {
+          "id": "ecg",
+          "tipo": "estudio",
+          "por": "Es el primer estudio de todo dolor epigástrico sospechoso: ECG inmediato y repetido.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+            "linea": 983,
+            "cita": "ECG de 12 derivaciones inmediato, repetido cada 30 minutos las primeras 3 horas"
+          }
+        },
+        {
+          "id": "troponina",
+          "tipo": "estudio",
+          "por": "La troponina al ingreso y repetida confirma o descarta la necrosis.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+            "linea": 984,
+            "cita": "Troponina al ingreso y a las 3 h, y luego cada 8 h"
+          }
+        },
+        {
+          "id": "derechas",
+          "tipo": "estudio",
+          "por": "En un infarto inferior hay que buscar el compromiso del ventrículo derecho.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+            "linea": 1242,
+            "cita": "en todo infarto inferior se hacen las precordiales derechas V1R a V4R"
+          }
+        },
+        {
+          "id": "hemograma",
+          "tipo": "estudio",
+          "por": "El hemograma con plaquetas hace parte del laboratorio inicial del síndrome coronario.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+            "linea": 986,
+            "cita": "con plaquetas; ionograma, calcio y magnesio; gases en sangre"
+          }
+        },
+        {
+          "id": "ionograma",
+          "tipo": "estudio",
+          "por": "Ionograma, calcio y magnesio forman parte del laboratorio inicial.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+            "linea": 986,
+            "cita": "con plaquetas; ionograma, calcio y magnesio; gases en sangre"
+          }
+        },
+        {
+          "id": "coagulograma",
+          "tipo": "estudio",
+          "por": "El KPTT guía la heparina que se indica desde el ingreso.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+            "linea": 1027,
+            "cita": "para mantener el KPTT entre 50 y 70 segundos"
+          }
+        },
+        {
+          "id": "aas",
+          "tipo": "medicacion",
+          "por": "Aspirina masticada: primera medida antiagregante en la fase aguda.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+            "linea": 1298,
+            "cita": "Aspirina 150 a 300 mg masticada"
+          }
+        },
+        {
+          "id": "clopidogrel",
+          "tipo": "medicacion",
+          "por": "Se asocia a la aspirina con una carga de 300 mg.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+            "linea": 1026,
+            "cita": "Clopidogrel junto con la aspirina: 300 mg de carga"
+          }
+        },
+        {
+          "id": "heparina",
+          "tipo": "medicacion",
+          "por": "Se indica desde el ingreso para que no termine en una oclusión total.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+            "linea": 1027,
+            "cita": "Heparina desde el ingreso, para que la activación de la coagulación no termine en una oclusión total"
+          }
+        },
+        {
+          "id": "nitroglicerina",
+          "tipo": "medicacion",
+          "por": "Nitroglicerina endovenosa si la presión es normal.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+            "linea": 1028,
+            "cita": "Nitroglicerina endovenosa con microgotero, si la presión es normal"
+          }
+        },
+        {
+          "id": "atenolol",
+          "tipo": "medicacion",
+          "por": "El betabloqueante baja la frecuencia y el consumo de oxígeno.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+            "linea": 1029,
+            "cita": "Betabloqueante para llevar la frecuencia a 65 por minuto y bajar el consumo de oxígeno"
+          }
+        },
+        {
+          "id": "morfina",
+          "tipo": "medicacion",
+          "por": "Se reserva para el dolor insoportable.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+            "linea": 1302,
+            "cita": "Si se usa morfina, 5 a 10 mg endovenosa"
+          }
+        },
+        {
+          "id": "oxigeno",
+          "tipo": "medicacion",
+          "por": "Solo si la saturación es baja.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+            "linea": 1022,
+            "cita": "Oxígeno solo si la saturación es menor del 90 %"
+          }
+        },
+        {
+          "id": "monitor",
+          "tipo": "medicacion",
+          "por": "El monitoreo es la primera de las nueve medidas del síndrome coronario.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+            "linea": 1013,
+            "cita": "monitoreo, oxígeno si hace falta, aspirina, clopidogrel, heparina, nitroglicerina"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aorta",
+      "label": "Disección de aorta",
+      "items": [
+        {
+          "id": "irradia",
+          "tipo": "pregunta",
+          "por": "El dolor de la disección se irradia a la espalda.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/emergencia-hipertensiva-aorta-tumores.html",
+            "linea": 1254,
+            "cita": "El dolor es desgarrante, lacerante, anterior y posterior, y se irradia a la espalda"
+          }
+        },
+        {
+          "id": "como",
+          "tipo": "pregunta",
+          "por": "Un dolor desgarrante y no opresivo orienta a disección.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/emergencia-hipertensiva-aorta-tumores.html",
+            "linea": 1254,
+            "cita": "El dolor es desgarrante, lacerante, anterior y posterior"
+          }
+        },
+        {
+          "id": "presion",
+          "tipo": "pregunta",
+          "por": "La disección suele llegar con presión normal o alta.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/emergencia-hipertensiva-aorta-tumores.html",
+            "linea": 1286,
+            "cita": "y un paciente que llega hipertenso"
+          }
+        },
+        {
+          "id": "sudor",
+          "tipo": "pregunta",
+          "por": "Puede estar pálido y sudoroso como en un shock, pero con la presión normal o alta.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/emergencia-hipertensiva-aorta-tumores.html",
+            "linea": 1257,
+            "cita": "pálido y sudoroso como en shock, pero con la presión normal o alta"
+          }
+        },
+        {
+          "id": "desmayo",
+          "tipo": "pregunta",
+          "por": "El síncope aparece si la disección toma los troncos supraaórticos.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/emergencia-hipertensiva-aorta-tumores.html",
+            "linea": 1264,
+            "cita": "Síncope o ACV si toma los troncos supraaórticos"
+          }
+        },
+        {
+          "id": "ex_pulsos",
+          "tipo": "examen",
+          "por": "Diferencia de pulso o de presión entre los brazos: signo de disección.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/emergencia-hipertensiva-aorta-tumores.html",
+            "linea": 1260,
+            "cita": "Diferencia de pulso y de presión entre los brazos"
+          }
+        },
+        {
+          "id": "ex_cor",
+          "tipo": "examen",
+          "por": "El soplo de insuficiencia aórtica aparece en la mitad de las disecciones proximales.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/emergencia-hipertensiva-aorta-tumores.html",
+            "linea": 1262,
+            "cita": "Soplo de insuficiencia aórtica en la mitad de las proximales"
+          }
+        },
+        {
+          "id": "ex_piel",
+          "tipo": "examen",
+          "por": "Palidez y sudor como en un shock con presión conservada.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/emergencia-hipertensiva-aorta-tumores.html",
+            "linea": 1257,
+            "cita": "pálido y sudoroso como en shock"
+          }
+        },
+        {
+          "id": "ecg",
+          "tipo": "estudio",
+          "por": "Descarta el infarto, aunque la disección puede tapar una coronaria.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/emergencia-hipertensiva-aorta-tumores.html",
+            "linea": 1298,
+            "cita": "Descartan el infarto; recordar que la disección puede tapar una coronaria"
+          }
+        },
+        {
+          "id": "troponina",
+          "tipo": "estudio",
+          "por": "Las enzimas ayudan a separar el infarto de la disección.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/emergencia-hipertensiva-aorta-tumores.html",
+            "linea": 1298,
+            "cita": "Electrocardiograma y enzimas Descartan el infarto"
+          }
+        },
+        {
+          "id": "rx_torax",
+          "tipo": "estudio",
+          "por": "Puede mostrar ensanchamiento de la silueta aórtica; normal no la descarta.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/emergencia-hipertensiva-aorta-tumores.html",
+            "linea": 1297,
+            "cita": "Ensanchamiento de la silueta aórtica en el 81 a 90 %"
+          }
+        },
+        {
+          "id": "dimero",
+          "tipo": "estudio",
+          "por": "Con baja probabilidad clínica, un valor menor de 500 ng/ml hace improbable la disección.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/emergencia-hipertensiva-aorta-tumores.html",
+            "linea": 1299,
+            "cita": "un valor menor de 500 ng/ml hace improbable la disección"
+          }
+        },
+        {
+          "id": "atenolol",
+          "tipo": "medicacion",
+          "por": "Betabloqueante intravenoso primero: baja la frecuencia y la fuerza del impulso sistólico.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/emergencia-hipertensiva-aorta-tumores.html",
+            "linea": 1318,
+            "cita": "atenolol o esmolol, también propranolol o labetalol"
+          }
+        },
+        {
+          "id": "monitor",
+          "tipo": "medicacion",
+          "por": "Se pide monitoreo del ritmo y de la diuresis.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/emergencia-hipertensiva-aorta-tumores.html",
+            "linea": 1317,
+            "cita": "monitoreo del ritmo y la diuresis, vía venosa"
+          }
+        },
+        {
+          "id": "via",
+          "tipo": "medicacion",
+          "por": "Vía venosa desde el inicio del tratamiento de la sospecha.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/emergencia-hipertensiva-aorta-tumores.html",
+            "linea": 1317,
+            "cita": "monitoreo del ritmo y la diuresis, vía venosa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pancreas",
+      "label": "Pancreatitis",
+      "items": [
+        {
+          "id": "comida",
+          "tipo": "pregunta",
+          "por": "Suele venir después de una comilona.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1642,
+            "cita": "El paciente típico viene después de una gran comilona, con ingesta excesiva de alcohol y de comida esa noche"
+          }
+        },
+        {
+          "id": "alcohol",
+          "tipo": "pregunta",
+          "por": "La ingesta excesiva de alcohol esa noche es un desencadenante típico.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1642,
+            "cita": "con ingesta excesiva de alcohol y de comida esa noche"
+          }
+        },
+        {
+          "id": "donde",
+          "tipo": "pregunta",
+          "por": "Dolor epigástrico muy intenso.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1646,
+            "cita": "Dolor epigástrico muy intenso, que irradia a ambos hipocondrios"
+          }
+        },
+        {
+          "id": "irradia",
+          "tipo": "pregunta",
+          "por": "Irradia a ambos hipocondrios, en cinturón, y a veces al dorso.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1646,
+            "cita": "que irradia a ambos hipocondrios"
+          }
+        },
+        {
+          "id": "nauseas",
+          "tipo": "pregunta",
+          "por": "Náuseas y vómitos casi como regla, en general biliosos.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1649,
+            "cita": "casi la regla, en general biliosos"
+          }
+        },
+        {
+          "id": "fiebre",
+          "tipo": "pregunta",
+          "por": "Puede haber fiebre o febrícula y taquicardia.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1650,
+            "cita": "Fiebre o febrícula y taquicardia"
+          }
+        },
+        {
+          "id": "desmayo",
+          "tipo": "pregunta",
+          "por": "El líquido secuestrado en el páncreas lleva a hipotensión ortostática y shock.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1652,
+            "cita": "con tendencia a la hipotensión ortostática y al shock"
+          }
+        },
+        {
+          "id": "medicacion",
+          "tipo": "pregunta",
+          "por": "Puede aparecer tras la administración de una droga.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1643,
+            "cita": "o tras la administración de una droga"
+          }
+        },
+        {
+          "id": "ex_abdomen",
+          "tipo": "examen",
+          "por": "Abdomen blando, sin defensa, pese al dolor intenso.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1663,
+            "cita": "sin defensa ni signos peritoneales, pese al dolor intenso"
+          }
+        },
+        {
+          "id": "ex_piel",
+          "tipo": "examen",
+          "por": "En las formas necrohemorrágicas puede verse el signo de Cullen.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1670,
+            "cita": "el signo de Cullen , coloración rojo-azulada periumbilical"
+          }
+        },
+        {
+          "id": "amilasa",
+          "tipo": "estudio",
+          "por": "Hay que pedir las dos enzimas; alguna por encima de 3 veces el límite confirma.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1684,
+            "cita": "Hay que pedir las dos enzimas, amilasa y lipasa"
+          }
+        },
+        {
+          "id": "hemograma",
+          "tipo": "estudio",
+          "por": "Hematocrito elevado por la pérdida de plasma y leucocitosis.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1702,
+            "cita": "hematocrito elevado , por la pérdida de plasma al retroperitoneo, y leucocitosis"
+          }
+        },
+        {
+          "id": "hepatograma",
+          "tipo": "estudio",
+          "por": "La bilirrubina sube en las primeras horas.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1705,
+            "cita": "hiperglucemia y aumento de la bilirrubina en las primeras horas"
+          }
+        },
+        {
+          "id": "eco_abdomen",
+          "tipo": "estudio",
+          "por": "Muestra los cálculos de la vesícula y del colédoco, aunque ve poco el páncreas.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1725,
+            "cita": "pero muestra los cálculos de la vesícula y del colédoco"
+          }
+        },
+        {
+          "id": "fisiologica",
+          "tipo": "medicacion",
+          "por": "Hidratación amplia contra la hipovolemia por el secuestro de líquido.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1849,
+            "cita": "plan de hidratación amplio, con buen aporte de sodio y potasio"
+          }
+        },
+        {
+          "id": "ringer",
+          "tipo": "medicacion",
+          "por": "El plan de hidratación pide aporte de sodio y de potasio.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1849,
+            "cita": "plan de hidratación amplio, con buen aporte de sodio y potasio"
+          }
+        },
+        {
+          "id": "morfina",
+          "tipo": "medicacion",
+          "por": "Opiáceos solo si el dolor es muy intenso.",
+          "fuente": {
+            "doc": "materiais/5 ano/med interna/apuntes/04-gastro/litiasis-colecistitis-pancreatitis.html",
+            "linea": 1851,
+            "cita": "opiáceos solo si el dolor es muy intenso"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ansiedad",
+      "label": "Ansiedad",
+      "items": [
+        {
+          "id": "palpita",
+          "tipo": "pregunta",
+          "por": "Las palpitaciones son criterio de ataque de pánico.",
+          "fuente": {
+            "doc": "materiais/5 ano/psiquiatria/Apunte_Maestro_Psiquiatria.html",
+            "linea": 1410,
+            "cita": "palpitaciones, sudoración, temblores, sensación de atragantarse, opresión torácica"
+          }
+        },
+        {
+          "id": "sudor",
+          "tipo": "pregunta",
+          "por": "La sudoración es un signo del ataque de pánico.",
+          "fuente": {
+            "doc": "materiais/5 ano/psiquiatria/Apunte_Maestro_Psiquiatria.html",
+            "linea": 1412,
+            "cita": "La sudoración es un signo de ataque de pánico"
+          }
+        },
+        {
+          "id": "aire",
+          "tipo": "pregunta",
+          "por": "El ahogo es un síntoma del ataque de pánico.",
+          "fuente": {
+            "doc": "materiais/5 ano/psiquiatria/Apunte_Maestro_Psiquiatria.html",
+            "linea": 1412,
+            "cita": "lo que el paciente refiere (miedo a morir, ahogo, mareo, despersonalización)"
+          }
+        },
+        {
+          "id": "como_aprieta",
+          "tipo": "pregunta",
+          "por": "La opresión torácica es criterio del ataque de pánico.",
+          "fuente": {
+            "doc": "materiais/5 ano/psiquiatria/Apunte_Maestro_Psiquiatria.html",
+            "linea": 1410,
+            "cita": "opresión torácica"
+          }
+        },
+        {
+          "id": "nauseas",
+          "tipo": "pregunta",
+          "por": "Náuseas o malestar abdominal entran en los criterios.",
+          "fuente": {
+            "doc": "materiais/5 ano/psiquiatria/Apunte_Maestro_Psiquiatria.html",
+            "linea": 1410,
+            "cita": "náuseas/malestar abdominal"
+          }
+        },
+        {
+          "id": "desmayo",
+          "tipo": "pregunta",
+          "por": "Los mareos son parte del ataque de pánico.",
+          "fuente": {
+            "doc": "materiais/5 ano/psiquiatria/Apunte_Maestro_Psiquiatria.html",
+            "linea": 1410,
+            "cita": "náuseas/malestar abdominal, mareos"
+          }
+        },
+        {
+          "id": "que_hacia",
+          "tipo": "pregunta",
+          "por": "El ataque de pánico aparece de forma inesperada, sin desencadenante claro.",
+          "fuente": {
+            "doc": "materiais/5 ano/psiquiatria/Apunte_Maestro_Psiquiatria.html",
+            "linea": 1417,
+            "cita": "Ataques de pánico inesperados y recurrentes"
+          }
+        },
+        {
+          "id": "antes",
+          "tipo": "pregunta",
+          "por": "Los ataques son recurrentes en el trastorno de pánico.",
+          "fuente": {
+            "doc": "materiais/5 ano/psiquiatria/Apunte_Maestro_Psiquiatria.html",
+            "linea": 1417,
+            "cita": "Ataques de pánico inesperados y recurrentes"
+          }
+        },
+        {
+          "id": "ex_piel",
+          "tipo": "examen",
+          "por": "Sudoración, temblor, taquicardia y palidez son signos que ve el médico.",
+          "fuente": {
+            "doc": "materiais/5 ano/psiquiatria/Apunte_Maestro_Psiquiatria.html",
+            "linea": 1412,
+            "cita": "sudoración, temblor, taquicardia, palidez"
+          }
+        },
+        {
+          "id": "ecg",
+          "tipo": "estudio",
+          "por": "En la guardia el pánico es un diagnóstico de exclusión: antes se descarta lo cardíaco con ECG.",
+          "fuente": {
+            "doc": "materiais/5 ano/psiquiatria/Apunte_Maestro_Psiquiatria.html",
+            "linea": 1413,
+            "cita": "primero se descarta la patología cardíaca (ECG)"
+          }
+        },
+        {
+          "id": "diazepam",
+          "tipo": "medicacion",
+          "por": "El diazepam figura entre las benzodiacepinas indicadas en ansiedad.",
+          "fuente": {
+            "doc": "materiais/5 ano/psiquiatria/Apunte_Maestro_Psiquiatria.html",
+            "linea": 2110,
+            "cita": "Diazepam Ansiedad; abstinencia alcohólica; espasmos"
+          }
+        }
+      ]
+    }
+  ]
+}

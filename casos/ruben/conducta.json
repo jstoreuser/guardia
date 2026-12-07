@@ -1,0 +1,200 @@
+{
+  "_nota": "Conducta para Rubén: lo que Marta no aplica y por qué. \"sabe\" es el estudio que, anotado, habilita a explicar; antes, la respuesta es siempre \"antes\", para lo malo y para lo que sí va (\"despues\"). \"salvo\" son los datos que levantan el freno. Cada regla lleva su fuente. Rascunho para mockup: falta la revisión de un médico.",
+  "sabe": "ecg",
+  "antes": "Todavía no sabemos qué tiene. Dígame primero qué estamos tratando.",
+  "antes_sospecha": "Usted sospecha {x}, pero en la hoja todavía no hay nada que lo confirme.",
+  "sin_leer": "El electro ya está hecho y todavía no lo miró.",
+  "temprano": "Esta indicación sí va, pero la pediste antes de saber qué estabas tratando.",
+  "despues": [
+    "aas_300",
+    "clopidogrel",
+    "atenolol",
+    "morfina",
+    "tramadol"
+  ],
+  "frena": {
+    "ketorolac": {
+      "porque": "Es un antiinflamatorio: traba la cicatrización del infarto y favorece que se rompa la pared. Y el ketorolac no va junto con la aspirina, que es lo que él necesita.",
+      "fuente": [
+        {
+          "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+          "linea": 1604,
+          "cita": "Corticoides y AINE, que impiden la cicatrización y la fibrosis del infarto"
+        },
+        {
+          "doc": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=62591551-a644-4b2c-a0de-982e906fabc3",
+          "cita": "Avoid the use of ketorolac tromethamine in patients with a recent MI unless the benefits are expected to outweigh the risk"
+        },
+        {
+          "doc": "https://cima.aemps.es/cima/dochtml/ft/70103/FT_70103.html",
+          "cita": "Ketorolaco, como otros AINEs no debe utilizarse asociado con otros AINEs ni con ácido acetilsalicílico"
+        }
+      ]
+    },
+    "diclofenac": {
+      "porque": "Es un antiinflamatorio: traba la cicatrización del infarto y favorece que se rompa la pared. Además, está contraindicado en la cardiopatía isquémica.",
+      "fuente": [
+        {
+          "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+          "linea": 1604,
+          "cita": "Corticoides y AINE, que impiden la cicatrización y la fibrosis del infarto"
+        },
+        {
+          "doc": "https://cima.aemps.es/cima/dochtml/ft/62161/FT_62161.html",
+          "cita": "Insuficiencia cardiaca congestiva establecida (clasificación II-IV de NYHA), cardiopatía isquémica"
+        },
+        {
+          "doc": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=1aa3d8d6-dd1c-46c7-96f9-2b5c9d72764a",
+          "cita": "Avoid the use of diclofenac potassium tablets in patients with a recent MI unless the benefits are expected to outweigh the risk of recurrent CV thrombotic events."
+        }
+      ]
+    },
+    "aas_100": {
+      "porque": "Los 100 mg son la dosis de todos los días. En el infarto la primera es de 150 a 300 mg, y masticada.",
+      "fuente": [
+        {
+          "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+          "linea": 1298,
+          "cita": "Aspirina 150 a 300 mg masticada (200 a 325 mg si recibe trombolítico), y luego 75 a 100 mg por día a largo plazo"
+        }
+      ]
+    },
+    "nitroglicerina": {
+      "salvo": [
+        "v4r"
+      ],
+      "porque": "Es un infarto inferior y todavía no miramos el ventrículo derecho. Si está tomado, la nitroglicerina le baja la precarga y se le cae la presión.",
+      "fuente": [
+        {
+          "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap06-infarto-ventriculo-derecho.md",
+          "linea": 121,
+          "cita": "disminuyen la precarga del VD, como la nitroglicerina y diuréticos."
+        }
+      ]
+    },
+    "enalapril": {
+      "porque": "Ahora no. El enalapril es contra la remodelación: se empieza más adelante, con la arteria ya abierta, estable y sin hipotensión.",
+      "fuente": [
+        {
+          "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+          "linea": 1513,
+          "cita": "en los días siguientes, el IECA contra la remodelación"
+        },
+        {
+          "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+          "linea": 252,
+          "cita": "comenzar a recibir un IECA (enalapril o derivado) una vez transcurridas las primeras 24 hs de evolución"
+        }
+      ]
+    },
+    "furosemida": {
+      "porque": "No tiene congestión para sacar. Y en un infarto inferior, si está tomado el ventrículo derecho, un diurético le baja la precarga.",
+      "fuente": [
+        {
+          "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap06-infarto-ventriculo-derecho.md",
+          "linea": 121,
+          "cita": "deben evitarse drogas que habitualmente se utilizan en el manejo del infarto y que disminuyen la precarga del VD, como la nitroglicerina y diuréticos."
+        }
+      ]
+    },
+    "amiodarona": {
+      "porque": "No tiene ninguna arritmia, y en el infarto no se usan antiarrítmicos para prevenir.",
+      "fuente": [
+        {
+          "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+          "linea": 246,
+          "cita": "No se usarán antiarritmicos profilácticos de ningún tipo."
+        }
+      ]
+    },
+    "salbutamol": {
+      "porque": "No tiene broncoespasmo. Y con un problema coronario pide cautela: hay casos de isquemia asociada al salbutamol.",
+      "fuente": [
+        {
+          "doc": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=adb8d669-b91c-46f1-8a86-19f504840eff",
+          "cita": "should be used with caution in patients with underlying cardiovascular disorders, especially coronary insufficiency, cardiac arrhythmias, and hypertension."
+        },
+        {
+          "doc": "https://cima.aemps.es/cima/dochtml/ft/55147/FT_55147.html",
+          "cita": "Hay algunas evidencias obtenidas a partir de datos poscomercialización y publicaciones científicas de isquemia miocárdica asociada a salbutamol."
+        }
+      ]
+    },
+    "hidrocortisona": {
+      "porque": "Un corticoide traba la cicatrización del infarto y favorece que se rompa la pared. Y no tiene nada que un corticoide trate ahora.",
+      "fuente": [
+        {
+          "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+          "linea": 1604,
+          "cita": "Corticoides y AINE, que impiden la cicatrización y la fibrosis del infarto"
+        },
+        {
+          "doc": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=65eefd58-b166-4d71-ade6-45c8fdf86922",
+          "cita": "an apparent association between use of corticosteroids and left ventricular free wall rupture after a recent myocardial infarction"
+        }
+      ]
+    },
+    "dexametasona": {
+      "porque": "Un corticoide traba la cicatrización del infarto y favorece que se rompa la pared. Y no tiene nada que un corticoide trate ahora.",
+      "fuente": [
+        {
+          "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+          "linea": 1604,
+          "cita": "Corticoides y AINE, que impiden la cicatrización y la fibrosis del infarto"
+        },
+        {
+          "doc": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=4fedef4f-ec96-4f36-b2f0-01e243e3b89e",
+          "cita": "an apparent association between use of corticosteroids and left ventricular free wall rupture after a recent myocardial infarction"
+        }
+      ]
+    },
+    "adrenalina": {
+      "porque": "Está contraindicada en la insuficiencia coronaria. Y él no tiene una anafilaxia ni está en paro.",
+      "fuente": [
+        {
+          "doc": "https://cima.aemps.es/cima/dochtml/ft/68552/FT_68552.html",
+          "cita": "insuficiencia coronaria y en la mayoría de los pacientes con arritmias cardíacas"
+        }
+      ]
+    },
+    "haloperidol": {
+      "porque": "Está contraindicado en el infarto reciente: alarga el QT y puede dar arritmias.",
+      "fuente": [
+        {
+          "doc": "https://cima.aemps.es/cima/dochtml/ft/58345/FT_58345.html",
+          "cita": "Infarto de miocardio reciente."
+        }
+      ]
+    },
+    "sf_vd": {
+      "porque": "Esa expansión es para el infarto de ventrículo derecho con la presión baja. Él tiene 150/90.",
+      "fuente": [
+        {
+          "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap06-infarto-ventriculo-derecho.md",
+          "linea": 110,
+          "cita": "sobrecarga de volumen inicial de 300-600 ml de solución"
+        }
+      ]
+    },
+    "heparina": {
+      "porque": "En el infarto con supradesnivel la heparina llega después de abrir la arteria. De entrada va en el otro, el que no tiene supradesnivel.",
+      "fuente": [
+        {
+          "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+          "linea": 1311,
+          "cita": "en el supra ST la heparina llega después del procedimiento, una vez lograda la reperfusión"
+        }
+      ]
+    },
+    "oxigeno": {
+      "porque": "Satura 96%. En el infarto el oxígeno va si está por debajo de 90%.",
+      "fuente": [
+        {
+          "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+          "linea": 1296,
+          "cita": "Oxígeno si la saturación es menor del 90 %"
+        }
+      ]
+    }
+  }
+}

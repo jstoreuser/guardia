@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guardia: Rubén</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400..700&family=Space+Grotesk:wght@400..600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+/*@css*/
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Navegação do protótipo">
+  <span class="nav__title"><b>Guardia v2</b> · Rubén</span>
+  <div class="nav__scenes" id="navScenes" role="group" aria-label="Pular para a cena"></div>
+  <span class="nav__sp"></span>
+  <button class="nav__btn" id="voiceBtn" type="button" aria-expanded="false" aria-controls="voices">Vozes</button>
+  <button class="nav__btn" id="siteBtn" type="button">Ver como no site</button>
+  <button class="nav__btn" id="muteBtn" type="button" aria-pressed="false">Som: ligado</button>
+  <button class="nav__btn" id="notesBtn" type="button" aria-expanded="false" aria-controls="notes">Notas</button>
+  <button class="nav__btn" id="orgBtn" type="button" aria-pressed="false">Ver organograma</button>
+  <button class="nav__btn" id="resetBtn" type="button">Recomeçar</button>
+</nav>
+<div class="notes" id="notes" hidden><p id="notesText"></p></div>
+<section class="voices" id="voices" hidden aria-labelledby="voicesTitle">
+  <h3 id="voicesTitle">Vozes dos personagens</h3>
+  <p>Cada estilo toca uma fala do Rubén e uma do Dr. Ibarra. O escolhido vale para o jogo inteiro e fica salvo neste navegador.</p>
+  <ul id="voiceList"></ul>
+</section>
+<button class="site-exit" id="menuBtn" type="button">Mostrar menu</button>
+
+<main class="juego">
+<div class="wrap" id="wrap" data-pos="fuera">
+  <div class="frame" id="frame">
+    <div class="stage" id="stage" data-pos="fuera" data-tube="on">
+      <div class="world" id="world">
+        <div class="layer" id="room"></div>
+        <div class="layer" id="doorway"></div>
+        <div class="layer lying" id="lying"></div>
+        <div class="fig hidden" id="ruben" aria-hidden="true"></div>
+        <div class="layer" id="biombo"></div>
+        <div class="fig hidden" id="ibarra" aria-hidden="true"></div>
+        <div class="fig hidden" id="marta" aria-hidden="true"></div>
+        <div class="deskzone" id="deskzone">
+          <div class="layer" id="desk"></div>
+          <div class="clip" id="clip">
+            <button class="clip__clamp" id="liftHoja" type="button" aria-label="Levantar la hoja de guardia"></button>
+            <div class="paper hoja" id="hojaSmall"></div>
+          </div>
+          <button class="paper receta away" id="receta" type="button" data-papel="receta" aria-label="Receta que trajo Rubén" data-tip="La receta que trajo Rubén · leer"></button>
+          <div class="tray" id="tray" role="group" aria-label="Resultados"><div class="tray__bg" id="trayBg"></div><div id="papers"></div><div class="tray__lip" id="trayLip"><span class="tray__label">Resultados</span></div></div>
+        </div>
+        <div class="light" id="light" aria-hidden="true"></div>
+        <div class="glow" id="glow" aria-hidden="true"></div>
+        <div class="layer rims" id="rims" aria-hidden="true"></div>
+        <div class="layer hots" id="hots"></div>
+      </div>
+      <div class="vignette" aria-hidden="true"></div>
+      <svg class="grain" width="1440" height="900" aria-hidden="true"><filter id="grainF"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1440" height="900" filter="url(#grainF)"/></svg>
+      <div class="hud" id="hud" aria-live="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span id="hudTime">01:50</span><span class="hud__plus" id="hudPlus"></span></div>
+      <div class="mateup" id="mateUp" hidden aria-hidden="true"></div>
+      <figure class="close" id="close" role="img" aria-label="" hidden><div class="close__art"></div><figcaption class="close__cap"></figcaption></figure>
+      <section class="seen" id="seen" aria-labelledby="seenTitle" hidden><h2 class="seen__t" id="seenTitle">Lo que viste</h2><div class="seen__list" id="seenList"></div></section>
+      <div class="pop" id="pop" hidden></div>
+      <div class="tip" id="tip" hidden aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="talk" id="talk" aria-live="polite">
+    <div class="bubble bubble--pac" id="bPac"></div>
+    <div class="bubble bubble--jefe" id="bJefe"></div>
+    <div class="bubble bubble--nurse" id="bNurse"></div>
+  </div>
+</div>
+<aside class="panel" id="panel" aria-label="Qué podés hacer">
+  <nav class="pasos" id="pasos" aria-label="Pasos de la consulta"></nav>
+  <div class="ahora" id="ahora" aria-live="polite"></div>
+  <div class="docs" id="docs" role="group" aria-label="Papeles y sospecha"></div>
+  <ol class="log" id="log" tabindex="0" aria-label="La charla"></ol>
+  <div class="cuerpo" id="cuerpo"></div>
+  <div class="temas-w" id="temas"></div>
+  <form class="pregunta" id="pregunta" hidden>
+    <label class="sr" for="ask">Preguntale lo que quieras al paciente</label>
+    <input id="ask" type="text" autocomplete="off" spellcheck="false" maxlength="240" placeholder="Escribí tu pregunta">
+    <button type="submit" class="go" id="askBtn">Preguntar</button>
+  </form>
+</aside>
+</main>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal__card" id="modalCard"></div>
+</div>
+<aside class="org" id="org" hidden aria-label="Organograma do caso"></aside>
+<div class="dragghost" id="ghost" hidden aria-hidden="true"></div>
+
+<script type="application/json" id="caso">/*@caso*/</script>
+<script>
+'use strict';
+/*@js*/
+</script>
+</body>
+</html>

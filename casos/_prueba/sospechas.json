@@ -1,0 +1,24 @@
+{
+  "_nota": "Suspeitas do caso sintético: textos marcadores, fontes falsas. Não é conteúdo clínico.",
+  "motivo": "Prueba.",
+  "sospechas": [
+    {
+      "id": "s_uno",
+      "label": "Sospecha de prueba uno",
+      "items": [
+        { "id": "p_uno_b", "tipo": "pregunta", "por": "Prueba.", "fuente": { "doc": "prueba", "cita": "prueba" } },
+        { "id": "ex_cor", "tipo": "examen", "por": "Prueba.", "fuente": { "doc": "prueba", "cita": "prueba" } },
+        { "id": "ecg", "tipo": "estudio", "por": "Prueba.", "fuente": { "doc": "prueba", "cita": "prueba" } },
+        { "id": "paracetamol", "tipo": "medicacion", "por": "Prueba.", "fuente": { "doc": "prueba", "cita": "prueba" } }
+      ]
+    },
+    {
+      "id": "s_dos",
+      "label": "Sospecha de prueba dos",
+      "items": [
+        { "id": "p_dos_a", "tipo": "pregunta", "por": "Prueba.", "fuente": { "doc": "prueba", "cita": "prueba" } },
+        { "id": "hemograma", "tipo": "estudio", "por": "Prueba.", "fuente": { "doc": "prueba", "cita": "prueba" } }
+      ]
+    }
+  ]
+}

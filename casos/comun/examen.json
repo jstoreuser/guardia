@@ -1,0 +1,12 @@
+{
+  "_nota": "Catálogo das manobras do exame físico, igual para todos os casos. A chave é o id do nó de exame do caso. label: o que se escreve na folha e no livro antes do achado; accion: o rótulo do ponto na camilla; at: onde fica o ponto no corpo desenhado de pé (CAMA.p leva para a janela); side: de que lado sai o rótulo; lamina: o número na lâmina do tórax do livro (200 x 280). A ordem daqui é a ordem da folha, do livro e da numeração.",
+  "maniobras": {
+    "ex_piel": { "label": "Piel", "accion": "Mirar la piel", "at": [122, 24], "side": "r", "lamina": [26, 112] },
+    "ex_murphy": { "label": "Murphy", "accion": "Buscar Murphy", "at": [88, 210], "side": "r", "lamina": [68, 166] },
+    "ex_yugular": { "label": "Cuello", "accion": "Mirar el cuello", "at": [100, 96], "side": "r", "lamina": [114, 26] },
+    "ex_cor": { "label": "Corazón", "accion": "Auscultar el corazón", "at": [140, 160], "side": "r", "lamina": [122, 122] },
+    "ex_pulmon": { "label": "Pulmones", "accion": "Auscultar pulmones", "at": [90, 146], "side": "r", "lamina": [70, 96] },
+    "ex_abdomen": { "label": "Abdomen", "accion": "Palpar el abdomen", "at": [122, 234], "side": "r", "lamina": [108, 206] },
+    "ex_pulsos": { "label": "Pulsos, TA", "accion": "Pulsos y presión", "at": [44, 264], "side": "r", "lamina": [178, 252] }
+  }
+}

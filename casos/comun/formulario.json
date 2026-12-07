@@ -1,0 +1,85 @@
+{
+  "_nota": "Rascunho de mockup: o formulário da guardia, igual para todos os casos. Agrupado por classe e via, como o estoque, nunca por doença. Cada dose tem a sua citação em fuentes-formulario.json (o build recusa dose sem fonte); dose sem fonte não entra. Falta a conferência com prospecto da ANMAT. Cada apresentação tem id próprio; o caso liga um nó a um id daqui pelo campo \"item\" (id da apresentação ou do item inteiro). O que o caso não liga recebe resposta genérica do motor.",
+
+  "medicacion": [
+    { "grupo": "Analgésicos y antiinflamatorios", "items": [
+      { "id": "paracetamol", "nombre": "Paracetamol", "pres": [{ "id": "paracetamol_vo", "dosis": "1 g VO" }, { "id": "paracetamol_ev", "dosis": "1 g EV en 15 min" }] },
+      { "id": "dipirona", "nombre": "Dipirona", "alias": ["metamizol"], "pres": [{ "id": "dipirona_1", "dosis": "1 g EV lento" }] },
+      { "id": "ketorolac", "nombre": "Ketorolac", "alias": ["ketorolaco"], "pres": [{ "id": "ketorolac_ev", "dosis": "30 mg EV" }, { "id": "ketorolac_vo", "dosis": "10 mg VO" }] },
+      { "id": "diclofenac", "nombre": "Diclofenac", "alias": ["diclofenaco"], "pres": [{ "id": "diclofenac_vo", "dosis": "50 mg VO" }] },
+      { "id": "tramadol", "nombre": "Tramadol", "pres": [{ "id": "tramadol_50", "dosis": "50 mg EV lento" }, { "id": "tramadol_100", "dosis": "100 mg EV lento" }] },
+      { "id": "morfina", "nombre": "Morfina", "pres": [{ "id": "morfina_2", "dosis": "2 mg EV" }, { "id": "morfina_4", "dosis": "4 mg EV" }, { "id": "morfina_5", "dosis": "5 mg EV" }] }
+    ] },
+    { "grupo": "Gastrointestinal", "items": [
+      { "id": "omeprazol", "nombre": "Omeprazol", "pres": [{ "id": "omeprazol_vo", "dosis": "20 mg VO" }, { "id": "omeprazol_ev", "dosis": "40 mg EV" }] },
+      { "id": "antiacido", "nombre": "Antiácido líquido", "alias": ["hidróxido de aluminio", "magnesio"], "pres": [{ "id": "antiacido_30", "dosis": "30 mL VO" }] },
+      { "id": "hioscina", "nombre": "Hioscina", "alias": ["butilescopolamina", "buscapina"], "pres": [{ "id": "hioscina_ev", "dosis": "20 mg EV" }, { "id": "hioscina_vo", "dosis": "10 mg VO" }] },
+      { "id": "metoclopramida", "nombre": "Metoclopramida", "alias": ["reliveran"], "pres": [{ "id": "metoclopramida_ev", "dosis": "10 mg EV" }] },
+      { "id": "ondansetron", "nombre": "Ondansetrón", "pres": [{ "id": "ondansetron_4", "dosis": "4 mg EV" }] }
+    ] },
+    { "grupo": "Cardiovascular", "items": [
+      { "id": "aas", "nombre": "AAS", "alias": ["aspirina", "ácido acetilsalicílico"], "pres": [{ "id": "aas_100", "dosis": "100 mg VO" }, { "id": "aas_300", "dosis": "300 mg VO, masticada" }] },
+      { "id": "clopidogrel", "nombre": "Clopidogrel", "pres": [{ "id": "clopidogrel_75", "dosis": "75 mg VO" }, { "id": "clopidogrel_300", "dosis": "300 mg VO, carga" }] },
+      { "id": "nitroglicerina", "nombre": "Nitroglicerina", "alias": ["nitrito", "nitro"], "pres": [{ "id": "nitro_sl", "dosis": "0,4 mg SL" }, { "id": "nitro_ev", "dosis": "5 µg/min EV en bomba, para titular" }] },
+      { "id": "atenolol", "nombre": "Atenolol", "alias": ["betabloqueante"], "pres": [{ "id": "atenolol_ev", "dosis": "10 mg EV, a 1 mg por minuto" }, { "id": "atenolol_25", "dosis": "25 mg VO" }, { "id": "atenolol_50", "dosis": "50 mg VO" }] },
+      { "id": "enalapril", "nombre": "Enalapril", "pres": [{ "id": "enalapril_25", "dosis": "2,5 mg VO" }, { "id": "enalapril_5", "dosis": "5 mg VO" }, { "id": "enalapril_10", "dosis": "10 mg VO" }] },
+      { "id": "furosemida", "nombre": "Furosemida", "alias": ["lasix"], "pres": [{ "id": "furosemida_20", "dosis": "20 mg EV" }, { "id": "furosemida_40", "dosis": "40 mg EV" }] },
+      { "id": "heparina", "nombre": "Heparina sódica", "pres": [{ "id": "heparina_bolo", "dosis": "5.000 UI EV en bolo" }, { "id": "heparina_sc", "dosis": "5.000 UI SC" }] },
+      { "id": "amiodarona", "nombre": "Amiodarona", "pres": [{ "id": "amiodarona_150", "dosis": "150 mg EV en 10 min" }, { "id": "amiodarona_5", "dosis": "5 mg/kg EV en 20 min" }] }
+    ] },
+    { "grupo": "Respiratorio", "items": [
+      { "id": "salbutamol", "nombre": "Salbutamol", "pres": [{ "id": "salbutamol_puf", "dosis": "4 puffs con aerocámara" }, { "id": "salbutamol_neb", "dosis": "2,5 mg en nebulización" }] },
+      { "id": "ipratropio", "nombre": "Ipratropio", "pres": [{ "id": "ipratropio_neb", "dosis": "0,5 mg en nebulización" }, { "id": "ipratropio_puf", "dosis": "2 puffs" }] },
+      { "id": "oxigeno", "nombre": "Oxígeno", "alias": ["o2", "cánula"], "hecho": "Le puse el oxígeno, doctor.", "pres": [{ "id": "o2_canula", "dosis": "por cánula nasal a 2 L/min" }, { "id": "o2_mascara", "dosis": "con máscara al 40%" }] }
+    ] },
+    { "grupo": "Corticoides y antialérgicos", "items": [
+      { "id": "hidrocortisona", "nombre": "Hidrocortisona", "pres": [{ "id": "hidrocortisona_100", "dosis": "100 mg EV" }, { "id": "hidrocortisona_200", "dosis": "200 mg EV" }] },
+      { "id": "dexametasona", "nombre": "Dexametasona", "pres": [{ "id": "dexametasona_ev", "dosis": "8 mg EV" }, { "id": "dexametasona_im", "dosis": "4 mg IM" }] },
+      { "id": "difenhidramina", "nombre": "Difenhidramina", "pres": [{ "id": "difenhidramina_ev", "dosis": "50 mg EV" }, { "id": "difenhidramina_im", "dosis": "25 mg IM" }] },
+      { "id": "adrenalina", "nombre": "Adrenalina", "alias": ["epinefrina"], "pres": [{ "id": "adrenalina_im", "dosis": "0,5 mg IM" }, { "id": "adrenalina_ev", "dosis": "1 mg EV" }] }
+    ] },
+    { "grupo": "Neuro y psiquiatría", "items": [
+      { "id": "diazepam", "nombre": "Diazepam", "pres": [{ "id": "diazepam_ev", "dosis": "10 mg EV lento" }, { "id": "diazepam_vo", "dosis": "5 mg VO" }] },
+      { "id": "lorazepam", "nombre": "Lorazepam", "pres": [{ "id": "lorazepam_vo", "dosis": "1 mg VO" }] },
+      { "id": "haloperidol", "nombre": "Haloperidol", "pres": [{ "id": "haloperidol_im", "dosis": "5 mg IM" }] }
+    ] },
+    { "grupo": "Antibióticos", "items": [
+      { "id": "amoxiclav", "nombre": "Amoxicilina-clavulánico", "alias": ["amoxicilina"], "pres": [{ "id": "amoxiclav_vo", "dosis": "875/125 mg VO" }, { "id": "amoxiclav_ev", "dosis": "1 g/200 mg EV" }] },
+      { "id": "ceftriaxona", "nombre": "Ceftriaxona", "pres": [{ "id": "ceftriaxona_1", "dosis": "1 g EV" }, { "id": "ceftriaxona_2", "dosis": "2 g EV" }] }
+    ] },
+    { "grupo": "Fluidos", "items": [
+      { "id": "fisiologica", "nombre": "Solución fisiológica", "alias": ["suero", "salina"], "pres": [{ "id": "sf_vd", "dosis": "300 a 600 mL EV en 10 a 15 min" }] },
+      { "id": "ringer", "nombre": "Ringer lactato", "pres": [{ "id": "ringer_500", "dosis": "500 mL EV" }, { "id": "ringer_1000", "dosis": "1.000 mL EV" }] }
+    ] },
+    { "grupo": "Procedimientos", "items": [
+      { "id": "via", "nombre": "Vía periférica", "alias": ["acceso venoso", "catéter"], "min": 2, "pres": [{ "id": "via_colocar", "dosis": "colocar" }] },
+      { "id": "monitor", "nombre": "Monitor cardíaco", "alias": ["monitoreo", "saturómetro"], "min": 1, "hecho": "Listo, doctor: quedó monitorizado.", "pres": [{ "id": "monitor_continuo", "dosis": "continuo" }] },
+      { "id": "sonda", "nombre": "Sonda vesical", "alias": ["foley"], "min": 5, "hecho": "Listo, doctor: le pasé la sonda vesical.", "pres": [{ "id": "sonda_colocar", "dosis": "colocar" }] }
+    ] }
+  ],
+
+  "estudios": [
+    { "grupo": "Electrocardiograma", "items": [
+      { "id": "ecg", "nombre": "ECG de 12 derivaciones", "alias": ["electro", "electrocardiograma"], "min": 5, "titulo": "el electro" },
+      { "id": "derechas", "nombre": "Derivaciones derechas (V4R)", "alias": ["v4r", "derechas"], "min": 2, "titulo": "las derechas" }
+    ] },
+    { "grupo": "Laboratorio", "items": [
+      { "id": "glucemia", "nombre": "Glucemia capilar", "alias": ["hgt", "hemoglucotest", "azúcar"], "min": 1, "titulo": "la glucemia" },
+      { "id": "hemograma", "nombre": "Hemograma", "alias": ["glóbulos blancos", "hemoglobina"], "min": 2, "demora": 40, "titulo": "el hemograma" },
+      { "id": "ionograma", "nombre": "Ionograma", "alias": ["sodio", "potasio"], "min": 2, "demora": 40, "titulo": "el ionograma" },
+      { "id": "renal", "nombre": "Función renal (urea y creatinina)", "alias": ["urea", "creatinina"], "min": 2, "demora": 40, "titulo": "la función renal" },
+      { "id": "hepatograma", "nombre": "Hepatograma", "alias": ["transaminasas", "bilirrubina"], "min": 2, "demora": 60, "titulo": "el hepatograma" },
+      { "id": "amilasa", "nombre": "Amilasa y lipasa", "alias": ["lipasa", "páncreas"], "min": 2, "demora": 60, "titulo": "la amilasa y la lipasa" },
+      { "id": "troponina", "nombre": "Troponina", "alias": ["enzimas cardíacas", "cpk"], "min": 2, "demora": 40, "titulo": "el laboratorio" },
+      { "id": "coagulograma", "nombre": "Coagulograma", "alias": ["kptt", "tiempo de protrombina"], "min": 2, "demora": 40, "titulo": "el coagulograma" },
+      { "id": "gasometria", "nombre": "Gasometría arterial", "alias": ["gases", "estado ácido base"], "min": 3, "demora": 15, "titulo": "la gasometría" },
+      { "id": "dimero", "nombre": "Dímero D", "min": 2, "demora": 60, "titulo": "el dímero D" },
+      { "id": "orina", "nombre": "Orina completa", "alias": ["sedimento urinario"], "min": 2, "demora": 45, "titulo": "la orina" }
+    ] },
+    { "grupo": "Imágenes", "items": [
+      { "id": "rx_torax", "nombre": "Rx de tórax", "alias": ["radiografía de tórax", "placa de tórax"], "min": 2, "demora": 25, "titulo": "la Rx de tórax" },
+      { "id": "rx_abdomen", "nombre": "Rx de abdomen", "alias": ["radiografía de abdomen"], "min": 2, "demora": 25, "titulo": "la Rx de abdomen" },
+      { "id": "eco_abdomen", "nombre": "Ecografía abdominal", "alias": ["eco", "ecografía"], "min": 3, "demora": 50, "titulo": "la ecografía" }
+    ] }
+  ]
+}

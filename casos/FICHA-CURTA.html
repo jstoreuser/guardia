@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Formulário para pedir um caso clínico novo para o jogo Guardia: 16 perguntas, várias com opções de marcar. Para agentes de IA: o esquema em JSON está em script#ficha-esquema e há uma API em window.fichaGuardia (preencher, importar, prompt, texto).">
+<title>Pedido de caso: Guardia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm and practical, a colleague asking for help, nothing to learn before writing.
+   IDEA: the hoja de guardia on a clipboard, under the low yellow light of a night guardia.
+   PICTURE: the form itself, one column of paper on the green tiled wall of the consultorio.
+   COLOUR and TYPE: tile green ground, warm lamp paper, triage orange only for what is essential; Archivo Narrow like a printed form, Atkinson Hyperlegible to read and write.
+   LAYOUT: one calm column up to 760px: the list of cases, then the sheet; progress and sending fixed at the bottom. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#2e4a42,#15211e);--tile:light-dark(#34544b,#1a2925);
+  --paper:light-dark(#f6efd9,#262b26);--paper2:light-dark(#efe5c6,#2e342e);--line:light-dark(#d9cba1,#3d453d);
+  --ink:light-dark(#2a2a22,#ece6d2);--soft:light-dark(#6e6650,#a9a28b);--on:#f3ecd6;--mute:light-dark(#c9d8cf,#9fb3aa);
+  --tri:#e07b2a;--tri-ink:light-dark(#a44f0c,#f2a25e);--ok:light-dark(#2f6b4f,#7fc6a0);--focus:#f2b84b;
+  --sel:light-dark(#2f5b4c,#cfe3d6);--sel-ink:light-dark(#fff,#13201b);--bad:light-dark(#a33b2b,#e88a78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;
+  background-color:var(--bg);background-image:repeating-linear-gradient(0deg,transparent 0 47px,var(--tile) 47px 48px),repeating-linear-gradient(90deg,transparent 0 47px,var(--tile) 47px 48px)}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,48px) 16px 150px}
+header{color:var(--on);margin-bottom:22px}
+h1{font:700 clamp(34px,6vw,48px)/1.05 "Archivo Narrow",sans-serif;margin:0 0 14px;text-wrap:balance}
+header p{margin:0 0 10px;max-width:64ch;color:var(--mute)}
+header p b{color:var(--on)}
+.sheet,.casos{background:var(--paper);border-radius:6px;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 18px 40px rgba(0,0,0,.35);padding:clamp(18px,4vw,36px);position:relative}
+.sheet::before{content:"";position:absolute;top:-14px;left:50%;width:150px;height:28px;margin-left:-75px;border-radius:6px;background:linear-gradient(#b9bcb4,#80847c);box-shadow:0 3px 6px rgba(0,0,0,.35)}
+.casos{margin-bottom:34px;padding-top:20px;padding-bottom:20px}
+.casos h2{margin:0 0 10px}
+#lista{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.caso{width:100%;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:8px 12px;background:var(--paper2);color:var(--ink);border:1px solid var(--line)}
+.caso small{font-weight:400;font-size:14px;color:var(--soft)}
+.caso.aberto{border:2px solid var(--tri)}
+.acoes{display:flex;flex-wrap:wrap;gap:8px}
+.acoes button,.acoes .btn{background:var(--paper2);color:var(--ink);border:1px solid var(--line)}
+.acoes .btn.wa{background:#2f7a55;color:#fff;border:0}
+.gerar{margin-top:16px;border-top:2px solid var(--line);padding-top:6px}
+.gerar > summary{cursor:pointer;font:700 20px "Archivo Narrow",sans-serif;min-height:44px;display:flex;align-items:center}
+.gerar > summary::before{content:"+";width:1.2em;color:var(--tri-ink)}
+.gerar[open] > summary::before{content:"−"}
+.gerar ol{margin:0;padding-left:1.4em;display:grid;gap:14px}
+.gerar li::marker{font:700 18px "Archivo Narrow",sans-serif;color:var(--soft)}
+.gerar .acoes{margin-top:8px}
+.gerar .btn{background:#2f7a55;color:#fff;border:0}
+[hidden]{display:none!important}
+.arquivo{display:block;font:700 15px "Archivo Narrow",sans-serif;color:var(--soft);margin:12px 0 6px}
+#cfile{font:inherit;font-size:16px;max-width:100%;color:var(--soft)}
+#cfile::file-selector-button{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:0 16px;margin-right:12px;border-radius:6px;background:var(--paper2);color:var(--ink);border:1px solid var(--line);cursor:pointer}
+.cres{margin-top:14px;padding:12px 14px;background:var(--paper2);border:1px solid var(--line);border-radius:4px;overflow-wrap:anywhere}
+.cres p{margin:0 0 8px}
+.cres ol,.cres ul{margin:0 0 8px;padding-left:1.4em;display:grid;gap:4px}
+.cbom{font-weight:700;color:#2f7a55}
+.cruim{font-weight:700;color:var(--bad)}
+.cresumo{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:0 0 10px}
+.cresumo dt{font:700 15px "Archivo Narrow",sans-serif;color:var(--soft)}
+.cresumo dd{margin:0}
+@media (max-width:520px){.cresumo{grid-template-columns:1fr}.cresumo dd{margin-bottom:6px}}
+.ver summary{cursor:pointer;font-size:15px;color:var(--soft);padding:8px 0}
+.ver pre{font:13px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;background:var(--paper2);border:1px solid var(--line);padding:10px;border-radius:4px;margin:0}
+.semguarda{color:var(--bad);font-weight:700;margin:0 0 10px}
+.quem{display:grid;gap:6px;margin-bottom:12px}
+.titulo-caso{font:700 15px "Archivo Narrow",sans-serif;color:var(--soft);margin:0 0 4px}
+#casoNome{font:700 26px/1.1 "Archivo Narrow",sans-serif;color:var(--ink);margin:0 0 6px;padding-bottom:16px;border-bottom:2px solid var(--line)}
+label.top,.sub{font:700 15px "Archivo Narrow",sans-serif;color:var(--soft)}
+.sub{display:block;margin:12px 0 6px;padding:0}
+input[type=text],input[type=number],textarea{width:100%;font:inherit;font-size:17px;line-height:1.5;color:var(--ink);background:var(--paper2);border:1px solid var(--line);border-radius:4px;padding:11px 12px}
+input:focus-visible,textarea:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+h2{font:700 24px/1.1 "Archivo Narrow",sans-serif;margin:30px 0 4px;color:var(--ink)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.q{padding:16px 0;border-bottom:1px dashed var(--line)}
+.q > legend{float:left;width:100%;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:0 0 4px;padding:0}
+.q > legend + *{clear:both}
+.qt{font-weight:700;font-size:18px}
+.n{font:700 18px "Archivo Narrow",sans-serif;color:var(--soft);flex:none;width:1.6em}
+.tag{font-size:13px;font-weight:700;color:var(--tri-ink);border:1.5px solid var(--tri);border-radius:999px;padding:0 9px;white-space:nowrap}
+.dica{margin:0 0 8px 2.1em;color:var(--soft);font-size:15px}
+.ex{margin:0 0 10px 2.1em;font-size:14px;color:var(--soft)}
+.ex summary{cursor:pointer;width:max-content;max-width:100%;padding:6px 0}
+.ex p{margin:4px 0 0;font-style:italic}
+textarea{min-height:78px;resize:vertical;display:block}
+textarea[rows="2"]{min-height:56px}
+.q.feito .n{color:var(--ok)}
+.campo{max-width:340px}
+.campo input[type=number]{max-width:120px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.og{flex-basis:100%;font-size:14px;color:var(--soft);margin-top:4px}
+.chip{position:relative;display:inline-flex;cursor:pointer}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper2);font-size:16px;line-height:1.2}
+.chip input:checked + span{background:var(--sel);color:var(--sel-ink);border-color:var(--sel);font-weight:700}
+.chip input:checked + span::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:8px}
+.chip input[value="error grave"]:checked + span,.chip input[value="error"]:checked + span{background:#a33b2b;border-color:#a33b2b;color:#fff}
+.chip input:focus-visible + span{outline:3px solid var(--focus);outline-offset:2px}
+.grade{display:grid;grid-template-columns:10em 1fr;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.grade .sub{float:left;margin:0;font:700 16px "Atkinson Hyperlegible",sans-serif;color:var(--ink)}
+.grade .chip span{min-height:40px;padding:0 12px;font-size:15px}
+.livre textarea{min-height:120px}
+.apagar{margin-top:22px;background:transparent;color:var(--bad);border:1px solid var(--line)}
+.ia{margin-top:34px;color:var(--mute);font-size:15px}
+.ia summary{cursor:pointer;color:var(--on);font-weight:700;min-height:44px;display:flex;align-items:center}
+.ia a{color:var(--focus)}
+.ia code,.ia pre{font:14px/1.5 ui-monospace,Consolas,monospace;color:var(--on)}
+.ia pre{white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(0,0,0,.25);padding:10px;border-radius:4px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:light-dark(rgba(26,42,37,.96),rgba(10,16,14,.96));color:var(--on);padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.3)}
+.bar .in{max-width:760px;margin:0 auto;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
+.prog{flex:1 1 200px;font-size:15px}
+.meter{height:8px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin-top:5px}
+.meter i{display:block;height:100%;width:0;background:var(--tri);transition:width .3s}
+.meter i.ok{background:#7fc6a0}
+button,.btn{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.bar button.main{background:var(--focus);color:#2a2214}
+.bar .btn{background:#2f7a55;color:#fff}
+.aviso{font-size:14px;color:var(--mute);flex-basis:100%;min-height:1.2em;margin:0}
+.casos .aviso{color:var(--soft);margin-top:6px}
+dialog{border:0;border-radius:8px;background:var(--paper);color:var(--ink);max-width:420px;padding:22px}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+dialog .row button{background:var(--paper2);color:var(--ink);border:1px solid var(--line)}
+dialog .row .perigo{background:#a33b2b;color:#fff;border:0}
+@media(max-width:600px){.dica,.ex{margin-left:0}.grade{grid-template-columns:1fr;gap:4px}.grade .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.grade .chip span{width:100%;justify-content:center;text-align:center;padding:0 4px;font-size:14px;border-radius:10px}.grade .chip input:checked + span::before{display:none}.bar .in{gap:8px}.prog{flex-basis:100%}.bar button,.bar .btn{flex:1 1 0;padding:0 8px}.longo,#pt2{display:none}.wrap{padding-bottom:130px}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Pedido de caso clínico</h1>
+<p>Guardia é um jogo em que o estudante atende um paciente numa guardia de Buenos Aires: pergunta, examina, pede estudos, trata e decide para onde ele vai. Esta ficha é o pedido de um caso novo.</p><p>Responda do seu jeito, em português, em tópicos, com o quanto souber. As marcadas com ✱ são as essenciais; o que ficar em branco é completado a partir dos apuntes e dos livros de referência, e volta marcado para revisar. Não precisa indicar fonte nem escrever em espanhol: as falas são passadas para o espanhol do paciente na montagem.</p><p>Em cada pergunta, &quot;Ver o exemplo do Rubén&quot; mostra a resposta de um caso já montado, como exemplo: o Rubén, 58 anos, que chega dizendo que é acidez e está infartando.</p>
+<p>Dá para fazer vários casos. Cada um fica guardado neste navegador, e dá para fechar e voltar depois. Quando quiser, mande um caso pela barra de baixo, ou todos de uma vez pela lista <b>Seus casos</b>.</p>
+</header>
+
+<section class="casos" aria-labelledby="hcasos">
+<h2 id="hcasos">Seus casos</h2>
+<p class="semguarda" id="semguarda" hidden>Este navegador não está guardando as respostas: mande antes de fechar a página.</p>
+<div class="quem"><label class="top" for="quem">Quem preenche</label><input id="quem" name="quem" type="text" placeholder="Seu nome" autocomplete="name"></div>
+<ul id="lista" aria-label="Casos guardados"></ul>
+<div class="acoes">
+<button type="button" id="novo">Novo caso</button>
+<button type="button" id="copiartodos">Copiar todos<span id="ntodos"></span></button>
+<a class="btn wa" id="watodos" href="https://wa.me/" target="_blank" rel="noopener">Todos no WhatsApp</a>
+</div>
+<p class="aviso" id="avisotodos" role="status" aria-live="polite"></p>
+<details class="gerar" id="gerar">
+<summary>Gerar vários casos com outra IA</summary>
+<p>Um prompt pronto para o ChatGPT (ou outra IA). Ela pergunta se você quer alguma doença e quantos casos, e devolve os casos num formato que esta página lê. Depois você revisa cada um aqui e manda.</p>
+<ol>
+<li><span class="sub">Mande o prompt e responda às duas perguntas dela</span><div class="acoes"><button type="button" id="gcopiar">Copiar prompt</button><a class="btn" id="gabrir" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir no ChatGPT</a></div>
+<details class="ver"><summary>Ver o prompt</summary><pre id="gprompt"></pre></details></li>
+<li><label class="sub" for="gcola">Cole aqui a resposta da IA</label><textarea id="gcola" rows="3" placeholder="A resposta inteira, com o bloco de código"></textarea>
+<div class="acoes"><button type="button" id="gimportar">Importar casos</button></div></li>
+</ol>
+<p class="aviso" id="gaviso" role="status" aria-live="polite"></p>
+</details>
+<details class="gerar" id="conferir">
+<summary>Caso completo em um arquivo</summary>
+<p>Um caso completo é um arquivo JSON que o jogo roda como está: a conversa, o exame, os estudos, os tratamentos e para onde o paciente vai. Esta página confere o arquivo com as mesmas regras do jogo antes de você mandar.</p>
+<ol>
+<li><span class="sub">Peça o caso a uma IA com este prompt</span><div class="acoes"><button type="button" id="ccopiarprompt">Copiar prompt</button><a class="btn" id="cabrir" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir no ChatGPT</a></div>
+<details class="ver"><summary>Ver o prompt</summary><pre id="cprompt"></pre></details></li>
+<li><span class="sub">Confira o que ela devolveu</span><label class="arquivo" for="cfile">Escolher o arquivo .json</label><input type="file" id="cfile" accept=".json,.txt,application/json,text/plain">
+<label class="sub" for="ccola">ou cole a resposta inteira</label><textarea id="ccola" rows="3" placeholder="A resposta da IA, com o bloco de código"></textarea>
+<div class="acoes"><button type="button" id="cconferir">Conferir</button></div></li>
+</ol>
+<div class="cres" id="cres" hidden></div>
+<div class="acoes"><button type="button" class="main" id="cbaixar" hidden>Baixar o arquivo</button><button type="button" id="ccopiarerros" hidden>Copiar erros para a IA</button><button type="button" id="cpedido" hidden>Abrir como pedido</button></div>
+<p class="aviso" id="caviso" role="status" aria-live="polite"></p>
+</details>
+</section>
+
+<form class="sheet" id="f" autocomplete="off" aria-labelledby="casoNome">
+<p class="titulo-caso">Caso aberto</p>
+<p id="casoNome"></p>
+<h2>O caso</h2><fieldset class="q" id="b1" data-n="1"><legend><span class="n">1.</span><span class="qt" id="t1">O que ele tem de verdade?</span><span class="tag">essencial</span></legend><details class="ex"><summary>Ver o exemplo do Rubén</summary><p>IAM inferior com supra de ST. Diabético e hipertenso que largou a medicação há um mês. Fuma e diz que parou.</p></details><textarea id="q1" name="q1" rows="3" aria-labelledby="t1"></textarea></fieldset>
+<fieldset class="q" id="b2" data-n="2"><legend><span class="n">2.</span><span class="qt" id="t2">O que o aluno tem que aprender com ele? (1 a 3 frases)</span><span class="tag">essencial</span></legend><details class="ex"><summary>Ver o exemplo do Rubén</summary><p>Dor epigástrica num diabético pode ser coronária. O ECG vem antes do antiácido.</p></details><textarea id="q2" name="q2" rows="3" aria-labelledby="t2"></textarea></fieldset>
+<fieldset class="q" id="b3" data-n="3"><legend><span class="n">3.</span><span class="qt" id="t3">Qual é a armadilha?</span><span class="tag">essencial</span></legend><details class="ex"><summary>Ver o exemplo do Rubén</summary><p>Ele diz que é acidez depois de um choripán e traz receita de remédio para a pressão e o açúcar que não toma.</p></details><textarea id="q3" name="q3" rows="3" aria-labelledby="t3"></textarea></fieldset>
+<h2>O paciente</h2><fieldset class="q" id="b4" data-n="4"><legend><span class="n">4.</span><span class="qt" id="t4">Nome, idade, sexo</span><span class="tag">essencial</span></legend><details class="ex"><summary>Ver o exemplo do Rubén</summary><p>Rubén A., 58, homem.</p></details><div class="campo"><label class="sub" for="q4_nome">Nome</label><input id="q4_nome" name="q4_nome" type="text"></div><div class="campo"><label class="sub" for="q4_idade">Idade</label><input id="q4_idade" name="q4_idade" type="number" inputmode="numeric" min="0" max="120"></div><fieldset class="ops"><legend class="sub">Sexo</legend><div class="chips"><label class="chip"><input type="radio" name="q4_sexo" value="m"><span>Homem</span></label><label class="chip"><input type="radio" name="q4_sexo" value="f"><span>Mulher</span></label></div></fieldset></fieldset>
+<fieldset class="q" id="b5" data-n="5"><legend><span class="n">5.</span><span class="qt" id="t5">Quem é e como fala</span></legend><p class="dica" id="d5">ocupação, com quem vive, personalidade, o que esconde ou minimiza</p><details class="ex"><summary>Ver o exemplo do Rubén</summary><p>Colectivero, vive sozinho. Teimoso, simpático, um pouco assustado. Minimiza tudo e diz &quot;doctor&quot; toda hora.</p></details><textarea id="q5" name="q5" rows="3" aria-labelledby="t5" aria-describedby="d5"></textarea></fieldset>
+<fieldset class="q" id="b6" data-n="6"><legend><span class="n">6.</span><span class="qt" id="t6">Como e quando chega</span></legend><details class="ex"><summary>Ver o exemplo do Rubén</summary><p>01:50, caminhando, sozinho, com a mão no estômago, suado.</p></details><textarea id="q6" name="q6" rows="3" aria-labelledby="t6"></textarea><fieldset class="ops"><legend class="sub">Ao entrar, a mão dele vai</legend><div class="chips"><label class="chip"><input type="radio" name="q6_mao" value="epigastrio"><span>No estômago</span></label><label class="chip"><input type="radio" name="q6_mao" value="pecho"><span>No peito</span></label><label class="chip"><input type="radio" name="q6_mao" value="frente"><span>Na testa</span></label><label class="chip"><input type="radio" name="q6_mao" value="ninguna"><span>Em lugar nenhum</span></label></div></fieldset></fieldset>
+<fieldset class="q" id="b7" data-n="7"><legend><span class="n">7.</span><span class="qt" id="t7">Algo que se vê nele ou que ele traz</span></legend><p class="dica" id="d7">suor, palidez, uma lesão, algo no bolso, um papel</p><details class="ex"><summary>Ver o exemplo do Rubén</summary><p>Suado e pálido. Um maço de cigarros no bolso. A receita velha na carteira.</p></details><fieldset class="ops"><legend class="sub">Marque o que houver</legend><div class="chips"><label class="chip"><input type="checkbox" name="q7_sinais" value="sudor"><span>Suado</span></label><label class="chip"><input type="checkbox" name="q7_sinais" value="palidez"><span>Pálido</span></label><label class="chip"><input type="checkbox" name="q7_sinais" value="puno"><span>Punho fechado sobre o peito</span></label><label class="chip"><input type="checkbox" name="q7_sinais" value="cigarrillos"><span>Cigarros no bolso</span></label></div></fieldset><label class="sub" for="q7_outro">Outra coisa que se vê nele ou que ele traz</label><textarea id="q7_outro" name="q7_outro" rows="2"></textarea></fieldset>
+<h2>A história</h2><fieldset class="q" id="b8" data-n="8"><legend><span class="n">8.</span><span class="qt" id="t8">O que ele conta quando perguntam &quot;¿qué lo trae?&quot;</span><span class="tag">essencial</span></legend><p class="dica" id="d8">pode ser em português</p><details class="ex"><summary>Ver o exemplo do Rubén</summary><p>&quot;Uma acidez aqui em cima. Comi um choripán e caiu como uma pedra.&quot;</p></details><textarea id="q8" name="q8" rows="3" aria-labelledby="t8" aria-describedby="d8"></textarea></fieldset>
+<fieldset class="q" id="b9" data-n="9"><legend><span class="n">9.</span><span class="qt" id="t9">O que importa perguntar e o que ele responde</span></legend><p class="dica" id="d9">só o que muda o caso; o resto se completa</p><details class="ex"><summary>Ver o exemplo do Rubén</summary><p>Dor opressiva, irradia para a mandíbula, começou em repouso, não passou com antiácido, já teve dor no esforço. Pai morreu do coração aos 60. Operado da vesícula.</p></details><textarea id="q9" name="q9" rows="3" aria-labelledby="t9" aria-describedby="d9"></textarea></fieldset>
+<fieldset class="q" id="b10" data-n="10"><legend><span class="n">10.</span><span class="qt" id="t10">O que ele esconde e como o aluno descobre</span></legend><details class="ex"><summary>Ver o exemplo do Rubén</summary><p>Diz que não toma nada: a receita mostra metformina e enalapril. Diz que parou de fumar: os cigarros no bolso.</p></details><textarea id="q10" name="q10" rows="3" aria-labelledby="t10"></textarea></fieldset>
+<h2>Exame, estudos e tratamento</h2><fieldset class="q" id="b11" data-n="11"><legend><span class="n">11.</span><span class="qt" id="t11">Achados de exame que importam</span></legend><p class="dica" id="d11">o que não disser sai normal</p><details class="ex"><summary>Ver o exemplo do Rubén</summary><p>Pálido, frio e suado. B4. Abdome sem dor à palpação.</p></details><textarea id="q11" name="q11" rows="3" aria-labelledby="t11" aria-describedby="d11"></textarea></fieldset>
+<fieldset class="q" id="b12" data-n="12"><legend><span class="n">12.</span><span class="qt" id="t12">Estudos que mudam o caso e o que mostram</span><span class="tag">essencial</span></legend><details class="ex"><summary>Ver o exemplo do Rubén</summary><p>ECG: supra em DII, DIII e aVF, infra em aVL. Troponina alta. Glicemia 238. V4R sem supra.</p></details><fieldset class="ops"><legend class="sub">Estudos que importam</legend><div class="chips"><span class="og">Electrocardiograma</span><label class="chip"><input type="checkbox" name="q12_estudos" value="ecg"><span>ECG de 12 derivaciones</span></label><label class="chip"><input type="checkbox" name="q12_estudos" value="derechas"><span>Derivaciones derechas (V4R)</span></label><span class="og">Laboratorio</span><label class="chip"><input type="checkbox" name="q12_estudos" value="glucemia"><span>Glucemia capilar</span></label><label class="chip"><input type="checkbox" name="q12_estudos" value="hemograma"><span>Hemograma</span></label><label class="chip"><input type="checkbox" name="q12_estudos" value="ionograma"><span>Ionograma</span></label><label class="chip"><input type="checkbox" name="q12_estudos" value="renal"><span>Función renal (urea y creatinina)</span></label><label class="chip"><input type="checkbox" name="q12_estudos" value="hepatograma"><span>Hepatograma</span></label><label class="chip"><input type="checkbox" name="q12_estudos" value="amilasa"><span>Amilasa y lipasa</span></label><label class="chip"><input type="checkbox" name="q12_estudos" value="troponina"><span>Troponina</span></label><label class="chip"><input type="checkbox" name="q12_estudos" value="coagulograma"><span>Coagulograma</span></label><label class="chip"><input type="checkbox" name="q12_estudos" value="gasometria"><span>Gasometría arterial</span></label><label class="chip"><input type="checkbox" name="q12_estudos" value="dimero"><span>Dímero D</span></label><label class="chip"><input type="checkbox" name="q12_estudos" value="orina"><span>Orina completa</span></label><span class="og">Imágenes</span><label class="chip"><input type="checkbox" name="q12_estudos" value="rx_torax"><span>Rx de tórax</span></label><label class="chip"><input type="checkbox" name="q12_estudos" value="rx_abdomen"><span>Rx de abdomen</span></label><label class="chip"><input type="checkbox" name="q12_estudos" value="eco_abdomen"><span>Ecografía abdominal</span></label></div></fieldset><label class="sub" for="q12_achados">O que cada um mostra (ou outro estudo que não está na lista)</label><textarea id="q12_achados" name="q12_achados" rows="2"></textarea></fieldset>
+<fieldset class="q" id="b13" data-n="13"><legend><span class="n">13.</span><span class="qt" id="t13">O tratamento certo, e o que é erro</span><span class="tag">essencial</span></legend><details class="ex"><summary>Ver o exemplo do Rubén</summary><p>Certo: AAS, via, ECG em menos de 10 minutos. Erro: AINE, nitroglicerina antes de ver V4R, alta.</p></details><textarea id="q13" name="q13" rows="3" aria-labelledby="t13"></textarea></fieldset>
+<fieldset class="q" id="b14" data-n="14"><legend><span class="n">14.</span><span class="qt" id="t14">Ele piora se demorar?</span></legend><p class="dica" id="d14">quanto tempo, o que o evita</p><details class="ex"><summary>Ver o exemplo do Rubén</summary><p>Não neste caso.</p></details><fieldset class="ops"><legend class="sub">Piora?</legend><div class="chips"><label class="chip"><input type="radio" name="q14_piora" value="nao"><span>Não</span></label><label class="chip"><input type="radio" name="q14_piora" value="sim"><span>Sim</span></label></div></fieldset><label class="sub" for="q14_como">Se piora: em quanto tempo, e o que evita</label><textarea id="q14_como" name="q14_como" rows="2"></textarea></fieldset>
+<h2>O final</h2><fieldset class="q" id="b15" data-n="15"><legend><span class="n">15.</span><span class="qt" id="t15">Para onde ele deve ir, e o que é erro grave</span><span class="tag">essencial</span></legend><p class="dica" id="d15">marque ao menos o destino certo; o que ficar sem marcar se completa depois</p><details class="ex"><summary>Ver o exemplo do Rubén</summary><p>Passe à unidade coronária. Alta é erro grave; observação é erro; terapia intensiva sai com faltas.</p></details><fieldset class="ops grade"><legend class="sub">Alta</legend><div class="chips"><label class="chip"><input type="radio" name="q15_dest_alta" value="bien"><span>Certo</span></label><label class="chip"><input type="radio" name="q15_dest_alta" value="con faltas"><span>Pela metade</span></label><label class="chip"><input type="radio" name="q15_dest_alta" value="error"><span>Erro</span></label><label class="chip"><input type="radio" name="q15_dest_alta" value="error grave"><span>Erro grave</span></label></div></fieldset><fieldset class="ops grade"><legend class="sub">Observação</legend><div class="chips"><label class="chip"><input type="radio" name="q15_dest_observacion" value="bien"><span>Certo</span></label><label class="chip"><input type="radio" name="q15_dest_observacion" value="con faltas"><span>Pela metade</span></label><label class="chip"><input type="radio" name="q15_dest_observacion" value="error"><span>Erro</span></label><label class="chip"><input type="radio" name="q15_dest_observacion" value="error grave"><span>Erro grave</span></label></div></fieldset><fieldset class="ops grade"><legend class="sub">Unidade coronária</legend><div class="chips"><label class="chip"><input type="radio" name="q15_dest_coronaria" value="bien"><span>Certo</span></label><label class="chip"><input type="radio" name="q15_dest_coronaria" value="con faltas"><span>Pela metade</span></label><label class="chip"><input type="radio" name="q15_dest_coronaria" value="error"><span>Erro</span></label><label class="chip"><input type="radio" name="q15_dest_coronaria" value="error grave"><span>Erro grave</span></label></div></fieldset><fieldset class="ops grade"><legend class="sub">Clínica médica</legend><div class="chips"><label class="chip"><input type="radio" name="q15_dest_clinica" value="bien"><span>Certo</span></label><label class="chip"><input type="radio" name="q15_dest_clinica" value="con faltas"><span>Pela metade</span></label><label class="chip"><input type="radio" name="q15_dest_clinica" value="error"><span>Erro</span></label><label class="chip"><input type="radio" name="q15_dest_clinica" value="error grave"><span>Erro grave</span></label></div></fieldset><fieldset class="ops grade"><legend class="sub">Cirurgia</legend><div class="chips"><label class="chip"><input type="radio" name="q15_dest_cirugia" value="bien"><span>Certo</span></label><label class="chip"><input type="radio" name="q15_dest_cirugia" value="con faltas"><span>Pela metade</span></label><label class="chip"><input type="radio" name="q15_dest_cirugia" value="error"><span>Erro</span></label><label class="chip"><input type="radio" name="q15_dest_cirugia" value="error grave"><span>Erro grave</span></label></div></fieldset><fieldset class="ops grade"><legend class="sub">Terapia intensiva</legend><div class="chips"><label class="chip"><input type="radio" name="q15_dest_terapia" value="bien"><span>Certo</span></label><label class="chip"><input type="radio" name="q15_dest_terapia" value="con faltas"><span>Pela metade</span></label><label class="chip"><input type="radio" name="q15_dest_terapia" value="error"><span>Erro</span></label><label class="chip"><input type="radio" name="q15_dest_terapia" value="error grave"><span>Erro grave</span></label></div></fieldset><label class="sub" for="q15_outro">Outro serviço, ou o porquê</label><textarea id="q15_outro" name="q15_outro" rows="2"></textarea></fieldset>
+<fieldset class="q" id="b16" data-n="16"><legend><span class="n">16.</span><span class="qt" id="t16">Algo que você quer ver ou ouvir</span></legend><p class="dica" id="d16">uma fala, uma cena, um jeito do chefe; ou algo que o jogo ainda não tem</p><details class="ex"><summary>Ver o exemplo do Rubén</summary><p>Quando apontam o suor: &quot;Estoy empapado, mire. Y no hace calor.&quot;</p></details><textarea id="q16" name="q16" rows="3" aria-labelledby="t16" aria-describedby="d16"></textarea></fieldset>
+<fieldset class="q livre"><legend><span class="qt" id="tlivre">Livre</span></legend><p class="dica" id="dlivre">Qualquer coisa que não coube acima.</p><textarea id="livre" name="livre" rows="3" aria-labelledby="tlivre" aria-describedby="dlivre"></textarea></fieldset>
+<button type="button" class="apagar" id="apagar">Apagar este caso</button>
+</form>
+
+<details class="ia" id="para-agentes">
+<summary>Nota técnica para IAs que usam esta página (não é o prompt)</summary>
+<p><b>Procurando o prompt para o ChatGPT?</b> Ele fica no alto, em <a href="#gerar" id="irgerar">Gerar vários casos com outra IA</a>. Esta nota é para uma IA que controla esta página num navegador.</p>
+<p>Esta página é um formulário comum. Cada pergunta é um <code>fieldset</code> com <code>legend</code>, e cada campo tem um <code>name</code> estável: <code>q1</code> a <code>q16</code> para o texto, <code>q4_sexo</code>, <code>q7_sinais</code>, <code>q12_estudos</code>, <code>q15_dest_alta</code> e os outros para as opções, <code>quem</code> e <code>livre</code>. O esquema inteiro, com o tipo de cada campo e os valores de cada opção, está em JSON no elemento <code>script#ficha-esquema</code>.</p>
+<p>Preencha só com o que a pessoa disse ou decidiu. O que ela não disse fica em branco: é completado depois a partir dos apuntes e dos livros de referência. Não invente dados clínicos.</p>
+<p>Com JavaScript: <code>fichaGuardia.preencher(objeto)</code> preenche o caso aberto (aceita o valor ou o rótulo da opção) e devolve os nomes que não reconheceu; <code>fichaGuardia.novoCaso()</code> abre outro caso; <code>fichaGuardia.texto()</code> e <code>fichaGuardia.textoTodos()</code> devolvem o texto que se manda. Pelo endereço: <code>#respostas=</code> seguido do mesmo objeto em JSON, codificado com <code>encodeURIComponent</code>, abre um caso novo já preenchido.</p>
+<pre>{ &quot;quem&quot;: &quot;Ana&quot;, &quot;q1&quot;: &quot;Colecistite aguda litiásica&quot;, &quot;q4_nome&quot;: &quot;Lucía R.&quot;, &quot;q4_idade&quot;: 47, &quot;q4_sexo&quot;: &quot;f&quot;, &quot;q7_sinais&quot;: [&quot;sudor&quot;], &quot;q12_estudos&quot;: [&quot;hemograma&quot;, &quot;eco_abdomen&quot;], &quot;q15_dest_cirugia&quot;: &quot;bien&quot;, &quot;q15_dest_alta&quot;: &quot;error grave&quot; }</pre>
+<p>Para criar vários casos de uma vez: <code>fichaGuardia.prompt()</code> devolve o pedido pronto (o mesmo de "Gerar vários casos com outra IA": a IA pergunta a doença e a quantidade, depois devolve os casos em JSON, com o formato de cada chave e um exemplo inteiro), e <code>fichaGuardia.importar(texto)</code> lê a resposta, uma lista de casos em JSON, e cria um caso para cada item. Ele devolve o que não conseguiu usar. O formato de cada chave também está em <code>caso_json</code> no esquema.</p>
+<p>Caso completo, o que o jogo roda sem reescrever: <code>fichaGuardia.promptCaso()</code> devolve o prompt (formato <code>guardia-caso/1</code>, um objeto com <code>caso</code>, <code>conducta</code>, <code>sospechas</code> e <code>charla</code>), e <code>fichaGuardia.conferirCaso(texto)</code> confere o JSON com as regras do jogo. Ele devolve <code>{ erros, avisos, resumo, pedido, mensagem, arquivo }</code>: com erros, <code>mensagem</code> é o pedido de correção para a IA; sem erros, <code>arquivo</code> traz o nome e o texto para mandar. O jogo abre o mesmo arquivo pelo menu, "Abrir caso de arquivo".</p>
+<p>Sem navegador: devolva o texto no formato de <code>textoTodos()</code>: cada pergunta em negrito com o número, a resposta na linha de baixo, e "(em branco)" no que não houver.</p>
+</details>
+</div>
+
+<div class="bar"><div class="in">
+<div class="prog"><span id="pt">Essenciais</span><span id="pt2"></span><div class="meter"><i id="pm"></i></div></div>
+<button type="button" class="main" id="copiar">Copiar<span class="longo">&nbsp;este caso</span></button>
+<a class="btn" id="wa" href="https://wa.me/" target="_blank" rel="noopener"><span class="longo">Mandar no&nbsp;</span>WhatsApp</a>
+<p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+</div></div>
+<dialog id="dl"><p>Apagar este caso? As respostas dele somem deste navegador.</p><div class="row"><button type="button" id="nao">Voltar</button><button type="button" class="perigo" id="sim">Apagar</button></div></dialog>
+<script type="application/json" id="ficha-esquema">{"formulario":"Pedido de caso clínico para o jogo Guardia","repo":"https://github.com/jstoreuser/guardia/tree/main/casos/novos","jogo":"https://claude.ai/artifact/8kKcCeuVmSiYtudbDSTi8G","instrucoes":"Preencha só com o que a pessoa disse ou decidiu. O que ela não disse fica em branco: é completado depois a partir dos apuntes e dos livros de referência. Não invente dados clínicos.","geral":[{"nome":"quem","tipo":"linha","rotulo":"Quem preenche"}],"perguntas":[{"n":1,"essencial":true,"titulo":"O que ele tem de verdade?","dica":"","secao":"O caso","exemplo":"IAM inferior com supra de ST. Diabético e hipertenso que largou a medicação há um mês. Fuma e diz que parou.","campos":[{"nome":"q1","tipo":"texto","principal":true}]},{"n":2,"essencial":true,"titulo":"O que o aluno tem que aprender com ele? (1 a 3 frases)","dica":"","secao":"O caso","exemplo":"Dor epigástrica num diabético pode ser coronária. O ECG vem antes do antiácido.","campos":[{"nome":"q2","tipo":"texto","principal":true}]},{"n":3,"essencial":true,"titulo":"Qual é a armadilha?","dica":"","secao":"O caso","exemplo":"Ele diz que é acidez depois de um choripán e traz receita de remédio para a pressão e o açúcar que não toma.","campos":[{"nome":"q3","tipo":"texto","principal":true}]},{"n":4,"essencial":true,"titulo":"Nome, idade, sexo","dica":"","secao":"O paciente","exemplo":"Rubén A., 58, homem.","campos":[{"nome":"q4_nome","tipo":"linha","rotulo":"Nome"},{"nome":"q4_idade","tipo":"numero","rotulo":"Idade"},{"nome":"q4_sexo","tipo":"um","rotulo":"Sexo","ops":[{"valor":"m","rotulo":"Homem"},{"valor":"f","rotulo":"Mulher"}]}]},{"n":5,"essencial":false,"titulo":"Quem é e como fala","dica":"ocupação, com quem vive, personalidade, o que esconde ou minimiza","secao":"O paciente","exemplo":"Colectivero, vive sozinho. Teimoso, simpático, um pouco assustado. Minimiza tudo e diz \"doctor\" toda hora.","campos":[{"nome":"q5","tipo":"texto","principal":true}]},{"n":6,"essencial":false,"titulo":"Como e quando chega","dica":"","secao":"O paciente","exemplo":"01:50, caminhando, sozinho, com a mão no estômago, suado.","campos":[{"nome":"q6","tipo":"texto","principal":true},{"nome":"q6_mao","tipo":"um","rotulo":"Ao entrar, a mão dele vai","ops":[{"valor":"epigastrio","rotulo":"No estômago"},{"valor":"pecho","rotulo":"No peito"},{"valor":"frente","rotulo":"Na testa"},{"valor":"ninguna","rotulo":"Em lugar nenhum"}]}]},{"n":7,"essencial":false,"titulo":"Algo que se vê nele ou que ele traz","dica":"suor, palidez, uma lesão, algo no bolso, um papel","secao":"O paciente","exemplo":"Suado e pálido. Um maço de cigarros no bolso. A receita velha na carteira.","campos":[{"nome":"q7_sinais","tipo":"varios","rotulo":"Marque o que houver","ops":[{"valor":"sudor","rotulo":"Suado"},{"valor":"palidez","rotulo":"Pálido"},{"valor":"puno","rotulo":"Punho fechado sobre o peito"},{"valor":"cigarrillos","rotulo":"Cigarros no bolso"}]},{"nome":"q7_outro","tipo":"texto","rotulo":"Outra coisa que se vê nele ou que ele traz"}]},{"n":8,"essencial":true,"titulo":"O que ele conta quando perguntam \"¿qué lo trae?\"","dica":"pode ser em português","secao":"A história","exemplo":"\"Uma acidez aqui em cima. Comi um choripán e caiu como uma pedra.\"","campos":[{"nome":"q8","tipo":"texto","principal":true}]},{"n":9,"essencial":false,"titulo":"O que importa perguntar e o que ele responde","dica":"só o que muda o caso; o resto se completa","secao":"A história","exemplo":"Dor opressiva, irradia para a mandíbula, começou em repouso, não passou com antiácido, já teve dor no esforço. Pai morreu do coração aos 60. Operado da vesícula.","campos":[{"nome":"q9","tipo":"texto","principal":true}]},{"n":10,"essencial":false,"titulo":"O que ele esconde e como o aluno descobre","dica":"","secao":"A história","exemplo":"Diz que não toma nada: a receita mostra metformina e enalapril. Diz que parou de fumar: os cigarros no bolso.","campos":[{"nome":"q10","tipo":"texto","principal":true}]},{"n":11,"essencial":false,"titulo":"Achados de exame que importam","dica":"o que não disser sai normal","secao":"Exame, estudos e tratamento","exemplo":"Pálido, frio e suado. B4. Abdome sem dor à palpação.","campos":[{"nome":"q11","tipo":"texto","principal":true}]},{"n":12,"essencial":true,"titulo":"Estudos que mudam o caso e o que mostram","dica":"","secao":"Exame, estudos e tratamento","exemplo":"ECG: supra em DII, DIII e aVF, infra em aVL. Troponina alta. Glicemia 238. V4R sem supra.","campos":[{"nome":"q12_estudos","tipo":"varios","rotulo":"Estudos que importam","ops":[{"valor":"ecg","rotulo":"ECG de 12 derivaciones","grupo":"Electrocardiograma"},{"valor":"derechas","rotulo":"Derivaciones derechas (V4R)","grupo":"Electrocardiograma"},{"valor":"glucemia","rotulo":"Glucemia capilar","grupo":"Laboratorio"},{"valor":"hemograma","rotulo":"Hemograma","grupo":"Laboratorio"},{"valor":"ionograma","rotulo":"Ionograma","grupo":"Laboratorio"},{"valor":"renal","rotulo":"Función renal (urea y creatinina)","grupo":"Laboratorio"},{"valor":"hepatograma","rotulo":"Hepatograma","grupo":"Laboratorio"},{"valor":"amilasa","rotulo":"Amilasa y lipasa","grupo":"Laboratorio"},{"valor":"troponina","rotulo":"Troponina","grupo":"Laboratorio"},{"valor":"coagulograma","rotulo":"Coagulograma","grupo":"Laboratorio"},{"valor":"gasometria","rotulo":"Gasometría arterial","grupo":"Laboratorio"},{"valor":"dimero","rotulo":"Dímero D","grupo":"Laboratorio"},{"valor":"orina","rotulo":"Orina completa","grupo":"Laboratorio"},{"valor":"rx_torax","rotulo":"Rx de tórax","grupo":"Imágenes"},{"valor":"rx_abdomen","rotulo":"Rx de abdomen","grupo":"Imágenes"},{"valor":"eco_abdomen","rotulo":"Ecografía abdominal","grupo":"Imágenes"}]},{"nome":"q12_achados","tipo":"texto","rotulo":"O que cada um mostra (ou outro estudo que não está na lista)"}]},{"n":13,"essencial":true,"titulo":"O tratamento certo, e o que é erro","dica":"","secao":"Exame, estudos e tratamento","exemplo":"Certo: AAS, via, ECG em menos de 10 minutos. Erro: AINE, nitroglicerina antes de ver V4R, alta.","campos":[{"nome":"q13","tipo":"texto","principal":true}]},{"n":14,"essencial":false,"titulo":"Ele piora se demorar?","dica":"quanto tempo, o que o evita","secao":"Exame, estudos e tratamento","exemplo":"Não neste caso.","campos":[{"nome":"q14_piora","tipo":"um","rotulo":"Piora?","ops":[{"valor":"nao","rotulo":"Não"},{"valor":"sim","rotulo":"Sim"}]},{"nome":"q14_como","tipo":"texto","rotulo":"Se piora: em quanto tempo, e o que evita"}]},{"n":15,"essencial":true,"titulo":"Para onde ele deve ir, e o que é erro grave","dica":"marque ao menos o destino certo; o que ficar sem marcar se completa depois","secao":"O final","exemplo":"Passe à unidade coronária. Alta é erro grave; observação é erro; terapia intensiva sai com faltas.","campos":[{"nome":"q15_dest_alta","tipo":"um","rotulo":"Alta","grade":true,"ops":[{"valor":"bien","rotulo":"Certo"},{"valor":"con faltas","rotulo":"Pela metade"},{"valor":"error","rotulo":"Erro"},{"valor":"error grave","rotulo":"Erro grave"}]},{"nome":"q15_dest_observacion","tipo":"um","rotulo":"Observação","grade":true,"ops":[{"valor":"bien","rotulo":"Certo"},{"valor":"con faltas","rotulo":"Pela metade"},{"valor":"error","rotulo":"Erro"},{"valor":"error grave","rotulo":"Erro grave"}]},{"nome":"q15_dest_coronaria","tipo":"um","rotulo":"Unidade coronária","grade":true,"ops":[{"valor":"bien","rotulo":"Certo"},{"valor":"con faltas","rotulo":"Pela metade"},{"valor":"error","rotulo":"Erro"},{"valor":"error grave","rotulo":"Erro grave"}]},{"nome":"q15_dest_clinica","tipo":"um","rotulo":"Clínica médica","grade":true,"ops":[{"valor":"bien","rotulo":"Certo"},{"valor":"con faltas","rotulo":"Pela metade"},{"valor":"error","rotulo":"Erro"},{"valor":"error grave","rotulo":"Erro grave"}]},{"nome":"q15_dest_cirugia","tipo":"um","rotulo":"Cirurgia","grade":true,"ops":[{"valor":"bien","rotulo":"Certo"},{"valor":"con faltas","rotulo":"Pela metade"},{"valor":"error","rotulo":"Erro"},{"valor":"error grave","rotulo":"Erro grave"}]},{"nome":"q15_dest_terapia","tipo":"um","rotulo":"Terapia intensiva","grade":true,"ops":[{"valor":"bien","rotulo":"Certo"},{"valor":"con faltas","rotulo":"Pela metade"},{"valor":"error","rotulo":"Erro"},{"valor":"error grave","rotulo":"Erro grave"}]},{"nome":"q15_outro","tipo":"texto","rotulo":"Outro serviço, ou o porquê"}]},{"n":16,"essencial":false,"titulo":"Algo que você quer ver ou ouvir","dica":"uma fala, uma cena, um jeito do chefe; ou algo que o jogo ainda não tem","secao":"O final","exemplo":"Quando apontam o suor: \"Estoy empapado, mire. Y no hace calor.\"","campos":[{"nome":"q16","tipo":"texto","principal":true}]}],"fim":[{"nome":"livre","tipo":"texto","rotulo":"Livre"}],"api":{"preencher":"fichaGuardia.preencher({ nome: valor }) preenche o caso aberto; aceita o valor ou o rótulo da opção; devolve os nomes que não reconheceu","novoCaso":"fichaGuardia.novoCaso() abre um caso em branco e devolve o id","abrir":"fichaGuardia.abrir(id)","casos":"fichaGuardia.casos() lista os casos guardados","texto":"fichaGuardia.texto() devolve o caso aberto no formato de entrega; fichaGuardia.textoTodos() devolve todos","endereco":"#respostas= seguido do objeto em JSON, codificado com encodeURIComponent, abre um caso novo já preenchido","importar":"fichaGuardia.importar(texto) lê uma lista de casos em JSON (a resposta de outra IA, com ou sem bloco de código) e cria um caso para cada item","promptCaso":"fichaGuardia.promptCaso() devolve o prompt que pede um caso completo (formato guardia-caso/1), o que o jogo roda sem reescrever","conferirCaso":"fichaGuardia.conferirCaso(texto) confere um caso completo com as regras do jogo; devolve { erros, avisos, resumo, pedido, mensagem, arquivo }. Sem erros, arquivo traz { nome, texto } para mandar"},"caso_json":{"q1":{"tipo":"string"},"q2":{"tipo":"string"},"q3":{"tipo":"string"},"q4_nome":{"tipo":"string"},"q4_idade":{"tipo":"number"},"q4_sexo":{"tipo":"string","valores":["m","f"]},"q5":{"tipo":"string"},"q6":{"tipo":"string"},"q6_mao":{"tipo":"string","valores":["epigastrio","pecho","frente","ninguna"]},"q7_sinais":{"tipo":"array","valores":["sudor","palidez","puno","cigarrillos"]},"q7_outro":{"tipo":"string"},"q8":{"tipo":"string"},"q9":{"tipo":"string"},"q10":{"tipo":"string"},"q11":{"tipo":"string"},"q12_estudos":{"tipo":"array","valores":["ecg","derechas","glucemia","hemograma","ionograma","renal","hepatograma","amilasa","troponina","coagulograma","gasometria","dimero","orina","rx_torax","rx_abdomen","eco_abdomen"]},"q12_achados":{"tipo":"string"},"q13":{"tipo":"string"},"q14_piora":{"tipo":"string","valores":["nao","sim"]},"q14_como":{"tipo":"string"},"q15_dest_alta":{"tipo":"string","valores":["bien","con faltas","error","error grave"]},"q15_dest_observacion":{"tipo":"string","valores":["bien","con faltas","error","error grave"]},"q15_dest_coronaria":{"tipo":"string","valores":["bien","con faltas","error","error grave"]},"q15_dest_clinica":{"tipo":"string","valores":["bien","con faltas","error","error grave"]},"q15_dest_cirugia":{"tipo":"string","valores":["bien","con faltas","error","error grave"]},"q15_dest_terapia":{"tipo":"string","valores":["bien","con faltas","error","error grave"]},"q15_outro":{"tipo":"string"},"q16":{"tipo":"string"},"livre":{"tipo":"string"}},"exemplo":{"q1":"IAM inferior com supra de ST. Diabético e hipertenso que largou a medicação há um mês. Fuma e diz que parou.","q2":"Dor epigástrica num diabético pode ser coronária. O ECG vem antes do antiácido.","q3":"Ele diz que é acidez depois de um choripán e traz receita de remédio para a pressão e o açúcar que não toma.","q4_nome":"Rubén A.","q4_idade":58,"q4_sexo":"m","q5":"Colectivero, vive sozinho. Teimoso, simpático, um pouco assustado. Minimiza tudo e diz \"doctor\" toda hora.","q6":"01:50, caminhando, sozinho, suado.","q6_mao":"epigastrio","q7_sinais":["sudor","palidez","cigarrillos"],"q7_outro":"A receita velha na carteira.","q8":"Uma acidez aqui em cima. Comi um choripán e caiu como uma pedra.","q9":"Dor opressiva, irradia para a mandíbula, começou em repouso, não passou com antiácido, já teve dor no esforço. Pai morreu do coração aos 60. Operado da vesícula.","q10":"Diz que não toma nada: a receita mostra metformina e enalapril. Diz que parou de fumar: os cigarros no bolso.","q11":"Pálido, frio e suado. B4. Abdome sem dor à palpação.","q12_estudos":["ecg","derechas","troponina","glucemia"],"q12_achados":"ECG: supra de ST em DII, DIII e aVF, infra em aVL. Troponina alta. Glicemia 238. V4R sem supra.","q13":"Certo: AAS, via, ECG em menos de 10 minutos. Erro: AINE, nitroglicerina antes de ver V4R, alta.","q14_piora":"nao","q15_dest_coronaria":"bien","q15_dest_alta":"error grave","q15_dest_observacion":"error","q15_dest_terapia":"con faltas","q16":"Quando apontam o suor: \"Estoy empapado, mire. Y no hace calor.","livre":"Fonte: capítulo de infarto com supra de ST do livro de referência de clínica médica e a diretriz atual de síndrome coronária aguda."},"prompt":"Você vai criar casos clínicos para o Guardia, um jogo de treino de estudantes de medicina. O estudante atende um paciente na guardia (pronto-socorro) de um hospital público de Buenos Aires: pergunta, examina, pede estudos, trata e decide para onde ele vai. Cada caso tem um diagnóstico verdadeiro e uma armadilha.\n\nAntes de criar, faça só estas duas perguntas, numa mensagem curta:\n1. Quer alguma doença ou área específica, ou tanto faz?\n2. Quantos casos? (sem resposta, 5)\nSe a resposta for \"tanto faz\", escolha você doenças variadas e comuns numa guardia. Depois disso, crie os casos sem perguntar mais nada.\n\nRegras\n- Medicina de livro de referência e diretriz atual. Achados, exames, conduta e destino coerentes com o diagnóstico. Na dúvida sobre um dado, deixe vazio.\n- Casos diferentes entre si em diagnóstico, idade, sexo e armadilha. A armadilha é algo que um estudante de verdade erraria: um sintoma enganoso, um paciente que minimiza ou esconde, um dado que só aparece se perguntar ou examinar.\n- O paciente é uma pessoa, com vida e jeito de falar. Falas podem ser em português.\n- Nas chaves com opções, use só os valores listados.\n- Sem emoji. Não cite provas nem concursos reais.\n\nResposta: só um bloco de código json com uma lista, um objeto por caso. Chaves (a que não tiver resposta pode faltar):\n- q1: diagnóstico verdadeiro\n- q2: o que o estudante aprende, em 1 a 3 frases\n- q3: a armadilha: o que leva a errar\n- q4_nome, q4_idade, q4_sexo: nome com inicial do sobrenome; idade em número; sexo \"m\" ou \"f\"\n- q5: quem é e como fala: ocupação, com quem vive, personalidade, o que minimiza ou esconde\n- q6: hora e como chega\n- q6_mao: onde põe a mão ao entrar: \"epigastrio\", \"pecho\", \"frente\", \"ninguna\"\n- q7_sinais: lista do que se vê, entre: \"sudor\", \"palidez\", \"puno\", \"cigarrillos\"\n- q7_outro: outra coisa que se vê nele ou que ele traz (um papel, uma lesão, algo no bolso)\n- q8: o que ele diz quando perguntam o que o traz\n- q9: perguntas que mudam o caso e o que ele responde\n- q10: o que ele esconde e como o estudante descobre\n- q11: achados de exame que importam (o resto sai normal)\n- q12_estudos: lista dos estudos que mudam o caso, só entre: \"ecg\", \"derechas\", \"glucemia\", \"hemograma\", \"ionograma\", \"renal\", \"hepatograma\", \"amilasa\", \"troponina\", \"coagulograma\", \"gasometria\", \"dimero\", \"orina\", \"rx_torax\", \"rx_abdomen\", \"eco_abdomen\"\n- q12_achados: o que cada estudo mostra, com valores\n- q13: tratamento certo e o que é erro\n- q14_piora, q14_como: se piora com a demora (\"nao\" ou \"sim\"); em quanto tempo e o que evita\n- q15_dest_alta, q15_dest_observacion, q15_dest_coronaria, q15_dest_clinica, q15_dest_cirugia, q15_dest_terapia: nota de cada destino: \"bien\" (certo), \"con faltas\" (pela metade), \"error\" (erro), \"error grave\" (erro grave); ao menos o certo e o erro grave mais tentador\n- q15_outro: outro destino, ou o porquê\n- q16: uma fala ou cena marcante do paciente\n- livre: livro ou diretriz em que se apoiou (capítulo ou seção) e o que ficou incerto\n\nExemplo de um caso (não repita este diagnóstico):\n```json\n[{\n  \"q1\": \"IAM inferior com supra de ST. Diabético e hipertenso que largou a medicação há um mês. Fuma e diz que parou.\",\n  \"q2\": \"Dor epigástrica num diabético pode ser coronária. O ECG vem antes do antiácido.\",\n  \"q3\": \"Ele diz que é acidez depois de um choripán e traz receita de remédio para a pressão e o açúcar que não toma.\",\n  \"q4_nome\": \"Rubén A.\",\n  \"q4_idade\": 58,\n  \"q4_sexo\": \"m\",\n  \"q5\": \"Colectivero, vive sozinho. Teimoso, simpático, um pouco assustado. Minimiza tudo e diz \\\"doctor\\\" toda hora.\",\n  \"q6\": \"01:50, caminhando, sozinho, suado.\",\n  \"q6_mao\": \"epigastrio\",\n  \"q7_sinais\": [\"sudor\",\"palidez\",\"cigarrillos\"],\n  \"q7_outro\": \"A receita velha na carteira.\",\n  \"q8\": \"Uma acidez aqui em cima. Comi um choripán e caiu como uma pedra.\",\n  \"q9\": \"Dor opressiva, irradia para a mandíbula, começou em repouso, não passou com antiácido, já teve dor no esforço. Pai morreu do coração aos 60. Operado da vesícula.\",\n  \"q10\": \"Diz que não toma nada: a receita mostra metformina e enalapril. Diz que parou de fumar: os cigarros no bolso.\",\n  \"q11\": \"Pálido, frio e suado. B4. Abdome sem dor à palpação.\",\n  \"q12_estudos\": [\"ecg\",\"derechas\",\"troponina\",\"glucemia\"],\n  \"q12_achados\": \"ECG: supra de ST em DII, DIII e aVF, infra em aVL. Troponina alta. Glicemia 238. V4R sem supra.\",\n  \"q13\": \"Certo: AAS, via, ECG em menos de 10 minutos. Erro: AINE, nitroglicerina antes de ver V4R, alta.\",\n  \"q14_piora\": \"nao\",\n  \"q15_dest_coronaria\": \"bien\",\n  \"q15_dest_alta\": \"error grave\",\n  \"q15_dest_observacion\": \"error\",\n  \"q15_dest_terapia\": \"con faltas\",\n  \"q16\": \"Quando apontam o suor: \\\"Estoy empapado, mire. Y no hace calor.\",\n  \"livre\": \"Fonte: capítulo de infarto com supra de ST do livro de referência de clínica médica e a diretriz atual de síndrome coronária aguda.\"\n}]\n```","prompt_caso":"Você vai escrever um caso clínico completo para o Guardia, um jogo de treino de estudantes de medicina. O estudante atende um paciente na guardia (pronto-socorro) de um hospital público de Buenos Aires: conversa, examina na maca, pede estudos, trata e carimba o destino. O caso é um arquivo JSON que o jogo lê direto; um programa confere o arquivo e recusa o que não seguir este formato.\n\nAntes de escrever, pergunte só isto, numa mensagem curta: \"Que doença ou situação você quer? Pode ser tanto faz, ou colar um pedido de caso.\" Se for tanto faz, escolha uma doença comum numa guardia, com uma armadilha boa. Depois, escreva um caso por resposta; quando a pessoa disser \"outro\", escreva o próximo, diferente.\n\nResposta: só um bloco de código json com um objeto { \"formato\": \"guardia-caso/1\", \"caso\": {...}, \"conducta\": {...}, \"sospechas\": {...}, \"charla\": [...] }. Depois do bloco, uma linha só: \"Salve como \u003cid do caso>.json\".\n\nRegras do conteúdo\n- Medicina de livro de referência e diretriz atual. Tudo coerente com o diagnóstico verdadeiro. O caso vai ser revisado por um médico contra a fonte antes de entrar no jogo.\n- Tudo o que o estudante lê ou ouve em espanhol rioplatense. O paciente trata o médico de \"usted\" e diz \"doctor\"; o chefe usa voseo (\"contame\", \"fijate\"). Sem emoji, sem palavras em caixa alta para ênfase, sem nomear provas ou concursos reais.\n- Uma armadilha realista: um sintoma enganoso, um paciente que minimiza ou mente, um dado que só aparece se perguntar, examinar ou apontar algo.\n- Volume: de 30 a 60 nós. Para cada pergunta que importa, de 6 a 12 \"alias\" (outras formas de perguntar). De 3 a 6 hipóteses (uma correta) e de 2 a 4 planos (um correto).\n- Ids curtos, sem espaço nem acento, os mesmos em todo o arquivo. Antes de responder, confira: toda flag de \"set\" está em \"flags\" e toda flag em \"flags\" é ligada por algum nó; todo id em \"abre\", \"requiere\", \"si\", \"falta\", \"salvo\", \"sabe\" e nos itens das suspeitas existe; a pergunta de \"apertura\" existe.\n\ncaso\n- id: letras minúsculas, números e hífen (vira o nome da pasta). titulo. verdad: o diagnóstico verdadeiro numa frase. apertura: id da pergunta que abre (\"¿Qué lo trae?\"). estado: \"bien\", \"dolor\" ou \"grave\".\n- paciente: nombre (com inicial do sobrenome), edad (inteiro), sexo (\"m\" ou \"f\"), hora (\"HH:MM\"), llega, entra (onde põe a mão ao entrar: \"epigastrio\", \"pecho\", \"frente\", \"ninguna\"), bolsillo (opcional: \"cigarrillos\"), presentacion (passos { dice, responde } da chegada; o último só tem \"dice\", a pergunta que o estudante faz e que a \"apertura\" responde; um passo pode ter \"escribe\": \"nombre\"), sale { alta, otro } (a despedida).\n- ia: { quien, personalidad } (quem ele é e como fala, para a IA que improvisa respostas fora do roteiro).\n- triage: { color (\"rojo\", \"amarillo\" ou \"verde\"), motivo, enfermeria }. vitales: { TA, FC, FR, SatO2, T }.\n- categorias: os grupos das perguntas, [{ id, label }], por exemplo lo que siente, antecedentes, hábitos, examen, estudios.\n- flags: { id: { label, roja?: true (dado de alarme), factor?: true (fator de risco) } }. \"en_camilla\" já existe, não declare.\n- nodos: a lista do que o estudante pode fazer. Campos de todo nó: id, q (como aparece), tipo (\"pregunta\", \"accion\", \"examen\", \"estudio\", \"tratamiento\"; sem tipo é pregunta), cat (obrigatória na pregunta), alias, min (minutos que gasta), r (respostas), set (flags que liga), abre (nós que revela), oculto (true: só aparece quando outro nó o abre), requiere (flags necessárias antes), estado (para onde o paciente vai ao fazer isto), nota (para o revisor).\n  - r: [{ t (o que ele diz, ou o resultado), si? (flags: esta resposta vale só se todas estiverem ligadas), anota? (o que vai para a folha), close? (\"puno\", \"sudor\", \"palidez\"), reaccion? ({ alegria, tristeza, dolor, miedo, enojo, asco, cansancio: 0 a 1, mano: { lugar: \"frente\", \"garganta\", \"pecho\", \"pecho_izq\", \"epigastrio\", \"hipocondrio_der\", \"abdomen\" } }), aspecto? ({ sudor, palidez, cianosis, ictericia, rubor: 0 a 1 }) }]. Com mais de uma resposta, a última não tem \"si\" (é a padrão).\n  - examen: só estes ids, com \"requiere\": [\"en_camilla\"] e \"cat\": \"examen\": ex_piel (Mirar la piel), ex_murphy (Buscar Murphy), ex_yugular (Mirar el cuello), ex_cor (Auscultar el corazón), ex_pulmon (Auscultar pulmones), ex_abdomen (Palpar el abdomen), ex_pulsos (Pulsos y presión). O que não for dito sai normal.\n  - estudio: \"item\" da lista de estudos, e \"papel\" quando gera um papel: ecg (ECG de 12 derivaciones); derechas (Derivaciones derechas (V4R)); glucemia (Glucemia capilar); hemograma (Hemograma); ionograma (Ionograma); renal (Función renal (urea y creatinina)); hepatograma (Hepatograma); amilasa (Amilasa y lipasa); troponina (Troponina); coagulograma (Coagulograma); gasometria (Gasometría arterial); dimero (Dímero D); orina (Orina completa); rx_torax (Rx de tórax); rx_abdomen (Rx de abdomen); eco_abdomen (Ecografía abdominal).\n  - tratamiento: \"item\" de uma apresentação da lista de remédios, \"enfermera\" (o que ela diz ao fazer) e \"paciente\" (opcional):\n  Analgésicos y antiinflamatorios: paracetamol_vo (Paracetamol 1 g VO), paracetamol_ev (Paracetamol 1 g EV en 15 min), dipirona_1 (Dipirona 1 g EV lento), ketorolac_ev (Ketorolac 30 mg EV), ketorolac_vo (Ketorolac 10 mg VO), diclofenac_vo (Diclofenac 50 mg VO), tramadol_50 (Tramadol 50 mg EV lento), tramadol_100 (Tramadol 100 mg EV lento), morfina_2 (Morfina 2 mg EV), morfina_4 (Morfina 4 mg EV), morfina_5 (Morfina 5 mg EV)\n  Gastrointestinal: omeprazol_vo (Omeprazol 20 mg VO), omeprazol_ev (Omeprazol 40 mg EV), antiacido_30 (Antiácido líquido 30 mL VO), hioscina_ev (Hioscina 20 mg EV), hioscina_vo (Hioscina 10 mg VO), metoclopramida_ev (Metoclopramida 10 mg EV), ondansetron_4 (Ondansetrón 4 mg EV)\n  Cardiovascular: aas_100 (AAS 100 mg VO), aas_300 (AAS 300 mg VO, masticada), clopidogrel_75 (Clopidogrel 75 mg VO), clopidogrel_300 (Clopidogrel 300 mg VO, carga), nitro_sl (Nitroglicerina 0,4 mg SL), nitro_ev (Nitroglicerina 5 µg/min EV en bomba, para titular), atenolol_ev (Atenolol 10 mg EV, a 1 mg por minuto), atenolol_25 (Atenolol 25 mg VO), atenolol_50 (Atenolol 50 mg VO), enalapril_25 (Enalapril 2,5 mg VO), enalapril_5 (Enalapril 5 mg VO), enalapril_10 (Enalapril 10 mg VO), furosemida_20 (Furosemida 20 mg EV), furosemida_40 (Furosemida 40 mg EV), heparina_bolo (Heparina sódica 5.000 UI EV en bolo), heparina_sc (Heparina sódica 5.000 UI SC), amiodarona_150 (Amiodarona 150 mg EV en 10 min), amiodarona_5 (Amiodarona 5 mg/kg EV en 20 min)\n  Respiratorio: salbutamol_puf (Salbutamol 4 puffs con aerocámara), salbutamol_neb (Salbutamol 2,5 mg en nebulización), ipratropio_neb (Ipratropio 0,5 mg en nebulización), ipratropio_puf (Ipratropio 2 puffs), o2_canula (Oxígeno por cánula nasal a 2 L/min), o2_mascara (Oxígeno con máscara al 40%)\n  Corticoides y antialérgicos: hidrocortisona_100 (Hidrocortisona 100 mg EV), hidrocortisona_200 (Hidrocortisona 200 mg EV), dexametasona_ev (Dexametasona 8 mg EV), dexametasona_im (Dexametasona 4 mg IM), difenhidramina_ev (Difenhidramina 50 mg EV), difenhidramina_im (Difenhidramina 25 mg IM), adrenalina_im (Adrenalina 0,5 mg IM), adrenalina_ev (Adrenalina 1 mg EV)\n  Neuro y psiquiatría: diazepam_ev (Diazepam 10 mg EV lento), diazepam_vo (Diazepam 5 mg VO), lorazepam_vo (Lorazepam 1 mg VO), haloperidol_im (Haloperidol 5 mg IM)\n  Antibióticos: amoxiclav_vo (Amoxicilina-clavulánico 875/125 mg VO), amoxiclav_ev (Amoxicilina-clavulánico 1 g/200 mg EV), ceftriaxona_1 (Ceftriaxona 1 g EV), ceftriaxona_2 (Ceftriaxona 2 g EV)\n  Fluidos: sf_vd (Solución fisiológica 300 a 600 mL EV en 10 a 15 min), ringer_500 (Ringer lactato 500 mL EV), ringer_1000 (Ringer lactato 1.000 mL EV)\n  Procedimientos: via_colocar (Vía periférica colocar), monitor_continuo (Monitor cardíaco continuo), sonda_colocar (Sonda vesical colocar)\n  - accion: outras ações; \"a_camilla\" (passar à maca) já existe.\n- papeles: os papéis que os estudos geram. ECG: { tipo: \"ecg\", titulo, fc, st: { derivação: desnível em mV (0.1 = 1 mm; positivo supra, negativo infra) } }, derivações \"I\", \"II\", \"III\", \"aVR\", \"aVL\", \"aVF\", \"V1\", \"V2\", \"V3\", \"V4\", \"V5\", \"V6\". Informe: { tipo: \"informe\", titulo, encabezado }; o texto do resultado vai no \"t\" do nó.\n- senalar (o que se aponta): [{ en: \"paciente:frente\", \"paciente:bolsillo\" ou um papel inicial, pregunta: id do nó, dice }].\n- aspecto (opcional, como ele se vê): { sudor, palidez, cianosis, ictericia, rubor: 0 a 1, lesiones: [{ tipo: \"corte\", \"hematoma\", \"raspon\", lugar: \"frente\", \"ceja_der\", \"ceja_izq\", \"ojo_der\", \"ojo_izq\", \"pomulo_der\", \"pomulo_izq\", \"mejilla_der\", \"mejilla_izq\", \"menton\" }] }.\n- estados (opcional) e evolucion (opcional, piora com o tempo): [{ min, estado, salvo: [ids de nós que evitam], dice }].\n- jefe: hipotesis [{ id, label, correcta? }], planes [{ id, label, correcta? }], pistas [{ falta: [flags], t }] (o que ele diz se o estudante apresentar sem aquilo), intercepta [{ sello: \"alta\", \"observacion\", \"pase\", falta: [flags], t }] (para o carimbo errado antes da hora). entra, aprueba e nome já existem; mude só se quiser.\n- destinos: um por carimbo: \"alta\", \"observacion\" e \"pase_\u003cserviço>\" para cada serviço (\"coronaria\", \"clinica\", \"cirugia\", \"terapia\"). Cada um { t (o que acontece depois), veredicto (\"bien\", \"con faltas\", \"error\", \"error grave\", \"rechazado\"), si? ou requiere? (flags) }. Variantes do mesmo destino levam sufixo (\"pase_coronaria_incompleto\", \"alta_sin_ecg\"): vale a primeira cujas flags estão todas ligadas; se nenhuma, a primeira sem condição. Pelo menos um destino \"bien\"; o serviço que não recebe esse paciente responde \"rechazado\".\n- papeles_iniciales e medidas podem faltar: saem do triage e das flags.\n\nconducta (a enfermeira só aplica o que faz sentido)\n- sabe: id do estudo que confirma o diagnóstico. antes, antes_sospecha (com {x} no lugar da suspeita), sin_leer, temprano: as falas dela.\n- despues: ids de remédios que vão depois de saber. frena: { id do remédio: { porque, fuente: { doc, cita }, salvo?: [flags] } } para o que é perigoso neste caso.\n\nsospechas\n- { motivo, sospechas: [{ id (o mesmo de jefe.hipotesis), label, items: [{ id, tipo (\"pregunta\", \"examen\", \"estudio\", \"medicacion\"), por, fuente: { doc, cita } }] }] }. Uma entrada para cada hipótese do chefe. Em pregunta e examen o id é de um nó; em estudio e medicacion é da lista (36 remédios: \"paracetamol\", \"dipirona\", \"ketorolac\", \"diclofenac\", \"tramadol\", \"morfina\", \"omeprazol\", \"antiacido\", \"hioscina\", \"metoclopramida\", \"ondansetron\", \"aas\", \"clopidogrel\", \"nitroglicerina\", \"atenolol\", \"enalapril\", \"furosemida\", \"heparina\", \"amiodarona\", \"salbutamol\", \"ipratropio\", \"oxigeno\", \"hidrocortisona\", \"dexametasona\", \"difenhidramina\", \"adrenalina\", \"diazepam\", \"lorazepam\", \"haloperidol\", \"amoxiclav\", \"ceftriaxona\", \"fisiologica\", \"ringer\", \"via\", \"monitor\", \"sonda\").\n- fuente: doc é o livro com edição e capítulo, ou a diretriz com seção; cita é a frase que sustenta. Se não tiver certeza da frase, escreva o que a fonte diz e comece com \"conferir:\".\n\ncharla (opcional): conversa solta sem valor clínico, [{ id (\"ch_...\"), q, alias, t, hoja: false, min: 0 }]. Cumprimentar, agradecer e acalmar já existem.\n\nO que o jogo já dá a todo caso, sem precisar escrever: a enfermeira Marta, a maca, o chefe Dr. Ibarra e as falas dele de entrada e aprovação, as falas neutras do paciente para o que não entende.\n\nExemplo da forma (os textos são marcadores e o tamanho é mínimo; um caso real tem falas de verdade e de 30 a 60 nós):\n```json\n{\n  \"formato\": \"guardia-caso/1\",\n  \"caso\": {\n    \"id\": \"prueba-sintetico\",\n    \"apertura\": \"p_inicio\",\n    \"titulo\": \"Caso de prueba\",\n    \"paciente\": {\n      \"nombre\": \"Ana P.\",\n      \"edad\": 40,\n      \"sexo\": \"f\",\n      \"figura\": {\"sexo\":\"f\"},\n      \"llega\": \"caminando\",\n      \"hora\": \"10:00\",\n      \"presentacion\": [\n        {\"dice\":\"Buen día.\",\"responde\":\"Buen día, doctor.\"},\n        {\"dice\":\"¿Su nombre?\",\"responde\":\"Ana, doctor. Cuarenta años.\",\"escribe\":\"nombre\"},\n        {\"dice\":\"¿Qué la trae?\"}\n      ],\n      \"desvios\": [\"Respuesta de prueba: no entendí.\"],\n      \"igual\": [\"Respuesta de prueba: sigo igual.\"],\n      \"quejas\": [\"Respuesta de prueba: ¿falta mucho?\"],\n      \"ya\": \"Respuesta de prueba: ya estoy.\"\n    },\n    \"personaje\": {\"modelo\":\"Female_Adult_02\"},\n    \"ia\": {\"quien\":\"paciente de un caso de prueba.\",\"personalidad\":\"contesta corto\"},\n    \"aspecto\": {\"palidez\":0.3},\n    \"triage\": {\"color\":\"amarillo\",\"motivo\":\"Motivo de prueba\",\"enfermeria\":\"Nota de prueba\"},\n    \"vitales\": {\"TA\":\"120/80\",\"FC\":70,\"FR\":14,\"SatO2\":\"98%\",\"T\":\"36,5\"},\n    \"estado\": \"bien\",\n    \"verdad\": \"Caso sintético de prueba.\",\n    \"papeles_iniciales\": [\n      {\n        \"id\": \"hoja\",\n        \"titulo\": \"Hoja de guardia\",\n        \"campos\": {\"motivo\":\"Motivo de prueba\",\"triage\":\"Amarillo\",\"enfermeria\":\"Nota de prueba\"}\n      }\n    ],\n    \"senalar\": [{\"en\":\"paciente:frente\",\"pregunta\":\"p_dos_a\",\"dice\":\"¿Y eso?\"}],\n    \"flags\": {\n      \"f_a\": {\"label\":\"Dato de prueba A\",\"roja\":true},\n      \"f_b\": {\"label\":\"Dato de prueba B\",\"factor\":true},\n      \"en_camilla\": {\"label\":\"En la camilla\"},\n      \"ecg_hecho\": {\"label\":\"Estudio de prueba hecho\"},\n      \"lab_hecho\": {\"label\":\"Informe de prueba hecho\"},\n      \"trat_hecho\": {\"label\":\"Tratamiento de prueba dado\"}\n    },\n    \"categorias\": [\n      {\"id\":\"c_uno\",\"label\":\"Tema de prueba uno\"},\n      {\"id\":\"c_dos\",\"label\":\"Tema de prueba dos\"},\n      {\"id\":\"c_tres\",\"label\":\"Tema de prueba tres\"}\n    ],\n    \"nodos\": [\n      {\n        \"id\": \"p_inicio\",\n        \"cat\": \"c_uno\",\n        \"q\": \"¿Qué la trae?\",\n        \"alias\": [\"qué le pasa\",\"motivo\"],\n        \"min\": 1,\n        \"r\": [{\"t\":\"Respuesta de prueba.\",\"anota\":\"Motivo de prueba\"}],\n        \"abre\": [\"p_uno_b\"]\n      },\n      {\n        \"id\": \"p_uno_b\",\n        \"cat\": \"c_uno\",\n        \"q\": \"Pregunta de prueba uno B\",\n        \"oculto\": true,\n        \"min\": 1,\n        \"r\": [{\"t\":\"Respuesta de prueba uno B.\",\"reaccion\":{\"dolor\":0.6,\"mano\":\"pecho\"}}],\n        \"set\": [\"f_a\"]\n      },\n      {\n        \"id\": \"p_dos_a\",\n        \"cat\": \"c_dos\",\n        \"q\": \"Pregunta de prueba dos A\",\n        \"min\": 1,\n        \"r\": [{\"t\":\"Respuesta de prueba dos A.\",\"aspecto\":{\"sudor\":0.5}}]\n      },\n      {\n        \"id\": \"p_dos_b\",\n        \"cat\": \"c_dos\",\n        \"q\": \"Pregunta de prueba dos B\",\n        \"min\": 1,\n        \"r\": [{\"t\":\"Respuesta de prueba dos B.\"}],\n        \"set\": [\"f_b\"]\n      },\n      {\n        \"id\": \"p_tres_a\",\n        \"cat\": \"c_tres\",\n        \"q\": \"Pregunta de prueba tres A\",\n        \"min\": 1,\n        \"r\": [{\"t\":\"Respuesta de prueba tres A.\",\"anota\":\"Anotación de prueba\"}]\n      },\n      {\n        \"id\": \"a_camilla\",\n        \"q\": \"Pasar a la camilla\",\n        \"tipo\": \"accion\",\n        \"min\": 1,\n        \"r\": [{\"t\":\"Se acuesta en la camilla.\"}],\n        \"set\": [\"en_camilla\"],\n        \"alias\": [\"camilla\"]\n      },\n      {\n        \"id\": \"ex_cor\",\n        \"q\": \"Auscultar el corazón\",\n        \"tipo\": \"examen\",\n        \"min\": 2,\n        \"requiere\": [\"en_camilla\"],\n        \"r\": [{\"t\":\"Hallazgo de prueba.\",\"anota\":\"hallazgo de prueba\"}]\n      },\n      {\n        \"id\": \"ex_abdomen\",\n        \"q\": \"Palpar el abdomen\",\n        \"tipo\": \"examen\",\n        \"min\": 2,\n        \"requiere\": [\"en_camilla\"],\n        \"r\": [{\"t\":\"Hallazgo de prueba.\"}]\n      },\n      {\n        \"id\": \"e_ecg\",\n        \"item\": \"ecg\",\n        \"q\": \"Estudio de prueba con trazado\",\n        \"tipo\": \"estudio\",\n        \"min\": 5,\n        \"r\": [{\"t\":\"Resultado de prueba del trazado.\"}],\n        \"set\": [\"ecg_hecho\"],\n        \"papel\": \"pp_ecg\"\n      },\n      {\n        \"id\": \"e_lab\",\n        \"item\": \"hemograma\",\n        \"q\": \"Estudio de prueba con informe\",\n        \"tipo\": \"estudio\",\n        \"r\": [{\"t\":\"Resultado de prueba uno. Resultado de prueba dos.\"}],\n        \"set\": [\"lab_hecho\"],\n        \"papel\": \"pp_lab\"\n      },\n      {\n        \"id\": \"t_trat\",\n        \"item\": \"paracetamol_vo\",\n        \"q\": \"Tratamiento de prueba\",\n        \"tipo\": \"tratamiento\",\n        \"r\": [{\"t\":\"Dado.\"}],\n        \"set\": [\"trat_hecho\"],\n        \"enfermera\": \"Respuesta de prueba: listo.\"\n      }\n    ],\n    \"papeles\": {\n      \"pp_ecg\": {\"tipo\":\"ecg\",\"titulo\":\"el trazado de prueba\",\"fc\":70,\"st\":{}},\n      \"pp_lab\": {\"tipo\":\"informe\",\"titulo\":\"el informe de prueba\",\"encabezado\":\"Laboratorio de prueba\"}\n    },\n    \"jefe\": {\n      \"entra\": \"A ver, contame la prueba.\",\n      \"aprueba\": \"Prueba aprobada.\",\n      \"hipotesis_errada\": \"Pista de prueba: volvé a pensarlo.\",\n      \"plan_errado\": \"Pista de prueba: ese plan no.\",\n      \"min\": 1,\n      \"pistas\": [{\"falta\":[\"ecg_hecho\"],\"t\":\"Pista de prueba: falta el estudio.\"}],\n      \"intercepta\": [],\n      \"hipotesis\": [\n        {\"id\":\"s_uno\",\"label\":\"Sospecha de prueba uno\",\"correcta\":true},\n        {\"id\":\"s_dos\",\"label\":\"Sospecha de prueba dos\"}\n      ],\n      \"planes\": [\n        {\"id\":\"pl_si\",\"label\":\"Plan de prueba correcto\",\"correcta\":true},\n        {\"id\":\"pl_no\",\"label\":\"Plan de prueba incorrecto\"}\n      ]\n    },\n    \"destinos\": {\n      \"alta\": {\"t\":\"Destino de prueba: alta.\",\"veredicto\":\"error\"},\n      \"observacion\": {\"t\":\"Destino de prueba: observación.\",\"veredicto\":\"con faltas\"},\n      \"pase_clinica\": {\n        \"requiere\": [\"ecg_hecho\",\"trat_hecho\"],\n        \"t\": \"Destino de prueba: pase completo.\",\n        \"veredicto\": \"bien\"\n      },\n      \"pase_clinica_incompleto\": {\"t\":\"Destino de prueba: pase incompleto.\",\"veredicto\":\"con faltas\"}\n    },\n    \"no_terminal\": [\"rechazado\"],\n    \"medidas\": [\n      {\"id\":\"puerta_ecg_hecho\",\"label\":\"Minutos hasta el estudio de prueba\",\"meta\":10},\n      {\"id\":\"datos\",\"label\":\"Datos de prueba encontrados\",\"de\":[\"f_a\",\"f_b\"]},\n      {\"id\":\"pistas\",\"label\":\"Pistas pedidas al jefe\"}\n    ],\n    \"enfermera\": {\"nombre\":\"Enfermera de prueba\",\"presenta\":\"Texto de prueba.\",\"llama\":\"¡Ana P.!\"},\n    \"requiere_msg\": {\"en_camilla\":\"Respuesta de prueba: ¿me acuesto?\"},\n    \"camilla\": {\"flag\":\"en_camilla\",\"accion\":\"a_camilla\"}\n  },\n  \"conducta\": {\n    \"sabe\": \"e_ecg\",\n    \"antes\": \"Texto de prueba: todavía no sabemos qué tiene.\",\n    \"antes_sospecha\": \"Texto de prueba: usted sospecha {x}, falta confirmarlo.\",\n    \"sin_leer\": \"Texto de prueba: el estudio está hecho y no lo leyó.\",\n    \"temprano\": \"Texto de prueba: esto va, pero es temprano.\",\n    \"despues\": [\"paracetamol_vo\"],\n    \"frena\": {\n      \"ketorolac\": {\"porque\":\"Texto de prueba: esto no se pasa.\",\"fuente\":{\"doc\":\"prueba\",\"cita\":\"prueba\"}}\n    }\n  },\n  \"sospechas\": {\n    \"motivo\": \"Prueba.\",\n    \"sospechas\": [\n      {\n        \"id\": \"s_uno\",\n        \"label\": \"Sospecha de prueba uno\",\n        \"items\": [\n          {\n            \"id\": \"p_uno_b\",\n            \"tipo\": \"pregunta\",\n            \"por\": \"Prueba.\",\n            \"fuente\": {\"doc\":\"prueba\",\"cita\":\"prueba\"}\n          },\n          {\"id\":\"ex_cor\",\"tipo\":\"examen\",\"por\":\"Prueba.\",\"fuente\":{\"doc\":\"prueba\",\"cita\":\"prueba\"}},\n          {\"id\":\"ecg\",\"tipo\":\"estudio\",\"por\":\"Prueba.\",\"fuente\":{\"doc\":\"prueba\",\"cita\":\"prueba\"}},\n          {\n            \"id\": \"paracetamol\",\n            \"tipo\": \"medicacion\",\n            \"por\": \"Prueba.\",\n            \"fuente\": {\"doc\":\"prueba\",\"cita\":\"prueba\"}\n          }\n        ]\n      },\n      {\n        \"id\": \"s_dos\",\n        \"label\": \"Sospecha de prueba dos\",\n        \"items\": [\n          {\n            \"id\": \"p_dos_a\",\n            \"tipo\": \"pregunta\",\n            \"por\": \"Prueba.\",\n            \"fuente\": {\"doc\":\"prueba\",\"cita\":\"prueba\"}\n          },\n          {\n            \"id\": \"hemograma\",\n            \"tipo\": \"estudio\",\n            \"por\": \"Prueba.\",\n            \"fuente\": {\"doc\":\"prueba\",\"cita\":\"prueba\"}\n          }\n        ]\n      }\n    ]\n  }\n}\n```"}</script>
+<script>(function cliente(S, motor) {
+  const CHAVE = 'guardia-pedidos-v1', VELHA = 'guardia-pedido-de-caso';
+  const $ = (id) => document.getElementById(id);
+  const f = $('f');
+  const CAMPOS = S.perguntas.flatMap((q) => q.campos.map((c) => Object.assign({ q: q.n }, c))).concat(S.fim);
+  const POR_NOME = Object.fromEntries(CAMPOS.map((c) => [c.nome, c]));
+  const vazio = (v) => v == null || v === '' || (Array.isArray(v) && !v.length);
+  const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  let guardaOk = true;
+
+  function carrega() {
+    try {
+      const s = JSON.parse(localStorage.getItem(CHAVE) || 'null');
+      if (s && Array.isArray(s.casos)) return s;
+      const v = JSON.parse(localStorage.getItem(VELHA) || 'null');
+      if (!v) return null;
+      const d = {};
+      for (const k of Object.keys(v)) { const m = k.match(/^r(\d+)$/); if (m && v[k]) d['q' + m[1]] = v[k]; }
+      if (v.livre) d.livre = v.livre;
+      return { quem: v.quem || '', atual: '', casos: [{ id: novoId(), atualizado: Date.now(), dados: d }] };
+    } catch (e) { guardaOk = false; return null; }
+  }
+  const st = carrega() || { quem: '', atual: '', casos: [] };
+  function salva() {
+    try { localStorage.setItem(CHAVE, JSON.stringify(st)); guardaOk = true; } catch (e) { guardaOk = false; }
+    $('semguarda').hidden = guardaOk;
+  }
+  const atual = () => st.casos.find((c) => c.id === st.atual);
+
+  /* form <-> data */
+  const rotulo = (c, v) => { const o = (c.ops || []).find((x) => x.valor === v); return o ? o.rotulo : v; };
+  function le(c) {
+    if (c.tipo === 'um') { const i = f.querySelector('input[name="' + c.nome + '"]:checked'); return i ? i.value : ''; }
+    if (c.tipo === 'varios') return [...f.querySelectorAll('input[name="' + c.nome + '"]:checked')].map((i) => i.value);
+    return f.elements[c.nome].value.trim();
+  }
+  const dados = () => Object.fromEntries(CAMPOS.map((c) => [c.nome, le(c)]).filter(([, v]) => !vazio(v)));
+  const acha = (c, x) => { const s = String(x).trim().toLowerCase(); const o = c.ops.find((o) => o.valor.toLowerCase() === s || o.rotulo.toLowerCase() === s); return o ? o.valor : null; };
+  /* returns the option values it could not place */
+  function escreve(c, v) {
+    if (c.ops) {
+      const pedidos = (Array.isArray(v) ? v : vazio(v) ? [] : [v]).map(String), quer = new Set(), recusados = [];
+      for (const x of pedidos) { const a = acha(c, x); if (a) quer.add(a); else recusados.push(x); }
+      if (c.tipo === 'um' && quer.size > 1) recusados.push(...[...quer].slice(1));
+      const fica = c.tipo === 'um' ? new Set([...quer].slice(0, 1)) : quer;
+      for (const i of f.querySelectorAll('input[name="' + c.nome + '"]')) i.checked = fica.has(i.value);
+      return recusados;
+    }
+    const el = f.elements[c.nome];
+    el.value = vazio(v) ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v);
+    cresce(el);
+    return [];
+  }
+  const mostra = (d) => { for (const c of CAMPOS) escreve(c, d[c.nome]); };
+  function cresce(t) { if (!t || t.tagName !== 'TEXTAREA') return; t.style.height = 'auto'; t.style.height = Math.max(t.rows > 2 ? 78 : 56, t.scrollHeight + 2) + 'px'; }
+
+  /* text that is sent */
+  const respondida = (q, d) => q.campos.some((c) => !vazio(d[c.nome]));
+  const titulo = (c, i) => { const t = (c.dados.q1 || '').split('\n')[0].trim(); return t ? (t.length > 60 ? t.slice(0, 57) + '...' : t) : 'Caso ' + (i + 1) + ', sem título'; };
+  function resposta(q, d) {
+    if (q.n === 4) { const p = [d.q4_nome, d.q4_idade, d.q4_sexo && rotulo(POR_NOME.q4_sexo, d.q4_sexo).toLowerCase()].filter((x) => !vazio(x)); return p.join(', '); }
+    const linhas = [];
+    const grade = q.campos.filter((c) => c.grade && !vazio(d[c.nome]));
+    if (grade.length) for (const v of ['bien', 'con faltas', 'error', 'error grave']) {
+      const ds = grade.filter((c) => d[c.nome] === v).map((c) => c.rotulo);
+      if (ds.length) linhas.push(rotulo(grade[0], v) + ': ' + ds.join(', '));
+    }
+    for (const c of q.campos) {
+      if (c.grade) continue;
+      const v = d[c.nome];
+      if (vazio(v)) continue;
+      const t = Array.isArray(v) ? v.map((x) => rotulo(c, x)).join(', ') : c.ops ? rotulo(c, v) : v;
+      linhas.push(c.principal ? t : c.rotulo + ': ' + t);
+    }
+    return linhas.join('\n');
+  }
+  function texto(casos) {
+    const out = ['Pedido de caso: Guardia', 'Quem preenche: ' + (st.quem || '(sem nome)')];
+    casos.forEach((caso) => {
+      const i = st.casos.indexOf(caso), d = caso.dados;
+      out.push('', '---', '', '# ' + titulo(caso, i));
+      let s = '';
+      for (const q of S.perguntas) {
+        if (q.secao !== s) { s = q.secao; out.push('', '## ' + s); }
+        out.push('', '**' + q.n + '. ' + (q.essencial ? '✱ ' : '') + q.titulo + '**', resposta(q, d) || '(em branco)');
+      }
+      if (d.livre) out.push('', '## Livre', '', d.livre);
+    });
+    return out.join('\n');
+  }
+
+  /* screen */
+  function pintaLista() {
+    const ul = $('lista');
+    ul.textContent = '';
+    st.casos.forEach((c, i) => {
+      const li = document.createElement('li'), b = document.createElement('button'), t = document.createElement('span'), m = document.createElement('small');
+      b.type = 'button'; b.dataset.id = c.id; b.className = 'caso' + (c.id === st.atual ? ' aberto' : '');
+      if (c.id === st.atual) b.setAttribute('aria-current', 'true');
+      const ess = S.perguntas.filter((q) => q.essencial), feitas = ess.filter((q) => respondida(q, c.dados)).length;
+      t.textContent = titulo(c, i);
+      m.textContent = feitas + ' de ' + ess.length + ' essenciais' + (c.enviado && c.enviado >= c.atualizado ? ' · mandado' : '');
+      b.append(t, m); li.append(b); ul.append(li);
+    });
+    $('ntodos').textContent = st.casos.length > 1 ? ' (' + st.casos.length + ')' : '';
+    $('watodos').href = 'https://wa.me/?text=' + encodeURIComponent(texto(st.casos));
+  }
+  function atualiza() {
+    const c = atual(), d = c.dados, ess = S.perguntas.filter((q) => q.essencial), feitas = ess.filter((q) => respondida(q, d)).length;
+    $('pt').textContent = 'Essenciais: ' + feitas + ' de ' + ess.length;
+    $('pt2').textContent = ' · Respondidas: ' + S.perguntas.filter((q) => respondida(q, d)).length + ' de ' + S.perguntas.length;
+    $('pm').style.width = (feitas / ess.length * 100) + '%';
+    $('pm').classList.toggle('ok', feitas === ess.length);
+    for (const q of S.perguntas) $('b' + q.n).classList.toggle('feito', respondida(q, d));
+    $('casoNome').textContent = titulo(c, st.casos.indexOf(c));
+    $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(texto([c]));
+    pintaLista();
+  }
+  function sincroniza() {
+    const c = atual();
+    c.dados = dados(); c.atualizado = Date.now();
+    salva(); atualiza();
+  }
+  function abrir(id) {
+    if (!st.casos.some((c) => c.id === id)) return false;
+    st.atual = id; mostra(atual().dados); salva(); atualiza(); $('aviso').textContent = '';
+    return true;
+  }
+  function novoCaso(d) {
+    const c = { id: novoId(), atualizado: Date.now(), dados: d || {} };
+    st.casos.push(c); abrir(c.id);
+    return c.id;
+  }
+  /* returns what it could not use: unknown names, and "name: value" for option values that do not exist */
+  function preencher(obj) {
+    const nao = [];
+    for (const [k, v] of Object.entries(obj || {})) {
+      if (k === 'quem') { st.quem = String(v); $('quem').value = st.quem; continue; }
+      if (!POR_NOME[k]) { nao.push(k); continue; }
+      for (const r of escreve(POR_NOME[k], v)) nao.push(k + ': ' + r);
+    }
+    sincroniza();
+    return nao;
+  }
+  /* a list of cases in JSON, as another AI answers: with or without a code block, a list or {casos: [...]} */
+  function importar(txt) {
+    const s = String(txt || ''), ini = s.search(/[[{]/), fim = Math.max(s.lastIndexOf(']'), s.lastIndexOf('}'));
+    if (ini < 0 || fim < ini) throw new Error('Não achei JSON no texto colado.');
+    let v;
+    try { v = JSON.parse(s.slice(ini, fim + 1)); } catch (e) { throw new Error('O JSON colado não fecha: ' + e.message); }
+    const lista = Array.isArray(v) ? v : Array.isArray(v.casos) ? v.casos : [v];
+    const itens = lista.filter((x) => x && typeof x === 'object' && !Array.isArray(x));
+    if (!itens.length) throw new Error('A lista colada não tem nenhum caso.');
+    const problemas = [], ids = [];
+    itens.forEach((obj, i) => {
+      if (i > 0 || Object.keys(atual().dados).length) novoCaso();
+      ids.push(st.atual);
+      for (const p of preencher(obj)) problemas.push('caso ' + (i + 1) + ', ' + p);
+    });
+    return { casos: ids.length, ids, problemas };
+  }
+  const falta = (c) => S.perguntas.filter((q) => q.essencial && !respondida(q, c.dados)).map((q) => q.n);
+  const marcaMandado = (casos) => { const t = Date.now(); for (const c of casos) c.enviado = t; salva(); pintaLista(); };
+  async function copia(casos, onde) {
+    try {
+      await navigator.clipboard.writeText(texto(casos));
+      marcaMandado(casos);
+      onde.textContent = 'Copiado. Cole numa mensagem ou num e-mail e mande.';
+    } catch (e) {
+      onde.textContent = 'O navegador não deixou copiar. Use o botão do WhatsApp.';
+    }
+  }
+
+  /* start */
+  if (!st.casos.length) st.casos.push({ id: novoId(), atualizado: Date.now(), dados: {} });
+  if (!atual()) st.atual = st.casos[st.casos.length - 1].id;
+  $('quem').value = st.quem || '';
+  mostra(atual().dados); salva(); atualiza();
+  function leEndereco() {
+    if (!location.hash.startsWith('#respostas=')) return;
+    try {
+      const obj = JSON.parse(decodeURIComponent(location.hash.slice(11)));
+      novoCaso();
+      preencher(obj);
+      history.replaceState(null, '', location.pathname + location.search);
+    } catch (e) { $('aviso').textContent = 'O endereço trazia respostas que não deu para ler.'; }
+  }
+  leEndereco();
+  addEventListener('hashchange', leEndereco);
+
+  f.addEventListener('submit', (e) => e.preventDefault());
+  f.addEventListener('input', (e) => { cresce(e.target); sincroniza(); $('aviso').textContent = ''; });
+  $('quem').addEventListener('input', () => { st.quem = $('quem').value.trim(); salva(); pintaLista(); atualiza(); });
+  /* a marked option is unmarked by touching it again */
+  f.addEventListener('pointerdown', (e) => { const l = e.target.closest('.chip'); if (!l) return; const i = l.querySelector('input[type=radio]'); if (i) i.dataset.era = i.checked ? '1' : ''; });
+  f.addEventListener('click', (e) => { const i = e.target; if (i.type === 'radio' && i.dataset.era === '1') { i.checked = false; i.dataset.era = ''; sincroniza(); } });
+  $('lista').addEventListener('click', (e) => { const b = e.target.closest('button.caso'); if (b) { abrir(b.dataset.id); $('f').scrollIntoView({ behavior: 'smooth' }); } });
+  $('novo').addEventListener('click', () => { novoCaso(); $('f').scrollIntoView({ behavior: 'smooth' }); });
+  $('copiar').addEventListener('click', () => { const c = atual(), x = falta(c); copia([c], $('aviso')).then(() => { if (x.length) $('aviso').textContent += ' Ainda em branco entre as essenciais: ' + x.join(', ') + '.'; }); });
+  $('wa').addEventListener('click', () => { const c = atual(), x = falta(c); marcaMandado([c]); if (x.length) $('aviso').textContent = 'Ainda em branco entre as essenciais: ' + x.join(', ') + '. Dá para mandar assim mesmo.'; });
+  $('copiartodos').addEventListener('click', () => copia(st.casos, $('avisotodos')));
+  $('watodos').addEventListener('click', () => marcaMandado(st.casos));
+  $('apagar').addEventListener('click', () => { if ($('dl').showModal) $('dl').showModal(); });
+  $('nao').addEventListener('click', () => $('dl').close());
+  $('sim').addEventListener('click', () => {
+    st.casos = st.casos.filter((c) => c.id !== st.atual);
+    $('dl').close();
+    if (!st.casos.length) { novoCaso(); return; }
+    abrir(st.casos[st.casos.length - 1].id);
+  });
+
+  /* the ready prompt for another AI, and reading its answer back */
+  const prompt = () => S.prompt;
+  $('gprompt').textContent = S.prompt;
+  async function copiaPrompt(depois) {
+    try { await navigator.clipboard.writeText(prompt()); $('gaviso').textContent = 'Prompt copiado. ' + depois; } catch (e) { $('gaviso').textContent = 'O navegador não deixou copiar. Abra "Ver o prompt", selecione e copie.'; }
+  }
+  $('gcopiar').addEventListener('click', () => copiaPrompt('Cole no ChatGPT e mande.'));
+  $('gabrir').addEventListener('click', () => copiaPrompt('Cole na conversa que abriu e mande.'));
+  $('irgerar').addEventListener('click', (e) => { e.preventDefault(); $('gerar').open = true; $('gerar').scrollIntoView(); $('gerar').querySelector('summary').focus(); });
+  $('gimportar').addEventListener('click', () => {
+    try {
+      const r = importar($('gcola').value);
+      $('gcola').value = '';
+      $('gaviso').textContent = (r.casos === 1 ? '1 caso importado' : r.casos + ' casos importados') + '. Revise cada um na lista acima antes de mandar.'
+        + (r.problemas.length ? ' Ficou de fora: ' + r.problemas.slice(0, 8).join('; ') + (r.problemas.length > 8 ? '; e mais ' + (r.problemas.length - 8) : '') + '.' : '');
+    } catch (e) { $('gaviso').textContent = e.message; }
+  });
+  /* a very long text does not fit in a WhatsApp link */
+  const LONGO = 7000;
+  for (const [id, aviso] of [['wa', 'aviso'], ['watodos', 'avisotodos']]) {
+    $(id).addEventListener('click', (e) => { if ($(id).href.length > LONGO) { e.preventDefault(); e.stopImmediatePropagation(); $(aviso).textContent = 'Ficou longo demais para o WhatsApp. Use Copiar e cole na conversa.'; } }, true);
+  }
+
+  /* a whole case in one JSON: the same check the game runs, here in the browser */
+  let kit = null;
+  const motorPronto = () => kit || (kit = motor());
+  function conferirCaso(txt) {
+    const k = motorPronto();
+    const r = k.confere.confere(String(txt || ''), k.base, k.jogo);
+    const id = r.resumo ? r.resumo.id : '';
+    let arquivo = null;
+    if (!r.erros.length && r.resumo) {
+      const P = k.confere.lePacote(txt);
+      arquivo = { nome: id + '.json', texto: JSON.stringify(Object.assign({ formato: k.confere.FORMATO }, P), null, 2) + '\n' };
+    }
+    const mensagem = r.erros.length && !r.pedido
+      ? 'O conferidor do jogo achou ' + (r.erros.length === 1 ? '1 problema' : r.erros.length + ' problemas') + (id ? ' no caso "' + id + '"' : '') + '. Corrija cada um e devolva o JSON inteiro, num bloco de código só.\n\n'
+        + r.erros.map((e, i) => (i + 1) + '. ' + e).join('\n')
+        + (r.avisos.length ? '\n\nAvisos (corrija se fizer sentido para o caso):\n' + r.avisos.map((a) => '- ' + a).join('\n') : '')
+      : '';
+    return { erros: r.erros, avisos: r.avisos, resumo: r.resumo, pedido: !!r.pedido, mensagem, arquivo };
+  }
+  let ultimo = null, ultimoTxt = '';
+  const el = (tag, txt, cls) => { const e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; };
+  function mostraConferencia(txt) {
+    ultimoTxt = txt;
+    $('caviso').textContent = '';
+    try { ultimo = conferirCaso(txt); } catch (e) { ultimo = { erros: ['A conferência falhou: ' + e.message], avisos: [], resumo: null, pedido: false, mensagem: '', arquivo: null }; }
+    const r = ultimo, box = $('cres');
+    box.replaceChildren();
+    if (r.pedido) {
+      box.append(el('p', 'Isto é um pedido de caso (as 16 perguntas), não um caso completo. Dá para abrir cada pedido na lista "Seus casos", ou pedir o caso completo com o prompt do passo 1.', 'cpedido'));
+    } else if (r.erros.length) {
+      box.append(el('p', r.erros.length === 1 ? '1 erro: o jogo não roda o caso assim.' : r.erros.length + ' erros: o jogo não roda o caso assim.', 'cruim'));
+      const ol = el('ol', null, 'cerros');
+      for (const e of r.erros.slice(0, 60)) ol.append(el('li', e));
+      if (r.erros.length > 60) ol.append(el('li', 'e mais ' + (r.erros.length - 60)));
+      box.append(ol);
+    } else {
+      box.append(el('p', 'Nenhum erro. O jogo roda este caso.', 'cbom'));
+      const s = r.resumo, dl = el('dl', null, 'cresumo');
+      const nos = Object.entries(s.nodos).map(([t, n]) => n + ' ' + t).join(', ');
+      for (const [k, v] of [['Caso', s.titulo + ' (' + s.id + ')'], ['Diagnóstico', s.verdad], ['Paciente', s.paciente], ['Nós', s.total + (nos ? ': ' + nos : '')],
+        ['Destinos', s.destinos.map((d) => d.destino + ': ' + d.veredicto).join('; ')], ['Hipótese certa', s.hipotese], ['Plano certo', s.plano]]) {
+        if (!v) continue;
+        dl.append(el('dt', k), el('dd', v));
+      }
+      const jogar = el('p', 'Para jogar já: baixe o arquivo, abra ', 'dica');
+      const link = el('a', 'o jogo');
+      link.href = S.jogo; link.target = '_blank'; link.rel = 'noopener';
+      const repo = el('a', 'casos/novos no GitHub do jogo');
+      repo.href = S.repo; repo.target = '_blank'; repo.rel = 'noopener';
+      jogar.append(link, ', e no menu escolha "Abrir caso de arquivo". Para entrar no jogo de todos, suba o arquivo em ', repo, ' (Add file, Upload files) ou mande para o dono. Ele entra como rascunho, e a parte clínica é revisada antes de valer.');
+      box.append(dl, jogar);
+    }
+    if (r.avisos.length) {
+      box.append(el('p', 'Avisos', 'sub'));
+      const ul = el('ul', null, 'cavisos');
+      for (const a of r.avisos) ul.append(el('li', a));
+      box.append(ul);
+    }
+    box.hidden = false;
+    $('cbaixar').hidden = !r.arquivo;
+    $('ccopiarerros').hidden = !r.mensagem;
+    $('cpedido').hidden = !r.pedido;
+  }
+  $('cprompt').textContent = S.prompt_caso;
+  async function copiaPromptCaso(depois) {
+    try { await navigator.clipboard.writeText(S.prompt_caso); $('caviso').textContent = 'Prompt copiado. ' + depois; } catch (e) { $('caviso').textContent = 'O navegador não deixou copiar. Abra "Ver o prompt", selecione e copie.'; }
+  }
+  $('ccopiarprompt').addEventListener('click', () => copiaPromptCaso('Cole no ChatGPT e mande.'));
+  $('cabrir').addEventListener('click', () => copiaPromptCaso('Cole na conversa que abriu e mande.'));
+  $('cconferir').addEventListener('click', () => {
+    if (!$('ccola').value.trim()) { $('caviso').textContent = 'Cole a resposta da IA ou escolha o arquivo.'; return; }
+    mostraConferencia($('ccola').value);
+  });
+  $('cfile').addEventListener('change', async () => {
+    const f = $('cfile').files[0];
+    $('cfile').value = '';
+    if (!f) return;
+    if (f.size > 3e6) { $('caviso').textContent = 'Arquivo grande demais para um caso (' + Math.round(f.size / 1e6) + ' MB).'; return; }
+    try { mostraConferencia(await f.text()); } catch (e) { $('caviso').textContent = 'Não consegui ler o arquivo: ' + e.message; }
+  });
+  /* inside Claude the page cannot download by itself: the viewer's save goes through the downloads capability */
+  let salvaClaude = null;
+  if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then((d) => { salvaClaude = d; }, () => {});
+  const ERRO_SALVAR = { declined: 'Download cancelado.', rate_limited: 'Já há um download esperando resposta; tente de novo em instantes.', host_unavailable: 'Este aplicativo não salva arquivos. Abra a página num navegador ou num computador.' };
+  $('cbaixar').addEventListener('click', async () => {
+    if (!ultimo || !ultimo.arquivo) return;
+    if (salvaClaude) {
+      try {
+        await salvaClaude.save({ filename: ultimo.arquivo.nome, data: ultimo.arquivo.texto });
+        $('caviso').textContent = 'Baixado: ' + ultimo.arquivo.nome + '.';
+      } catch (e) { $('caviso').textContent = ERRO_SALVAR[e && e.code] || 'Não deu para baixar aqui.'; }
+      return;
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ultimo.arquivo.texto], { type: 'application/json' }));
+    a.download = ultimo.arquivo.nome;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    $('caviso').textContent = 'Baixado: ' + ultimo.arquivo.nome + '.';
+  });
+  $('ccopiarerros').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(ultimo.mensagem); $('caviso').textContent = 'Copiado. Cole na mesma conversa com a IA; depois confira de novo o que ela devolver.'; } catch (e) { $('caviso').textContent = 'O navegador não deixou copiar.'; }
+  });
+  $('cpedido').addEventListener('click', () => {
+    try {
+      const r = importar(ultimoTxt);
+      $('caviso').textContent = (r.casos === 1 ? '1 pedido entrou' : r.casos + ' pedidos entraram') + ' na lista "Seus casos".';
+      $('cpedido').hidden = true;
+    } catch (e) { $('caviso').textContent = e.message; }
+  });
+
+  window.fichaGuardia = Object.freeze({
+    importar,
+    prompt,
+    promptCaso: () => S.prompt_caso,
+    conferirCaso,
+    esquema: S,
+    casos: () => st.casos.map((c, i) => ({ id: c.id, titulo: titulo(c, i), dados: Object.assign({}, c.dados), aberto: c.id === st.atual })),
+    novoCaso: () => novoCaso(),
+    abrir,
+    preencher,
+    dados: () => Object.assign({}, atual().dados),
+    texto: () => texto([atual()]),
+    textoTodos: () => texto(st.casos),
+  });
+})(JSON.parse(document.getElementById('ficha-esquema').textContent), () => ({
+confere: (function (globalThis) {
+// The rules a case must meet, in one file that runs in Node (valida.mjs, pacote.mjs) and in the request page, in the browser.
+// No imports: what it needs from the game (the 3D look and gestures, the cast, the face lots) comes in as K.
+// A whole case can travel as one JSON file, the "pacote": { formato, caso, conducta, sospechas, charla }.
+// globalThis.CONFERE = { valida, completa, preenche, lePacote, confere, resumo, and the closed lists }
+(function (raiz) {
+'use strict';
+/* what the game knows how to do: anything else in a case would be silently ignored, so it is an error here */
+const TIPOS = ['pregunta', 'accion', 'examen', 'estudio', 'tratamiento'];
+const ESTADOS_BASE = ['bien', 'dolor', 'grave'];
+const CLOSES = ['puno', 'sudor', 'palidez'];
+const BOLSILLOS = ['cigarrillos'];
+const SELLOS = ['alta', 'observacion', 'pase'];
+const SERVICIOS = ['coronaria', 'clinica', 'cirugia', 'terapia'];
+const VEREDICTOS = ['bien', 'con faltas', 'error', 'error grave', 'rechazado'];
+const DERIVACIONES = ['I', 'II', 'III', 'aVR', 'aVL', 'aVF', 'V1', 'V2', 'V3', 'V4', 'V5', 'V6'];
+const SENALAR_PACIENTE = ['frente', 'bolsillo'];
+const ENTRADAS = ['epigastrio', 'pecho', 'frente', 'ninguna'];
+const REVISION = ['rascunho', 'revisado'];
+
+const ehObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+const ehTexto = (x) => typeof x === 'string' && x.trim() !== '';
+
+
+/* jogo = what the game lends: { ASPECTO, GESTOS, ELENCO, SORTEO, ROSTROS, ROSTRO_SEXO } (valida.mjs in Node, the page in the browser) */
+function valida(P, jogo) {
+  const { ASPECTO, GESTOS, ELENCO, SORTEO, ROSTROS, ROSTRO_SEXO } = jogo;
+  const E = [], erro = (onde, msg) => E.push(`${onde}: ${msg}`);
+  const c = P.caso;
+  if (!ehObj(c)) return ['caso.json: tem que ser um objeto'];
+
+  /* ---------- o básico ---------- */
+  for (const k of ['id', 'titulo', 'verdad', 'apertura', 'estado']) if (!ehTexto(c[k])) erro('caso', `falta "${k}" (texto)`);
+  if (c.revision !== undefined && !REVISION.includes(c.revision)) erro('caso.revision', `"${c.revision}" não existe (sim: ${REVISION.join(', ')})`);
+  if (c.revision === 'revisado' && !(Array.isArray(c.fuentes) && c.fuentes.length)) erro('caso.fuentes', 'um caso revisado precisa da lista de fontes');
+  const pac = c.paciente;
+  if (!ehObj(pac)) erro('caso.paciente', 'falta');
+  else {
+    if (!ehTexto(pac.nombre)) erro('paciente.nombre', 'falta');
+    if (!Number.isInteger(pac.edad) || pac.edad < 14 || pac.edad > 110) erro('paciente.edad', `tem que ser um inteiro de 14 a 110, veio ${JSON.stringify(pac.edad)}`);
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(pac.hora || '')) erro('paciente.hora', `formato HH:MM, veio ${JSON.stringify(pac.hora)}`);
+    if (pac.bolsillo !== undefined && !BOLSILLOS.includes(pac.bolsillo)) erro('paciente.bolsillo', `"${pac.bolsillo}" não tem desenho (sim: ${BOLSILLOS.join(', ')})`);
+    if (pac.presentacion !== undefined) {
+      if (!Array.isArray(pac.presentacion) || !pac.presentacion.length) erro('paciente.presentacion', 'lista com ao menos um passo');
+      else pac.presentacion.forEach((p, i) => {
+        const ult = i === pac.presentacion.length - 1;
+        if (!ehTexto(p.dice)) erro(`paciente.presentacion[${i}]`, 'falta "dice"');
+        if (ult && p.responde !== undefined) erro(`paciente.presentacion[${i}]`, 'o último passo só tem "dice": quem responde é a pergunta de abertura');
+        if (!ult && !ehTexto(p.responde)) erro(`paciente.presentacion[${i}]`, 'falta "responde"');
+        if (p.escribe !== undefined && p.escribe !== 'nombre') erro(`paciente.presentacion[${i}].escribe`, 'só "nombre"');
+      });
+    }
+    if (typeof pac.figura === 'string') { if (!ROSTROS.includes(pac.figura)) erro('paciente.figura', `"${pac.figura}" não é um rosto desenhado (sim: ${ROSTROS.join(', ')}; ou um objeto com o que o sorteio deve respeitar)`); }
+    else if (pac.figura !== undefined) for (const x of SORTEO.revisa(pac.figura)) erro('paciente.figura', x);
+    if (pac.sexo !== undefined && !['m', 'f'].includes(pac.sexo)) erro('paciente.sexo', '"m" ou "f"');
+    if (pac.sexo && pac.figura && typeof pac.figura === 'object' && pac.figura.sexo && pac.figura.sexo !== pac.sexo) erro('paciente.figura.sexo', `não bate com paciente.sexo "${pac.sexo}"`);
+    if (pac.sexo && typeof pac.figura === 'string' && ROSTROS.includes(pac.figura)) { const r = ROSTRO_SEXO[pac.figura]; if (r && r !== pac.sexo) erro('paciente.figura', `o rosto "${pac.figura}" é ${r}, o paciente é ${pac.sexo}`); }
+    if (pac.entra !== undefined && !ENTRADAS.includes(pac.entra)) erro('paciente.entra', `"${pac.entra}" (sim: ${ENTRADAS.join(', ')})`);
+    if (pac.sale !== undefined && !(ehObj(pac.sale) && Object.entries(pac.sale).every(([k, v]) => ['alta', 'otro'].includes(k) && ehTexto(v)))) erro('paciente.sale', 'objeto { alta, otro } com frases');
+    for (const k of ['permiso', 'ya']) if (pac[k] !== undefined && !ehTexto(pac[k])) erro(`paciente.${k}`, 'frase');
+    for (const k of ['desvios', 'igual', 'quejas']) if (pac[k] !== undefined && !(Array.isArray(pac[k]) && pac[k].every(ehTexto))) erro(`paciente.${k}`, 'lista de frases');
+  }
+  if (c.sede !== undefined && !(ehObj(c.sede) && Object.entries(c.sede).every(([k, v]) => ['hospital', 'consultorio', 'corto', 'hoja'].includes(k) && ehTexto(v)))) erro('caso.sede', 'objeto { hospital, consultorio, corto, hoja } com textos');
+  if (c.sede && c.sede.hoja && !/^[0-9]{3,6}$/.test(c.sede.hoja)) erro('caso.sede.hoja', 'número da folha, só dígitos');
+  if (!ehObj(c.triage) || !ehTexto(c.triage.motivo) || !ehTexto(c.triage.color)) erro('caso.triage', 'precisa de "color" e "motivo"');
+  if (c.ia !== undefined && !(ehObj(c.ia) && ehTexto(c.ia.quien) && ehTexto(c.ia.personalidad))) erro('caso.ia', 'precisa de "quien" e "personalidad" (textos para a IA)');
+  if (!ehObj(c.vitales)) erro('caso.vitales', 'falta');
+
+  /* ---------- como ele aparece em 3D ---------- */
+  if (c.personaje !== undefined) {
+    if (!ehObj(c.personaje) || !ehTexto(c.personaje.modelo)) erro('caso.personaje', 'precisa de "modelo" (id do elenco Rocketbox)');
+    else {
+      const e = ELENCO.find((x) => x.id === c.personaje.modelo);
+      if (!e) erro('personaje.modelo', `"${c.personaje.modelo}" não está no elenco`);
+      if (c.personaje.ropa !== undefined && !ELENCO.some((x) => x.id === c.personaje.ropa)) erro('personaje.ropa', `"${c.personaje.ropa}" não está no elenco`);
+    }
+  }
+  const tenta = (onde, f) => { try { f(); } catch (x) { erro(onde, x.message); } };
+  if (c.aspecto !== undefined) tenta('caso.aspecto', () => ASPECTO.normaliza(c.aspecto));
+
+  /* ---------- flags e estados ---------- */
+  const flags = ehObj(c.flags) ? c.flags : (erro('caso.flags', 'falta'), {});
+  for (const [k, f] of Object.entries(flags)) if (!ehObj(f) || !ehTexto(f.label)) erro(`flags.${k}`, 'precisa de "label"');
+  const flag = (onde, f) => { if (!flags[f]) erro(onde, `flag "${f}" não está em flags`); };
+  const estados = { ...Object.fromEntries(ESTADOS_BASE.map((k) => [k, {}])), ...(c.estados || {}) };
+  if (c.estado && !estados[c.estado]) erro('caso.estado', `"${c.estado}" não existe (sim: ${Object.keys(estados).join(', ')})`);
+  for (const [k, e] of Object.entries(c.estados || {})) {
+    for (const [campo, max] of [['suda', 2], ['palido', 2], ['dolor', 3]]) if (e[campo] !== undefined && !(Number.isInteger(e[campo]) && e[campo] >= 0 && e[campo] <= max)) erro(`estados.${k}.${campo}`, `inteiro de 0 a ${max}`);
+    if (e.aspecto !== undefined) tenta(`estados.${k}.aspecto`, () => ASPECTO.normaliza(e.aspecto));
+  }
+
+  /* ---------- formulario (comum) ---------- */
+  const F = P.formulario, itemsF = new Map(), presF = new Map();
+  for (const k of ['medicacion', 'estudios']) for (const g of F[k] || []) for (const i of g.items) { itemsF.set(i.id, { ...i, tipo: k === 'estudios' ? 'estudio' : 'medicacion' }); for (const p of i.pres || [{ id: i.id }]) presF.set(p.id, i.id); }
+  const fontes = new Map((P.fuentes || []).map((x) => [x.id, x]));
+  /* the shared formulario's doses have their sources checked where the file lives (Node); a page that checks one case skips it */
+  if (P.fuentes) for (const g of F.medicacion || []) for (const i of g.items) for (const p of i.pres) {
+    const x = fontes.get(p.id);
+    if (!x || x.dosis_actual !== p.dosis || !(x.estado === 'sin_dosis' || (x.estado === 'ok' && x.fuente?.cita))) erro('comun/formulario', `"${p.id}" (${p.dosis}) sem fonte conferida em fuentes-formulario.json`);
+  }
+  const noFormulario = (id) => itemsF.has(id) || presF.has(id);
+
+  /* ---------- papéis ---------- */
+  const iniciales = Array.isArray(c.papeles_iniciales) ? c.papeles_iniciales : (erro('caso.papeles_iniciales', 'falta'), []);
+  const idsIni = new Set(iniciales.map((p) => p.id));
+  if (!idsIni.has('hoja')) erro('caso.papeles_iniciales', 'falta a "hoja" (folha de guardia)');
+  for (const p of iniciales) if (!['hoja', 'receta'].includes(p.id)) erro(`papeles_iniciales.${p.id}`, 'o jogo só sabe pôr na mesa "hoja" e "receta"');
+  const papeles = c.papeles || {};
+  for (const [k, p] of Object.entries(papeles)) {
+    if (k === 'receta') continue;
+    if (!['ecg', 'informe'].includes(p.tipo)) erro(`papeles.${k}.tipo`, `"${p.tipo}" (sim: ecg, informe)`);
+    if (p.tipo === 'ecg') {
+      if (typeof p.fc !== 'number') erro(`papeles.${k}.fc`, 'número (lpm)');
+      for (const d of Object.keys(p.st || {})) if (!DERIVACIONES.includes(d)) erro(`papeles.${k}.st`, `derivação "${d}" não existe`);
+    }
+  }
+
+  /* ---------- nós ---------- */
+  const nodos = Array.isArray(c.nodos) ? c.nodos : (erro('caso.nodos', 'falta'), []);
+  const ids = new Map();
+  for (const n of nodos) { if (!ehTexto(n.id)) { erro('nodos', `nó sem id: ${JSON.stringify(n).slice(0, 60)}`); continue; } if (ids.has(n.id)) erro(`nodos.${n.id}`, 'id repetido'); ids.set(n.id, n); }
+  for (const ch of P.charla || []) { if (!ehTexto(ch.id)) erro('charla', 'linha sem id'); else if (ids.has(ch.id)) erro(`charla.${ch.id}`, 'id igual ao de um nó'); if (!ehTexto(ch.q) || !(ehTexto(ch.t) || Array.isArray(ch.r))) erro(`charla.${ch.id}`, 'precisa de "q" e de "t" (ou "r")'); }
+  const nodo = (onde, id) => { if (!ids.has(id)) erro(onde, `nó "${id}" não existe`); };
+  const cats = new Set((c.categorias || []).map((x) => x.id));
+  if (!cats.size) erro('caso.categorias', 'falta');
+  const exames = P.examen ? new Set(Object.keys(P.examen.maniobras || {})) : null;
+  const seta = new Set();
+  for (const n of nodos) {
+    const o = `nodos.${n.id}`, tipo = n.tipo || 'pregunta';
+    if (n.estado !== undefined && !estados[n.estado]) erro(`${o}.estado`, `"${n.estado}" não existe (sim: ${Object.keys(estados).join(', ')})`);
+    if (!TIPOS.includes(tipo)) erro(o, `tipo "${n.tipo}" não existe (sim: ${TIPOS.join(', ')})`);
+    if (!ehTexto(n.q)) erro(o, 'falta "q"');
+    if (tipo === 'pregunta' && !cats.has(n.cat)) erro(o, `cat "${n.cat}" não está em categorias`);
+    if (!Array.isArray(n.r) || !n.r.length) erro(o, 'falta "r" (ao menos uma resposta)');
+    else n.r.forEach((a, i) => {
+      if (!ehTexto(a.t)) erro(`${o}.r[${i}]`, 'falta "t"');
+      for (const f of a.si || []) flag(`${o}.r[${i}].si`, f);
+      if (a.close !== undefined && !CLOSES.includes(a.close)) erro(`${o}.r[${i}].close`, `"${a.close}" não tem quadro (sim: ${CLOSES.join(', ')})`);
+      if (a.reaccion !== undefined) tenta(`${o}.r[${i}].reaccion`, () => GESTOS.normaliza(a.reaccion));
+      if (a.aspecto !== undefined) tenta(`${o}.r[${i}].aspecto`, () => ASPECTO.normaliza(a.aspecto));
+    });
+    if (n.r?.length > 1 && n.r.filter((a) => !a.si).length === 0) erro(o, 'todas as respostas têm "si": falta a resposta padrão');
+    for (const f of n.set || []) { flag(`${o}.set`, f); seta.add(f); }
+    for (const f of n.requiere || []) flag(`${o}.requiere`, f);
+    for (const id of n.abre || []) nodo(`${o}.abre`, id);
+    if (n.requiere_cruce) { nodo(`${o}.requiere_cruce.frase`, n.requiere_cruce.frase); if (!idsIni.has(n.requiere_cruce.papel)) erro(`${o}.requiere_cruce.papel`, `"${n.requiere_cruce.papel}" não está nos papéis iniciais`); }
+    if (tipo === 'estudio' || tipo === 'tratamiento') {
+      if (!n.item) erro(o, `${tipo} precisa de "item" (id do formulario)`);
+      else if (!noFormulario(n.item)) erro(`${o}.item`, `"${n.item}" não está no formulario`);
+    } else if (n.item !== undefined) erro(`${o}.item`, `só estudio e tratamiento têm item`);
+    if (n.papel !== undefined && !papeles[n.papel]) erro(`${o}.papel`, `"${n.papel}" não está em papeles`);
+    if (tipo === 'examen') {
+      if (!(n.requiere || []).includes(c.camilla?.flag || 'en_camilla')) erro(o, 'exame físico se faz na camilla: falta requiere');
+      if (exames && !exames.has(n.id)) erro(o, `exame "${n.id}" não está no catálogo comun/examen.json`);
+    }
+    if (n.min !== undefined && !(Number.isInteger(n.min) && n.min >= 0)) erro(`${o}.min`, 'inteiro ≥ 0');
+  }
+  const ap = ids.get(c.apertura);
+  if (c.apertura && !ap) erro('caso.apertura', `nó "${c.apertura}" não existe`);
+  else if (ap && (ap.tipo || 'pregunta') !== 'pregunta') erro('caso.apertura', 'tem que ser uma pergunta');
+  for (const f of Object.keys(flags)) if (!seta.has(f)) erro(`flags.${f}`, 'nenhum nó liga essa flag');
+  const cam = c.camilla || { flag: 'en_camilla', accion: 'a_camilla' };
+  flag('camilla.flag', cam.flag); nodo('camilla.accion', cam.accion);
+  for (const k of Object.keys(c.requiere_msg || {})) flag('requiere_msg', k);
+
+  /* ---------- o que se aponta ---------- */
+  for (const [i, s] of (c.senalar || []).entries()) {
+    nodo(`senalar[${i}].pregunta`, s.pregunta);
+    const [a, b] = String(s.en).split(':');
+    if (a === 'paciente' ? !SENALAR_PACIENTE.includes(b) : !idsIni.has(s.en)) erro(`senalar[${i}].en`, `"${s.en}" (sim: um papel inicial, ou paciente:${SENALAR_PACIENTE.join('|')})`);
+  }
+
+  /* ---------- jefe, destinos, medidas ---------- */
+  const J = c.jefe;
+  if (ehObj(J) && J.nombre !== undefined && !ehTexto(J.nombre)) erro('jefe.nombre', 'texto, ex.: "Dr. Ibarra"');
+  if (!ehObj(J)) erro('caso.jefe', 'falta');
+  else {
+    for (const k of ['entra', 'aprueba']) if (!ehTexto(J[k])) erro(`jefe.${k}`, 'falta');
+    for (const k of ['hipotesis', 'planes']) {
+      if (!Array.isArray(J[k]) || !J[k].length) { erro(`jefe.${k}`, 'falta'); continue; }
+      if (!J[k].some((h) => h.correcta)) erro(`jefe.${k}`, 'nenhuma marcada como correta');
+    }
+    (J.pistas || []).forEach((p, i) => { if (!ehTexto(p.t)) erro(`jefe.pistas[${i}]`, 'falta "t"'); for (const f of p.falta || []) flag(`jefe.pistas[${i}].falta`, f); });
+    (J.intercepta || []).forEach((p, i) => { if (!SELLOS.includes(p.sello)) erro(`jefe.intercepta[${i}].sello`, `"${p.sello}" (sim: ${SELLOS.join(', ')})`); for (const f of p.falta || []) flag(`jefe.intercepta[${i}].falta`, f); });
+    for (const k of ['hipotesis', 'planes']) { const v = (J[k] || []).map((h) => h.id); for (const id of v.filter((x, i) => v.indexOf(x) !== i)) erro(`jefe.${k}.${id}`, 'id repetido'); }
+  }
+  /* ---------- evolução: com o tempo ele muda sozinho, salvo o que se fez antes ---------- */
+  if (c.evolucion !== undefined && !Array.isArray(c.evolucion)) erro('caso.evolucion', 'lista de { min, estado, salvo, dice }');
+  (Array.isArray(c.evolucion) ? c.evolucion : []).forEach((e, i) => {
+    const o = `evolucion[${i}]`;
+    if (!(Number.isFinite(e.min) && e.min > 0)) erro(`${o}.min`, 'minutos desde a chegada, maior que 0');
+    if (!estados[e.estado]) erro(`${o}.estado`, `"${e.estado}" não existe (sim: ${Object.keys(estados).join(', ')})`);
+    for (const id of e.salvo || []) if (!ids.has(id)) erro(`${o}.salvo`, `nó "${id}" não existe`);
+    if (e.dice !== undefined && !ehTexto(e.dice)) erro(`${o}.dice`, 'texto');
+  });
+
+  /* ---------- carimbos: os serviços são os que o caso declara ---------- */
+  const servicos = c.sellos && c.sellos.pase && Array.isArray(c.sellos.pase.servicios) ? c.sellos.pase.servicios.map((v) => v.id) : SERVICIOS;
+  if (c.sellos && c.sellos.pase) (c.sellos.pase.servicios || []).forEach((v, i) => { if (!/^[a-z]+$/.test(v.id || '') || !ehTexto(v.label)) erro(`sellos.pase.servicios[${i}]`, 'precisa de "id" (letras minúsculas, sem _) e "label"'); });
+  const nSellos = (c.sellos ? (c.sellos.alta ? 1 : 0) + (c.sellos.observacion ? 1 : 0) : 2) + servicos.length;
+  if (nSellos > 7) erro('sellos', `${nSellos} carimbos não cabem na barra (até 7)`);
+  const D = ehObj(c.destinos) ? c.destinos : (erro('caso.destinos', 'falta'), {});
+  const bases = new Set();
+  for (const [k, d] of Object.entries(D)) {
+    const m = k.match(/^(alta|observacion|pase_([a-z]+))(?:_[a-z_]+)?$/);
+    if (!m) { erro(`destinos.${k}`, 'chave tem que começar por alta, observacion ou pase_<serviço>'); continue; }
+    if (m[2] && !servicos.includes(m[2]) && !servicos.some((s) => k.startsWith(`pase_${s}`))) erro(`destinos.${k}`, `serviço desconhecido (sim: ${servicos.join(', ')})`);
+    bases.add(m[1]);
+    if (!ehTexto(d.t)) erro(`destinos.${k}`, 'falta "t"');
+    if (!VEREDICTOS.includes(d.veredicto)) erro(`destinos.${k}.veredicto`, `"${d.veredicto}" (sim: ${VEREDICTOS.join(', ')})`);
+    for (const f of [...(d.si || []), ...(d.requiere || [])]) flag(`destinos.${k}`, f);
+  }
+  for (const s of ['alta', 'observacion']) if (!bases.has(s)) erro('caso.destinos', `falta o destino "${s}"`);
+  if (Object.values(D).some((d) => (c.no_terminal || []).includes(d.veredicto)) && !Array.isArray(c.no_terminal)) erro('caso.no_terminal', 'falta');
+  for (const [i, m] of (c.medidas || []).entries()) {
+    if (!ehTexto(m.label)) erro(`medidas[${i}]`, 'falta "label"');
+    for (const f of m.de || []) flag(`medidas[${i}].de`, f);
+    if (m.id?.startsWith('puerta_')) flag(`medidas[${i}]`, m.id.slice(7));
+  }
+
+  /* ---------- conduta ---------- */
+  const K = P.conducta;
+  if (K) {
+    nodo('conducta.sabe', K.sabe);
+    for (const k of ['antes', 'antes_sospecha', 'sin_leer', 'temprano']) if (!ehTexto(K[k])) erro(`conducta.${k}`, 'falta');
+    for (const id of K.despues || []) if (!noFormulario(id)) erro('conducta.despues', `"${id}" não está no formulario`);
+    for (const [id, r] of Object.entries(K.frena || {})) {
+      if (!noFormulario(id)) erro(`conducta.frena.${id}`, 'não está no formulario');
+      if (!ehTexto(r.porque) || !r.fuente) erro(`conducta.frena.${id}`, 'precisa de "porque" e "fuente"');
+      for (const f of r.salvo || []) flag(`conducta.frena.${id}.salvo`, f);
+    }
+  }
+
+  /* ---------- suspeitas ---------- */
+  const hips = new Set((J?.hipotesis || []).map((h) => h.id));
+  const sos = P.sospechas?.sospechas || [];
+  if (!sos.length) erro('sospechas.json', 'falta a lista de suspeitas (o diagnóstico da folha sai dela)');
+  for (const q of sos) {
+    if (!hips.has(q.id)) erro(`sospechas.${q.id}`, 'não está em jefe.hipotesis');
+    if (!ehTexto(q.label)) erro(`sospechas.${q.id}`, 'falta "label"');
+    for (const i of q.items || []) {
+      const ok = i.tipo === 'estudio' || i.tipo === 'medicacion' ? itemsF.has(i.id) : ids.has(i.id);
+      if (!ok) erro(`sospechas.${q.id}`, `"${i.id}" (${i.tipo}) não existe`);
+      if (!i.fuente?.cita) erro(`sospechas.${q.id}.${i.id}`, 'sem fonte (fuente.cita)');
+    }
+  }
+  for (const h of hips) if (!sos.some((q) => q.id === h)) erro(`jefe.hipotesis.${h}`, 'não está em sospechas.json');
+  return E;
+}
+
+/* ---------- what every case inherits (comun/padrao.json): the case wins field by field, and a default node or line
+   goes in only when the case has none with that id ---------- */
+const OBJETOS = ['enfermera', 'camilla', 'requiere_msg', 'zonas', 'herramientas', 'flags', 'paciente', 'jefe'];
+function completa(caso, charla, PADRAO) {
+  const c = { ...caso };
+  for (const k of OBJETOS) c[k] = { ...PADRAO[k], ...(caso[k] || {}) };
+  if (c.no_terminal === undefined) c.no_terminal = PADRAO.no_terminal;
+  const nodos = caso.nodos || [], tem = new Set(nodos.map((n) => n.id));
+  c.nodos = [...nodos, ...PADRAO.nodos.filter((n) => !tem.has(n.id))];
+  const falas = new Set(charla.map((x) => x.id));
+  return { caso: c, charla: [...PADRAO.charla.filter((x) => !falas.has(x.id)), ...charla] };
+}
+
+/* ---------- one file, one case ---------- */
+const FORMATO = 'guardia-caso/1';
+const ID_CASO = /^[a-z0-9][a-z0-9-]{1,40}$/;
+
+/* the JSON inside whatever came: a bare file, or another AI's answer with prose and a code block around it */
+function lePacote(entrada) {
+  if (entrada !== null && typeof entrada === 'object') return entrada;
+  const s = String(entrada || '');
+  const bloco = s.match(/```(?:json)?[ \t]*\r?\n([\s\S]*?)```/);
+  const corpo = bloco ? bloco[1] : s;
+  const ini = corpo.search(/[[{]/), fim = Math.max(corpo.lastIndexOf('}'), corpo.lastIndexOf(']'));
+  if (ini < 0 || fim < ini) throw new Error('Não achei JSON no texto.');
+  try { return JSON.parse(corpo.slice(ini, fim + 1)); } catch (e) { throw new Error('O JSON não fecha: ' + e.message); }
+}
+const charlaDe = (P) => (Array.isArray(P.charla) ? P.charla : P.charla && Array.isArray(P.charla.charla) ? P.charla.charla : []);
+const ehPedido = (P) => {
+  const um = Array.isArray(P) ? P[0] : P;
+  return ehObj(um) && !um.caso && Object.keys(um).some((k) => /^q\d+(_|$)/.test(k));
+};
+
+/* what can be deduced is filled in, so the author writes less: the guard sheet from the triage, the measures from the flags */
+const maiuscula = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
+function preenche(caso0) {
+  const c = JSON.parse(JSON.stringify(caso0));
+  if (!Array.isArray(c.papeles_iniciales) && ehObj(c.triage)) {
+    c.papeles_iniciales = [{ id: 'hoja', titulo: 'Hoja de guardia', campos: { motivo: c.triage.motivo, triage: maiuscula(c.triage.color), ...(c.triage.enfermeria ? { enfermeria: c.triage.enfermeria } : {}) } }];
+  }
+  if (!Array.isArray(c.medidas)) {
+    const nodos = Array.isArray(c.nodos) ? c.nodos : [], flags = ehObj(c.flags) ? c.flags : {};
+    const ecg = nodos.find((n) => n.item === 'ecg' && Array.isArray(n.set) && n.set.length);
+    const datos = Object.keys(flags).filter((k) => ehObj(flags[k]) && (flags[k].roja || flags[k].factor));
+    c.medidas = [
+      ...(ecg ? [{ id: 'puerta_' + ecg.set[0], label: 'Minutos hasta el electro', meta: 10 }] : []),
+      ...(datos.length ? [{ id: 'datos', label: 'Datos clave encontrados', de: datos }] : []),
+      { id: 'pistas', label: 'Pistas pedidas al jefe' },
+    ];
+  }
+  return c;
+}
+
+/* rules of the house that the game itself would not notice */
+const EMOJI = /\p{Extended_Pictographic}/u;
+function checaPacote(P) {
+  const E = [];
+  if (ehPedido(P)) return { fatal: true, erros: ['Isto é um pedido de caso (as 16 perguntas), não um caso completo. Ele entra na lista de casos da página do pedido ("Importar casos"); para um caso jogável, use o prompt de caso completo.'] };
+  if (!ehObj(P) || !ehObj(P.caso)) return { fatal: true, erros: ['O arquivo precisa ser um objeto com "caso", "conducta" e "sospechas" (formato ' + FORMATO + ').'] };
+  if (P.formato !== undefined && P.formato !== FORMATO) E.push(`formato: "${P.formato}" (sim: ${FORMATO})`);
+  if (!ID_CASO.test(P.caso.id || '')) E.push('caso.id: só letras minúsculas sem acento, números e hífen, de 2 a 41 caracteres (vira o nome da pasta)');
+  const achados = [];
+  const anda = (x, onde) => {
+    if (achados.length >= 5) return;
+    if (typeof x === 'string') { if (EMOJI.test(x)) achados.push(onde); return; }
+    if (Array.isArray(x)) x.forEach((v, i) => anda(v, `${onde}[${i}]`));
+    else if (ehObj(x)) for (const [k, v] of Object.entries(x)) anda(v, onde ? `${onde}.${k}` : k);
+  };
+  anda({ caso: P.caso, conducta: P.conducta, sospechas: P.sospechas, charla: P.charla }, '');
+  for (const a of achados) E.push(`${a}: tem emoji (o jogo não usa emoji)`);
+  const D = ehObj(P.caso.destinos) ? Object.values(P.caso.destinos) : [];
+  if (D.length && !D.some((d) => d && d.veredicto === 'bien')) E.push('caso.destinos: nenhum destino com veredicto "bien": o caso precisa de um caminho certo');
+  return { fatal: false, erros: E };
+}
+
+/* what a reviewer reads first */
+function resumo(c) {
+  const nodos = {};
+  for (const n of c.nodos || []) { const t = n.tipo || 'pregunta'; nodos[t] = (nodos[t] || 0) + 1; }
+  const certa = (k) => ((c.jefe && c.jefe[k]) || []).filter((h) => h.correcta).map((h) => h.label).join(' / ');
+  const p = c.paciente || {};
+  return {
+    id: c.id, titulo: c.titulo, verdad: c.verdad, revision: c.revision || 'rascunho',
+    paciente: [p.nombre, p.edad, p.sexo].filter((x) => x !== undefined).join(', '),
+    nodos, total: (c.nodos || []).length,
+    destinos: Object.entries(c.destinos || {}).map(([destino, d]) => ({ destino, veredicto: d.veredicto })),
+    hipotese: certa('hipotesis'), plano: certa('planes'),
+  };
+}
+
+/* the whole check: base = { padrao, formulario, examen, fuentes? }, jogo = what the game lends (see valida) */
+function confere(entrada, base, jogo) {
+  let P;
+  try { P = lePacote(entrada); } catch (e) { return { erros: [e.message], avisos: [], pecas: null, resumo: null }; }
+  const pre = checaPacote(P);
+  if (pre.fatal) return { erros: pre.erros, avisos: [], pecas: null, resumo: null, pedido: ehPedido(P) };
+  const caso = preenche(P.caso), charla = charlaDe(P);
+  const conducta = ehObj(P.conducta) ? P.conducta : null, sospechas = ehObj(P.sospechas) ? P.sospechas : { sospechas: [] };
+  const C = completa(caso, charla, base.padrao);
+  const erros = [...pre.erros, ...valida({ caso: C.caso, conducta, sospechas, charla: C.charla, formulario: base.formulario, fuentes: base.fuentes, examen: base.examen }, jogo)];
+  const avisos = [];
+  const n = (caso.nodos || []).length;
+  if (n < 20) avisos.push(`caso curto: ${n} nós (um caso jogável costuma ter de 30 a 60)`);
+  if (!conducta) avisos.push('sem "conducta": a enfermeira não freia nenhum remédio errado');
+  const servicos = C.caso.sellos && C.caso.sellos.pase && Array.isArray(C.caso.sellos.pase.servicios) ? C.caso.sellos.pase.servicios.map((v) => v.id) : SERVICIOS;
+  const chaves = Object.keys(C.caso.destinos || {});
+  for (const s of servicos) if (!chaves.some((k) => k === 'pase_' + s || k.startsWith('pase_' + s + '_'))) avisos.push(`o carimbo "pase a ${s}" não tem destino: o jogo responde "Nadie recibe ese pase." (rechazado)`);
+  return { erros, avisos, pecas: { caso, conducta, sospechas, charla }, resumo: resumo(C.caso) };
+}
+
+/* pieces → the CASO object the game reads (checked first); what only the authors need (sources, notes) stays out */
+const sinNota = (o) => { const r = Object.assign({}, o); delete r._nota; return r; };
+function arma(P, jogo) {
+  const errores = valida(P, jogo);
+  if (errores.length) throw new Error(`el caso "${P.id || (P.caso && P.caso.id)}" tiene ${errores.length} problema(s):\n- ${errores.join('\n- ')}`);
+  const c = sinNota(P.caso);
+  c.formulario = sinNota(P.formulario);
+  if (P.conducta) {
+    const { sabe, antes, antes_sospecha, sin_leer, temprano, despues, frena } = P.conducta;
+    c.conducta = { sabe, antes, antes_sospecha, sin_leer, temprano, despues, frena: Object.fromEntries(Object.entries(frena).map(([k, v]) => { const r = Object.assign({}, v); delete r.fuente; return [k, r]; })) };
+  }
+  const deFormulario = (i) => i.tipo === 'estudio' || i.tipo === 'medicacion';
+  c.sospechas = P.sospechas.sospechas.map((q) => ({ id: q.id, label: q.label, nodos: q.items.filter((i) => !deFormulario(i)).map((i) => i.id), items: q.items.filter(deFormulario).map((i) => i.id) }));
+  c.charla = P.charla;
+  /* the exam: only the manoeuvres this case has a node for, in the order of the catalog */
+  const exames = new Set(P.caso.nodos.filter((n) => n.tipo === 'examen').map((n) => n.id));
+  c.examen = Object.fromEntries(Object.entries(P.examen.maniobras).filter(([k]) => exames.has(k)));
+  /* the 3D patient as the cast page loads it: what the cast says of that model (valida already checked it is there) */
+  if (P.caso.personaje) {
+    const { modelo, ropa } = P.caso.personaje, e = jogo.ELENCO.find((x) => x.id === modelo);
+    c.personaje = { id: modelo, tipo: 'rb', sexo: e.sexo, viste: e.viste, escote: e.escote, guantes: e.guantes, ...(ropa ? { ropa } : {}) };
+  }
+  return c;
+}
+
+/* one file → the object the game plays, or the errors; the game and the request page both call this */
+function jogavel(entrada, base, jogo) {
+  const r = confere(entrada, base, jogo);
+  const fim = { erros: r.erros, avisos: r.avisos, resumo: r.resumo, pedido: !!r.pedido, caso: null };
+  if (r.erros.length || !r.pecas) return fim;
+  const C = completa(r.pecas.caso, r.pecas.charla, base.padrao);
+  fim.caso = arma({ caso: C.caso, conducta: r.pecas.conducta, sospechas: r.pecas.sospechas, charla: C.charla, formulario: base.formulario, fuentes: base.fuentes, examen: base.examen }, jogo);
+  return fim;
+}
+
+raiz.CONFERE = {
+  FORMATO, TIPOS, ESTADOS_BASE, CLOSES, BOLSILLOS, SELLOS, SERVICIOS, VEREDICTOS, DERIVACIONES, SENALAR_PACIENTE, ENTRADAS, REVISION,
+  valida, completa, preenche, lePacote, confere, resumo, arma, jogavel,
+};
+})(globalThis);
+
+return globalThis.CONFERE; })({}),
+jogo: {
+ASPECTO: (function (globalThis) {
+/* how a patient looks: what a clinical case asks of the picture. Knows nothing of the illness; the case decides, this only checks.
+
+   One plain object, every number from 0 (nothing) to 1 (as much as it shows); what is missing is 0:
+     { sudor, palidez, cianosis, ictericia, rubor, lesiones: [{ tipo, lugar, grado, tamano }] }
+   tipo: corte | hematoma | raspon. lugar: one of LUGARES (der/izq are the patient's own). grado 0..1 (default 1), tamano 0.5..1.6 (default 1). At most 4 lesions.
+
+   Example, a case of the generator:
+     { id: 'iam-inferior', ..., aspecto: { sudor: 0.8, palidez: 0.6 } }
+     { id: 'caida-de-moto', ..., aspecto: { palidez: 0.3, lesiones: [{ tipo: 'raspon', lugar: 'pomulo_der' }, { tipo: 'corte', lugar: 'ceja_izq', tamano: 1.3 }] } } */
+{
+  const SIGNOS = ['sudor', 'palidez', 'cianosis', 'ictericia', 'rubor'];
+  const LESIONES = ['corte', 'hematoma', 'raspon'];
+  const LUGARES = ['frente', 'ceja_der', 'ceja_izq', 'ojo_der', 'ojo_izq', 'pomulo_der', 'pomulo_izq', 'mejilla_der', 'mejilla_izq', 'menton'];
+  /* where each kind goes when the case does not say */
+  const LUGAR = { corte: 'ceja_izq', hematoma: 'ojo_der', raspon: 'pomulo_der' };
+  const MAX = 4;
+  const num = (v, k, lo, hi) => { if (typeof v !== 'number' || !Number.isFinite(v)) throw new Error(`aspecto: ${k} tiene que ser un número, vino ${JSON.stringify(v)}`); return Math.min(hi, Math.max(lo, v)); };
+
+  /* the same object, checked and complete; an unknown word is an error, never ignored */
+  const normaliza = (a = {}) => {
+    if (a === null || typeof a !== 'object' || Array.isArray(a)) throw new Error('aspecto: tiene que ser un objeto');
+    for (const k of Object.keys(a)) if (k !== 'lesiones' && !SIGNOS.includes(k)) throw new Error(`aspecto: no conozco "${k}" (sí: ${SIGNOS.join(', ')}, lesiones)`);
+    const o = Object.fromEntries(SIGNOS.map((k) => [k, a[k] === undefined ? 0 : num(a[k], k, 0, 1)]));
+    const L = a.lesiones ?? [];
+    if (!Array.isArray(L)) throw new Error('aspecto: lesiones tiene que ser una lista');
+    if (L.length > MAX) throw new Error(`aspecto: como mucho ${MAX} lesiones, vinieron ${L.length}`);
+    o.lesiones = L.map((l, i) => {
+      if (!LESIONES.includes(l?.tipo)) throw new Error(`aspecto: lesiones[${i}].tipo "${l?.tipo}" no existe (sí: ${LESIONES.join(', ')})`);
+      const lugar = l.lugar ?? LUGAR[l.tipo];
+      if (!LUGARES.includes(lugar)) throw new Error(`aspecto: lesiones[${i}].lugar "${lugar}" no existe (sí: ${LUGARES.join(', ')})`);
+      return { tipo: l.tipo, lugar, grado: l.grado === undefined ? 1 : num(l.grado, `lesiones[${i}].grado`, 0, 1), tamano: l.tamano === undefined ? 1 : num(l.tamano, `lesiones[${i}].tamano`, 0.5, 1.6) };
+    });
+    return o;
+  };
+
+  /* looks to try on the cast page; named by what is seen, not by the illness */
+  const MUESTRAS = [
+    { sudor: 0.8, palidez: 0.7 },
+    { palidez: 1, sudor: 0.4 },
+    { ictericia: 0.8 },
+    { cianosis: 0.8, sudor: 0.5 },
+    { rubor: 0.8, sudor: 0.5 },
+    { lesiones: [{ tipo: 'hematoma', lugar: 'ojo_der' }, { tipo: 'corte', lugar: 'ceja_izq' }] },
+    { palidez: 0.3, lesiones: [{ tipo: 'raspon', lugar: 'pomulo_der' }, { tipo: 'raspon', lugar: 'menton', tamano: 0.7 }] },
+    { lesiones: [{ tipo: 'corte', lugar: 'frente', tamano: 1.4 }], palidez: 0.4 },
+  ];
+
+  globalThis.ASPECTO = { SIGNOS, LESIONES, LUGARES, LUGAR, MAX, normaliza, MUESTRAS };
+}
+
+return globalThis.ASPECTO; })({}),
+GESTOS: (function (globalThis) {
+/* how the patient reacts: what each moment of a case asks of the face and the body. Knows nothing of the illness; the case decides, this only checks.
+
+   One plain object, every number from 0 (nothing) to 1 (as much as it goes); what is missing is 0. Several at once mix:
+     { alegria, tristeza, dolor, miedo, enojo, asco, cansancio, mano: { lugar, nivel } }   (mano: 'pecho' is the same as { lugar: 'pecho', nivel: 1 })
+   Example, two lines of a case:
+     { dice: 'Ahora que lo dice... aprieta.', gesto: { dolor: 0.8, miedo: 0.2, mano: 'pecho' } }
+     { dice: '¿Me voy a morir, doctor?', gesto: { miedo: 0.7, tristeza: 0.4 } }
+
+   To add a reaction: one line in EMOCIONES, with the face controls every person has (CARA) and how much the body bends.
+   To add a place for the hand: one line in LUGARES. */
+{
+  /* the 23 face controls of every person, in our words: mouths for speech, then jaw, brows, cheeks, nose, mouth corners, lids, gaze */
+  const CARA = ['pp', 'ff', 'ss', 'aa', 'e', 'i', 'o', 'u', 'abre', 'pena', 'ceno', 'mejilla', 'nariz', 'sonrie', 'baja', 'estira', 'aprieta', 'entrecierra', 'pisca', 'izq', 'der', 'arriba', 'abajo'];
+
+  /* cara: control → how much at level 1. late: how much of it comes and goes, in waves. encoge: the trunk bends forward (radians). cabeza: the head goes down (+) or up (-) */
+  const EMOCIONES = {
+    alegria: { cara: { sonrie: 1, mejilla: 0.85, entrecierra: 0.3, i: 0.35, abre: 0.06 } },
+    tristeza: { cara: { pena: 1, baja: 0.65, abajo: 0.35, entrecierra: 0.25 }, cabeza: 0.1 },
+    dolor: { cara: { ceno: 0.45, pena: 0.95, entrecierra: 0.75, mejilla: 0.6, baja: 0.25, estira: 0.6, nariz: 0.15, abre: 0.1 }, late: 0.28, encoge: 0.17, cabeza: 0.16 },
+    miedo: { cara: { pena: 0.85, estira: 0.5, abre: 0.12, arriba: 0.1 }, cabeza: -0.03 },
+    enojo: { cara: { ceno: 1, aprieta: 0.7, nariz: 0.35, entrecierra: 0.3 } },
+    asco: { cara: { nariz: 0.9, baja: 0.45, ceno: 0.4, aprieta: 0.3, entrecierra: 0.3 }, cabeza: -0.04 },
+    cansancio: { cara: { entrecierra: 0.6, baja: 0.25, abajo: 0.3 }, cabeza: 0.12, encoge: 0.06 },
+  };
+
+  /* where the right hand rests, open on the skin. hueso: the bone it follows; alto: metres above it; x: where the wrist goes, + to the patient's left (the fingers go on across) */
+  const LUGARES = {
+    frente: { hueso: 'Bip01_Head', alto: 0.13, x: -0.09 },
+    garganta: { hueso: 'Bip01_Neck', alto: -0.05, x: -0.08 },
+    pecho: { hueso: 'Bip01_Spine2', alto: 0, x: -0.095 },
+    pecho_izq: { hueso: 'Bip01_Spine2', alto: 0, x: -0.03 },
+    epigastrio: { hueso: 'Bip01_Spine1', alto: -0.02, x: -0.095 },
+    hipocondrio_der: { hueso: 'Bip01_Spine1', alto: -0.04, x: -0.17 },
+    abdomen: { hueso: 'Bip01_Spine', alto: 0.06, x: -0.09 },
+  };
+
+  const num = (v, k) => { if (typeof v !== 'number' || !Number.isFinite(v)) throw new Error(`gesto: ${k} tiene que ser un número, vino ${JSON.stringify(v)}`); return Math.min(1, Math.max(0, v)); };
+
+  /* the same object, checked and complete; an unknown word is an error, never ignored */
+  const normaliza = (g = {}) => {
+    if (g === null || typeof g !== 'object' || Array.isArray(g)) throw new Error('gesto: tiene que ser un objeto');
+    for (const k of Object.keys(g)) if (k !== 'mano' && !EMOCIONES[k]) throw new Error(`gesto: no conozco "${k}" (sí: ${Object.keys(EMOCIONES).join(', ')}, mano)`);
+    const o = Object.fromEntries(Object.keys(EMOCIONES).map((k) => [k, g[k] === undefined ? 0 : num(g[k], k)]));
+    const m = typeof g.mano === 'string' ? { lugar: g.mano } : g.mano;
+    if (m === undefined || m === null) o.mano = null;
+    else {
+      if (!LUGARES[m.lugar]) throw new Error(`gesto: mano.lugar "${m.lugar}" no existe (sí: ${Object.keys(LUGARES).join(', ')})`);
+      o.mano = { lugar: m.lugar, nivel: m.nivel === undefined ? 1 : num(m.nivel, 'mano.nivel') };
+    }
+    return o;
+  };
+
+  /* every face control an emotion names has to exist: a typo in the table breaks here, at load, not in silence */
+  for (const [k, e] of Object.entries(EMOCIONES)) for (const c of Object.keys(e.cara)) if (!CARA.includes(c)) throw new Error(`gestos.js: ${k} usa "${c}", que no es un control de la cara`);
+
+  globalThis.GESTOS = { CARA, EMOCIONES, LUGARES, normaliza };
+}
+
+return globalThis.GESTOS; })({}),
+ELENCO: (function (globalThis) {
+/* who is who (Microsoft Rocketbox). n = the number on the page: it never changes hands (29 to 41 were other libraries, dropped) */
+const ELENCO = [];
+const pon = (grupo, sexo, n, ...L) => L.forEach((x) => { const [id, nome, mas] = x; ELENCO.push({ id, nome, grupo, sexo, n: n++, ...mas }); });
+pon('homens', 'm', 1, ['Male_Adult_05', 'Barba grisalha, colete'], ['Male_Adult_13', 'Entradas, colete xadrez'], ['Male_Adult_14', 'Calvo, camisa cinza'], ['Male_Adult_03', 'Cabelo branco, paletó'], ['Business_Male_07', 'Careca, camisa e gravata'], ['Business_Male_04', 'Careca, colete escuro'], ['Male_Adult_07', 'Moreno, paletó cinza'], ['Male_Adult_08', 'Cabelo curto, camisa azul'], ['Male_Adult_20', 'Moletom escuro'], ['Male_Adult_06', 'Jovem, blusa vermelha'], ['Male_Adult_12', 'Jaqueta jeans'], ['Delivery_Male_01', 'Gorro e barba, camisa xadrez']);
+pon('mulheres', 'f', 13, ['Female_Adult_02', 'Suéter claro'], ['Business_Female_02', 'Óculos, cabelo claro'], ['Business_Female_03', 'Cabelo preto, blazer'], ['Female_Adult_07', 'Cabelo preso, blazer escuro'], ['Female_Adult_09', 'Cardigã e colar'], ['Female_Adult_11', 'Blusa preta'], ['Female_Adult_15', 'Ruiva, camisa azul']);
+pon('saude', 'm', 20, ['Medical_Male_03', 'Calvo de bigode, jaleco'], ['Medical_Male_01', 'Jovem de jaleco']); pon('saude', 'f', 22, ['Medical_Female_02', 'Médica de jaleco'], ['Medical_Female_01', 'Enfermeira de branco', { enf: 1 }]); pon('saude', 'm', 24, ['Medical_Male_04', 'Enfermeiro de máscara', { enf: 1 }]);
+pon('uniforme', 'm', 25, ['Business_Male_01', 'Terno preto, gravata vermelha'], ['Business_Male_03', 'Terno preto, gravata verde'], ['Business_Male_05', 'Terno e camisa roxa'], ['Security_Male_01', 'Segurança']);
+pon('homens', 'm', 42, ['Gardener_Male_01', 'Barba grisalha, jardineiro'], ['Wood_Male_01', 'Boné e barba, camisa jeans'], ['Male_Adult_01', 'Franja, polo listrada'], ['Male_Adult_02', 'Cabelo para trás, suéter'], ['Male_Adult_04', 'Black power e barba, moletom'], ['Male_Adult_09', 'Camiseta preta'], ['Male_Adult_10', 'Agasalho vinho'], ['Male_Adult_11', 'Ruivo, camisa preta'], ['Male_Adult_16', 'Loiro, camiseta azul'], ['Male_Adult_17', 'Boné e agasalho azul'], ['Male_Adult_18', 'Capuz'], ['Male_Adult_15', 'Barba e gorro, túnica branca'], ['Male_Adult_19', 'Barba cheia, lenço na cabeça'], ['Male_Adult_21', 'Cavanhaque, lenço na cabeça'], ['Business_Male_06', 'Camisa branca'], ['Sports_Male_01', 'Sem camisa'], ['Sports_Male_02', 'Camisa de futebol'], ['Sports_Male_03', 'Dreads, camisa de futebol'], ['Sports_Male_04', 'Regata azul']);
+pon('mulheres', 'f', 61, ['Female_Adult_01', 'Loira, camisa rosa'], ['Female_Adult_03', 'Cabelo preto, regata roxa'], ['Female_Adult_04', 'Loira de cabelo curto, jaqueta'], ['Female_Adult_05', 'Cabelo curto, blazer rosa'], ['Female_Adult_08', 'Cabelo preto, camiseta cinza'], ['Female_Adult_12', 'Franja, moletom preto'], ['Female_Adult_13', 'Loira de cabelo curto, colete'], ['Female_Adult_14', 'Cabelo no ombro, cardigã'], ['Female_Adult_17', 'Loira, blusa verde'], ['Female_Adult_06', 'Véu branco'], ['Female_Adult_10', 'Véu preto'], ['Business_Female_01', 'Cabelo curto, blazer preto'], ['Business_Female_04', 'Cabelo preso, blazer riscado'], ['Female_Party_01', 'Loira cacheada, regata'], ['Female_Party_02', 'Cabelo crespo, blusa estampada'], ['Sports_Female_01', 'Loira de cabelo preso', { ropa: 'Female_Adult_08' }], ['Sports_Female_02', 'Cabelo preto curto, regata']);
+pon('criancas', 'f', 78, ['Female_Child_01', 'Menina de rosa'], ['Female_Child_02', 'Menina de véu']); pon('criancas', 'm', 80, ['Male_Child_01', 'Menino de azul'], ['Male_Child_02', 'Menino de laranja']);
+pon('saude', 'f', 82, ['Medical_Female_03', 'Socorrista da ambulância']); pon('saude', 'm', 83, ['Medical_Male_02', 'Socorrista da ambulância'], ['Medical_Male_05', 'Cirurgião de máscara']);
+pon('uniforme', 'm', 85, ['Business_Male_02', 'Terno escuro'], ['Construction_Male_02', 'Operário mais velho'], ['Construction_Male_03', 'Operário de macacão'], ['Construction_Male_04', 'Operário de jardineira'], ['Construction_Male_05', 'Operário de jaqueta azul'], ['Construction_Male_06', 'Operário de cabelo comprido'], ['Construction_Male_07', 'Operário de colete laranja'], ['Construction_Male_08', 'Operário de colete amarelo'], ['Fire_Male_01', 'Bombeiro de preto'], ['Fire_Male_03', 'Bombeiro sujo de fuligem'], ['Fire_Male_06', 'Bombeiro de capacete preto']);
+pon('uniforme', 'f', 96, ['Construction_Female_01', 'Operária de colete amarelo'], ['Chef_Female_01', 'Cozinheira'], ['Security_Female_01', 'Segurança de boné'], ['Pilot_Female_01', 'Marinha, manga longa'], ['Pilot_Female_02', 'Marinha, manga curta']);
+pon('uniforme', 'm', 101, ['Pilot_Male_01', 'Copiloto'], ['Pilot_Male_02', 'Comandante de barba grisalha'], ['Pilot_Male_03', 'Marinha, mais velho'], ['Police_Male_05', 'Marinha, jovem'], ['Police_Male_01', 'Policial de azul'], ['Police_Male_03', 'Policial de quepe'], ['Police_Male_04', 'Guarda de boina'], ['Police_Male_06', 'Policial de colete'], ['Police_Male_07', 'Policial de barba, gravata'], ['Military_Male_01', 'Soldado de capacete e óculos'], ['Military_Male_02', 'Soldado de boné'], ['Military_Male_03', 'Soldado de capacete'], ['Military_Male_04', 'Soldado de óculos escuros'], ['Military_Male_05', 'Oficial de boné'], ['Military_Male_06', 'Soldado de boné, negro']);
+pon('uniforme', 'f', 116, ['Military_Female_01', 'Soldada de capacete'], ['Military_Female_02', 'Soldada de capacete, morena']);
+/* the library uses some faces twice: never two of the same set in one night */
+const IGUALES = ['Business_Female_01 Pilot_Female_02 Military_Female_02', 'Military_Female_01 Sports_Female_01', 'Male_Adult_05 Gardener_Male_01', 'Construction_Male_06 Male_Adult_01', 'Business_Female_04 Medical_Female_02', 'Medical_Male_03 Pilot_Male_02 Male_Adult_14', 'Female_Adult_09 Pilot_Female_01', 'Female_Adult_11 Medical_Female_01', 'Construction_Male_05 Male_Adult_13', 'Construction_Male_03 Male_Adult_12'].map((s) => s.split(' '));
+/* whose clothes do not fit somebody else (veils are part of the body), or are not for this game */
+const SIN_ROPA = ['Sports_Male_04', 'Military_Male_03', 'Female_Adult_06', 'Female_Adult_10', 'Female_Adult_03', 'Female_Adult_17', 'Female_Party_01', 'Sports_Female_01', 'Sports_Female_02', 'Sports_Male_01', 'Male_Adult_19', 'Male_Adult_21'];
+/* the head is not whole without what covers it: they wear only their own */
+const CABEZA = ['Female_Adult_06', 'Female_Adult_10', 'Male_Adult_18', 'Male_Adult_19', 'Male_Adult_21'];
+/* hands in gloves keep their colour */
+const GUANTES = ['Gardener_Male_01', 'Construction_Male_08', 'Construction_Female_01', 'Fire_Male_01', 'Fire_Male_03', 'Fire_Male_06', 'Military_Male_01', 'Military_Male_03', 'Military_Male_04', 'Military_Female_01', 'Military_Female_02'];
+/* the chest is painted on the sheet of the clothes */
+const ESCOTE = [16, 18, 61, 63, 66, 67, 73];
+ELENCO.sort((a, b) => a.n - b.n); ELENCO.forEach((e, i) => { e.fase = (i * 1.7) % 6; e.igual = (IGUALES.find((g) => g.includes(e.id)) || []).filter((x) => x !== e.id).map((x) => ELENCO.find((o) => o.id === x).n); e.viste = e.grupo !== 'criancas' && !CABEZA.includes(e.id); e.escote = ESCOTE.includes(e.n); e.guantes = GUANTES.includes(e.id); e.ropero = e.viste && !SIN_ROPA.includes(e.id); });
+Object.assign(globalThis, { ELENCO });
+
+return ELENCO; })({}),
+SORTEO: (function (globalThis) {
+/* ================= drawing lots for patients =================
+   A number becomes a person: name, age, height, body (molde.js), face (cara.js) and clothes (cuerpo.js), each chosen with the
+   others in mind (the grey hair comes with the years, the belly with the age of a man, the skirt with a woman). The same number
+   always gives the same person. registra() puts him where the figures look for him: MOLDES, RB, ROPA, HEIGHT.
+   A case fixes what matters to it (paciente.figura: the sex, the build, the skin, what he wears) and the lots give the rest:
+   crea(semilla, fija). OPCIONES is what fija may say; revisa(fija) lists what is wrong with one, in Portuguese, for whoever writes cases. */
+const SORTEO = (() => {
+  const azar = (s) => () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const NOMBRES = {
+    m: [['Ramón', 'Osvaldo', 'Héctor', 'Alberto', 'Raúl', 'Carlos', 'Jorge', 'Miguel'], ['Walter', 'Daniel', 'Marcelo', 'Sergio', 'Gustavo', 'Luis', 'Fabián', 'Claudio'], ['Diego', 'Matías', 'Lucas', 'Nicolás', 'Facundo', 'Martín', 'Leandro', 'Brian']],
+    f: [['Norma', 'Graciela', 'Susana', 'Beatriz', 'Elsa', 'Rosa', 'Marta', 'Nélida'], ['Silvia', 'Liliana', 'Patricia', 'Mónica', 'Claudia', 'Adriana', 'Viviana', 'Laura'], ['Florencia', 'Sofía', 'Camila', 'Carolina', 'Micaela', 'Valeria', 'Agustina', 'Lucía']],
+  };
+  const OCUPA = { m: ['colectivero', 'albañil', 'taxista', 'jubilado', 'empleado de comercio', 'estudiante', 'mecánico', 'docente', 'seguridad', 'cadete'], f: ['jubilada', 'docente', 'enfermera', 'empleada doméstica', 'estudiante', 'administrativa', 'comerciante', 'cocinera', 'peluquera', 'cajera'] };
+  /* what a case may fix: words from a list, numbers in a range, yes or no */
+  const OPCIONES = {
+    sexo: ['m', 'f'], tez: ['claro', 'medio', 'moreno', 'ebano'], pelo: ['corto', 'raya', 'rapado', 'rulos', 'entradas', 'calvo', 'largo', 'recogido'],
+    colorPelo: ['negro', 'castano', 'claro', 'rubio', 'colorado', 'entrecano', 'canoso', 'blanco'], barba: ['ninguna', 'sombra', 'bigote', 'barba', 'candado'],
+    arriba: ['campera', 'cardigan', 'abrigo', 'saco', 'camisa', 'chomba', 'remera', 'buzo'], color: ['azul', 'negro', 'bordo', 'verde', 'tierra', 'gris', 'marino', 'celeste', 'crema', 'blanco'], abajo: ['pantalon', 'falda'],
+    peso: [-1, 1], musculo: [0, 1], barriga: [0, 1], busto: [0, 1], piernas: [-1, 1], hombros: [-1, 1], cuello: [-1, 1], altura: [1.4, 2.05], anteojos: 'si-no', semilla: 'entero',
+  };
+  function revisa(F) {
+    if (F === null || typeof F !== 'object' || Array.isArray(F)) return ['tem que ser um objeto (ou o nome de um rosto desenhado)'];
+    const E = [];
+    for (const [k, v] of Object.entries(F)) {
+      const o = OPCIONES[k];
+      if (!o) E.push(`"${k}" não existe (sim: ${Object.keys(OPCIONES).join(', ')})`);
+      else if (o === 'si-no') { if (typeof v !== 'boolean') E.push(`${k}: true ou false`); }
+      else if (o === 'entero') { if (!Number.isInteger(v) || v < 0) E.push(`${k}: inteiro de 0 para cima`); }
+      else if (typeof o[0] === 'number') { if (typeof v !== 'number' || !(v >= o[0] && v <= o[1])) E.push(`${k}: número de ${o[0]} a ${o[1]}, veio ${JSON.stringify(v)}`); }
+      else if (!o.includes(v)) E.push(`${k}: "${v}" não existe (sim: ${o.join(', ')})`);
+    }
+    if (F.abajo === 'falda' && F.sexo !== 'f') E.push('abajo: "falda" só com sexo "f"');
+    if (F.busto !== undefined && F.sexo !== 'f') E.push('busto: só com sexo "f"');
+    if (F.barba !== undefined && F.barba !== 'ninguna' && F.sexo !== 'm') E.push('barba: só com sexo "m"');
+    return E;
+  }
+  /* fija: what the case says (OPCIONES, plus edad and nombre). Nothing fixed, the lots run as they always did */
+  function crea(semilla, fija = {}) {
+    const F = fija, r = azar(semilla * 7919 + 13), uno = (l) => l[Math.floor(r() * l.length) % l.length], entre = (a, b) => a + (b - a) * r(), alguna = (p) => r() < p;
+    const normal = () => (r() + r() + r() - 1.5) * 1.15, ya = (k, f) => (F[k] !== undefined ? F[k] : f());
+    const sexo = ya('sexo', () => (r() < 0.5 ? 'f' : 'm')), edad = ya('edad', () => Math.round(18 + 70 * Math.pow(r(), 1.15))), f = sexo === 'f';
+    const nombre = ya('nombre', () => `${uno(NOMBRES[sexo][edad > 62 ? 0 : edad > 38 ? 1 : 2])} ${'ABCDEFGHILMNOPRSTVZ'[Math.floor(r() * 19)]}.`);
+    const altura = ya('altura', () => Math.round((f ? 1.61 : 1.73) * 100 + normal() * 6.5 - Math.max(0, edad - 60) * 0.12) / 100);
+    /* the body */
+    const peso = ya('peso', () => Math.max(-1, Math.min(1, normal() * 0.55 + (edad > 35 ? 0.15 : -0.05))));
+    const cuerpo = { sexo, edad, peso, musculo: ya('musculo', () => Math.max(0, (f ? 0.15 : 0.45) * r() + (edad < 40 && !f && alguna(0.3) ? 0.5 : 0) - Math.max(0, edad - 50) * 0.01)), barriga: ya('barriga', () => (!f && edad > 40 ? Math.max(0, peso * 0.6 + r() * 0.5 - 0.2) : f ? Math.max(0, peso * 0.3) : 0)), busto: f ? ya('busto', () => entre(0.2, 0.85)) : 0, piernas: ya('piernas', () => normal() * 0.6), hombros: ya('hombros', () => normal() * 0.6), cuello: ya('cuello', () => normal() * 0.5) };
+    /* the face */
+    const tez = ya('tez', () => uno(['medio', 'medio', 'medio', 'claro', 'claro', 'moreno', 'moreno', 'ebano']));
+    const canas = edad > 70 ? uno(['blanco', 'canoso']) : edad > 52 ? uno(['canoso', 'entrecano', 'entrecano']) : edad > 42 && alguna(0.35) ? 'entrecano' : null;
+    const color = ya('colorPelo', () => canas || (tez === 'ebano' ? 'negro' : uno(tez === 'claro' ? ['castano', 'claro', 'rubio', 'colorado', 'negro', 'castano'] : ['negro', 'castano', 'castano', 'negro', 'claro'])));
+    const estilo = ya('pelo', () => (f ? uno(edad > 60 ? ['corto', 'recogido', 'corto', 'rulos'] : ['largo', 'largo', 'recogido', 'rulos', 'corto', 'raya']) : uno(edad > 45 ? ['entradas', 'calvo', 'corto', 'raya', 'entradas'] : tez === 'ebano' ? ['rulos', 'rapado', 'corto'] : ['corto', 'raya', 'rapado', 'rulos', 'corto'])));
+    const cara = { sexo, edad, tez, ancho: normal() * 0.7 + peso * 0.4, mandibula: normal() * 0.7, menton: normal() * 0.6, largo: normal() * 0.6, ojo: { y: 42.4 + normal() * 0.6, sep: 11.2 + normal() * 0.5, w: (f ? 4.7 : 4.4) + normal() * 0.25 }, ceja: { g: f ? entre(1, 1.6) : entre(1.6, 2.6), arco: f ? entre(0.5, 1) : entre(0, 0.5) }, nariz: { l: normal() * 0.7, a: normal() * 0.7 }, boca: { a: normal() * 0.6, labio: f ? entre(0.6, 1.4) : entre(0, 0.6) }, pelo: { estilo, color }, barba: f ? null : ((b) => (b === 'ninguna' ? null : b))(ya('barba', () => uno([null, null, 'sombra', 'bigote', 'barba', 'candado', edad > 45 ? 'bigote' : 'sombra']))), anteojos: ya('anteojos', () => alguna(edad > 50 ? 0.45 : 0.15)) };
+    /* the clothes: what a person of that age wears to a hospital at night */
+    const arriba = ya('arriba', () => (f ? uno(['campera', 'cardigan', 'buzo', 'remera', 'camisa', 'abrigo', 'saco']) : uno(edad > 55 ? ['campera', 'cardigan', 'abrigo', 'camisa', 'chomba', 'buzo'] : ['campera', 'buzo', 'remera', 'chomba', 'camisa', 'campera'])));
+    const ropa = {
+      arriba, color: ya('color', () => uno(['azul', 'negro', 'bordo', 'verde', 'tierra', 'gris', 'marino', 'celeste', 'crema', 'blanco'])), debajo: uno(['celeste', 'blanco', 'crema', 'gris', 'raya', 'bordo', 'verde', 'tierra']),
+      abajo: ya('abajo', () => (f && alguna(0.4) ? 'falda' : 'pantalon')), pant: uno(['jean', 'jean', 'oscuro', 'tierra', 'gris', 'marino']), falda: uno(['negro', 'marino', 'bordo', 'gris', 'tierra']), medias: alguna(0.5) ? 'negro' : null, zap: uno(['zapato', 'zapato', 'negro', 'tierra']),
+    };
+    return { id: `s${semilla}`, semilla, nombre, sexo, edad, altura, ocupa: uno(OCUPA[sexo]), cuerpo, cara, ropa };
+  }
+  /* the case's patient. paciente.figura: the name of a drawn face (rostros.js), or what the case fixes for the lots; the number
+     of the lots comes from the case's id unless the case gives one, so a case always brings the same person */
+  /* what the case sheet fixes about whoever plays the patient: name and age always; the sex of the drawn face it names, or
+     every field its figura fixes. The draw fills in only the rest */
+  function regla(c) {
+    const P = c.paciente, f = P.figura, base = { edad: P.edad, nombre: P.nombre, ...(P.sexo && { sexo: P.sexo }) };
+    if (typeof f === 'string') { if (!RB[f]) throw new Error(`paciente.figura: no hay un rostro "${f}"`); return RB[f].sexo ? { sexo: RB[f].sexo, ...base } : base; }
+    const { semilla, ...fija } = f || {};
+    return { ...fija, ...base };
+  }
+  /* a drawn face may play the patient if it is what the sheet says: a dog only where the case allows one, a person of its sex */
+  const cabe = (k, c) => { const r = RB[k], R = regla(c); return !!r && (r.especie === 'perro' ? c.paciente.especie === 'perro' : !R.sexo || r.sexo === R.sexo); };
+  function delCaso(c) {
+    const P = c.paciente, f = P.figura, fija = regla(c);
+    if (typeof f === 'string') return { id: f, altura: 1.72 };
+    const n = f && f.semilla != null ? f.semilla : [...String(c.id)].reduce((h, ch) => (Math.imul(h, 31) + ch.charCodeAt(0)) >>> 0, 7) % 100000;
+    return registra({ ...crea(n, fija), id: 'caso' });
+  }
+  /* what cuerpo.js draws for these clothes: the pieces and how each cloth looks */
+  function viste(o, piel, sexo) {
+    const T = CUERPO.NUM, D = CUERPO.DIBUJO, est = {}, P = [];
+    const capa = { campera: ['campera', D.campera, 'jean'], cardigan: ['campera', D.cardigan, 'lana'], abrigo: ['campera', D.abrigo, 'pano'], saco: ['saco', D.saco, 'lana'] }[o.arriba];
+    if (capa) {
+      P.push(capa[0], 'camisa', 'cuelloCamisa');
+      est.abrigo = { r: T[o.color], d: capa[1], g: capa[2], ...(o.arriba === 'campera' ? { cierre: 's4' } : {}), f: capa[2] === 'lana' ? 0.8 : 1 };
+      est.cuelloA = { r: T[o.color], v: 0.2, g: capa[2] };
+      est.camisa = { r: T[o.debajo], d: D.camisa, f: 0.7, g: 'lisa' }; est.cuelloC = { r: T[o.debajo], v: 0.35, g: 'lisa' };
+    } else if (o.arriba === 'camisa') {
+      P.push('camisaSola', 'cuelloCamisa'); est.abrigo = { r: T[o.debajo === 'raya' ? 'celeste' : o.debajo], d: D.camisa, g: 'lisa', f: 0.8 }; est.cuelloC = { r: T[o.debajo === 'raya' ? 'celeste' : o.debajo], v: 0.35, g: 'lisa' };
+    } else if (o.arriba === 'chomba') {
+      P.push('chomba', 'cuelloCamisa'); est.abrigo = { r: T[o.color], g: 'lisa', f: 0.8, piel }; est.cuelloC = { r: T[o.color], v: 0.4, g: 'lisa' };
+    } else if (o.arriba === 'remera') {
+      P.push('remera'); est.abrigo = { r: T[o.color], g: 'lisa', f: 0.7 };
+    } else {
+      P.push('buzo'); est.abrigo = { r: T[o.color], d: D.buzo, g: 'lana', f: 0.8 };
+    }
+    if (o.abajo === 'falda') { P.push('falda', 'pantalonFino'); est.falda = { r: T[o.falda], d: D.falda, g: 'pano' }; }
+    /* on the stretcher a woman keeps a shirt on: the one under the coat, or her own top */
+    const tumba = sexo === 'f' ? (capa ? ['camisa', 'cuelloCamisa'] : P.filter((n) => n !== 'falda' && n !== 'pantalonFino')) : undefined;
+    return { piel, P, est, ...(tumba ? { tumba } : {}), pant: o.abajo === 'falda' ? o.medias || piel : o.pant, zap: o.zap };
+  }
+  function registra(p) {
+    MOLDES[p.id] = CUERPO.molde(p.cuerpo);
+    const cara = CARA.crea({ ...p.cara, t: `${p.nombre}, ${p.edad}` });
+    RB[p.id] = cara;
+    ROPA[p.id] = viste(p.ropa, cara.piel, p.sexo);
+    HEIGHT[p.id] = p.altura;
+    return p;
+  }
+  return { crea, viste, registra, delCaso, regla, cabe, revisa, OPCIONES };
+})();
+
+return SORTEO; })({}),
+ROSTROS: ["chofer","boina","ovejero","barbudo","mastin","canoso"],
+ROSTRO_SEXO: {"chofer":"m","boina":"m","canoso":"m"},
+},
+base: {"padrao":{"_nota":"O que todo caso herda quando não diz nada. arma.mjs junta isto por baixo do caso: o que o caso escreve vale por cima, campo a campo (paciente, jefe, flags, zonas...), e nós e falas de charla entram só se o caso não tiver um com o mesmo id. Frases neutras: não dizem sexo, idade nem doença.","enfermera":{"nombre":"Marta"},"camilla":{"flag":"en_camilla","accion":"a_camilla"},"requiere_msg":{"en_camilla":"¿Me acuesto, doctor?"},"no_terminal":["rechazado"],"zonas":{"cara":"Cara y piel","cuello":"Cuello","torax":"Tórax","abdomen":"Abdomen","brazo":"Brazos"},"herramientas":{"estetoscopio":"Estetoscopio","tensiometro":"Tensiómetro"},"flags":{"en_camilla":{"label":"En la camilla"}},"paciente":{"permiso":"Permiso, doctor.","ya":"Ya estoy, doctor.","igual":["Sigo igual, doctor.","No noto diferencia.","Lo mismo, doctor."],"desvios":["¿Cómo dice, doctor? No le entendí.","Perdón, ¿me lo repite?","No sé qué decirle, doctor.","Mire, de eso yo no sé nada."],"quejas":["¿Falta mucho, doctor?","¿Me voy a poder ir a casa, doctor?","Doctor, sigo con lo mismo."]},"jefe":{"nombre":"Dr. Ibarra","entra":"A ver, contame.","presentar":["Lo que tiene","Lo que pienso","Lo que quiero hacer"],"min":3,"aprueba":"Bien presentado. Está todo: seguí.","hipotesis_errada":"Con todo lo que me contaste, ¿de verdad pensás eso? Volvé a leer tu hoja.","plan_errado":"Lo que tiene está bien visto. Ahora, eso que querés hacer, ¿lo trata?"},"nodos":[{"id":"a_camilla","cat":"examen","q":"Pasar a la camilla","tipo":"accion","min":1,"r":[{"t":"Se levanta y se acuesta detrás del biombo."}],"set":["en_camilla"],"alias":["camilla","acuéstese","examinar","revisar","acuéstese en la camilla","pase a la camilla","lo voy a revisar","la voy a revisar","lo voy a examinar","la voy a examinar","recuéstese"]}],"charla":[{"id":"ch_hola","q":"Hola","alias":["buenas","buen día","buenas noches","buenas tardes","qué tal","mucho gusto","soy el doctor","soy la doctora"],"t":"Buenas, doctor.","hoja":false,"min":0},{"id":"ch_gracias","q":"Gracias","alias":["muchas gracias","muy bien","perfecto","de acuerdo","entiendo","bueno","ok"],"t":"De nada, doctor.","hoja":false,"min":0},{"id":"ch_calma","q":"Quédese tranquilo","alias":["tranquilo","tranquila","no se preocupe","va a estar bien","lo vamos a ayudar","la vamos a ayudar"],"t":"Trato, doctor.","hoja":false,"min":0}]},"formulario":{"_nota":"Rascunho de mockup: o formulário da guardia, igual para todos os casos. Agrupado por classe e via, como o estoque, nunca por doença. Cada dose tem a sua citação em fuentes-formulario.json (o build recusa dose sem fonte); dose sem fonte não entra. Falta a conferência com prospecto da ANMAT. Cada apresentação tem id próprio; o caso liga um nó a um id daqui pelo campo \"item\" (id da apresentação ou do item inteiro). O que o caso não liga recebe resposta genérica do motor.","medicacion":[{"grupo":"Analgésicos y antiinflamatorios","items":[{"id":"paracetamol","nombre":"Paracetamol","pres":[{"id":"paracetamol_vo","dosis":"1 g VO"},{"id":"paracetamol_ev","dosis":"1 g EV en 15 min"}]},{"id":"dipirona","nombre":"Dipirona","alias":["metamizol"],"pres":[{"id":"dipirona_1","dosis":"1 g EV lento"}]},{"id":"ketorolac","nombre":"Ketorolac","alias":["ketorolaco"],"pres":[{"id":"ketorolac_ev","dosis":"30 mg EV"},{"id":"ketorolac_vo","dosis":"10 mg VO"}]},{"id":"diclofenac","nombre":"Diclofenac","alias":["diclofenaco"],"pres":[{"id":"diclofenac_vo","dosis":"50 mg VO"}]},{"id":"tramadol","nombre":"Tramadol","pres":[{"id":"tramadol_50","dosis":"50 mg EV lento"},{"id":"tramadol_100","dosis":"100 mg EV lento"}]},{"id":"morfina","nombre":"Morfina","pres":[{"id":"morfina_2","dosis":"2 mg EV"},{"id":"morfina_4","dosis":"4 mg EV"},{"id":"morfina_5","dosis":"5 mg EV"}]}]},{"grupo":"Gastrointestinal","items":[{"id":"omeprazol","nombre":"Omeprazol","pres":[{"id":"omeprazol_vo","dosis":"20 mg VO"},{"id":"omeprazol_ev","dosis":"40 mg EV"}]},{"id":"antiacido","nombre":"Antiácido líquido","alias":["hidróxido de aluminio","magnesio"],"pres":[{"id":"antiacido_30","dosis":"30 mL VO"}]},{"id":"hioscina","nombre":"Hioscina","alias":["butilescopolamina","buscapina"],"pres":[{"id":"hioscina_ev","dosis":"20 mg EV"},{"id":"hioscina_vo","dosis":"10 mg VO"}]},{"id":"metoclopramida","nombre":"Metoclopramida","alias":["reliveran"],"pres":[{"id":"metoclopramida_ev","dosis":"10 mg EV"}]},{"id":"ondansetron","nombre":"Ondansetrón","pres":[{"id":"ondansetron_4","dosis":"4 mg EV"}]}]},{"grupo":"Cardiovascular","items":[{"id":"aas","nombre":"AAS","alias":["aspirina","ácido acetilsalicílico"],"pres":[{"id":"aas_100","dosis":"100 mg VO"},{"id":"aas_300","dosis":"300 mg VO, masticada"}]},{"id":"clopidogrel","nombre":"Clopidogrel","pres":[{"id":"clopidogrel_75","dosis":"75 mg VO"},{"id":"clopidogrel_300","dosis":"300 mg VO, carga"}]},{"id":"nitroglicerina","nombre":"Nitroglicerina","alias":["nitrito","nitro"],"pres":[{"id":"nitro_sl","dosis":"0,4 mg SL"},{"id":"nitro_ev","dosis":"5 µg/min EV en bomba, para titular"}]},{"id":"atenolol","nombre":"Atenolol","alias":["betabloqueante"],"pres":[{"id":"atenolol_ev","dosis":"10 mg EV, a 1 mg por minuto"},{"id":"atenolol_25","dosis":"25 mg VO"},{"id":"atenolol_50","dosis":"50 mg VO"}]},{"id":"enalapril","nombre":"Enalapril","pres":[{"id":"enalapril_25","dosis":"2,5 mg VO"},{"id":"enalapril_5","dosis":"5 mg VO"},{"id":"enalapril_10","dosis":"10 mg VO"}]},{"id":"furosemida","nombre":"Furosemida","alias":["lasix"],"pres":[{"id":"furosemida_20","dosis":"20 mg EV"},{"id":"furosemida_40","dosis":"40 mg EV"}]},{"id":"heparina","nombre":"Heparina sódica","pres":[{"id":"heparina_bolo","dosis":"5.000 UI EV en bolo"},{"id":"heparina_sc","dosis":"5.000 UI SC"}]},{"id":"amiodarona","nombre":"Amiodarona","pres":[{"id":"amiodarona_150","dosis":"150 mg EV en 10 min"},{"id":"amiodarona_5","dosis":"5 mg/kg EV en 20 min"}]}]},{"grupo":"Respiratorio","items":[{"id":"salbutamol","nombre":"Salbutamol","pres":[{"id":"salbutamol_puf","dosis":"4 puffs con aerocámara"},{"id":"salbutamol_neb","dosis":"2,5 mg en nebulización"}]},{"id":"ipratropio","nombre":"Ipratropio","pres":[{"id":"ipratropio_neb","dosis":"0,5 mg en nebulización"},{"id":"ipratropio_puf","dosis":"2 puffs"}]},{"id":"oxigeno","nombre":"Oxígeno","alias":["o2","cánula"],"hecho":"Le puse el oxígeno, doctor.","pres":[{"id":"o2_canula","dosis":"por cánula nasal a 2 L/min"},{"id":"o2_mascara","dosis":"con máscara al 40%"}]}]},{"grupo":"Corticoides y antialérgicos","items":[{"id":"hidrocortisona","nombre":"Hidrocortisona","pres":[{"id":"hidrocortisona_100","dosis":"100 mg EV"},{"id":"hidrocortisona_200","dosis":"200 mg EV"}]},{"id":"dexametasona","nombre":"Dexametasona","pres":[{"id":"dexametasona_ev","dosis":"8 mg EV"},{"id":"dexametasona_im","dosis":"4 mg IM"}]},{"id":"difenhidramina","nombre":"Difenhidramina","pres":[{"id":"difenhidramina_ev","dosis":"50 mg EV"},{"id":"difenhidramina_im","dosis":"25 mg IM"}]},{"id":"adrenalina","nombre":"Adrenalina","alias":["epinefrina"],"pres":[{"id":"adrenalina_im","dosis":"0,5 mg IM"},{"id":"adrenalina_ev","dosis":"1 mg EV"}]}]},{"grupo":"Neuro y psiquiatría","items":[{"id":"diazepam","nombre":"Diazepam","pres":[{"id":"diazepam_ev","dosis":"10 mg EV lento"},{"id":"diazepam_vo","dosis":"5 mg VO"}]},{"id":"lorazepam","nombre":"Lorazepam","pres":[{"id":"lorazepam_vo","dosis":"1 mg VO"}]},{"id":"haloperidol","nombre":"Haloperidol","pres":[{"id":"haloperidol_im","dosis":"5 mg IM"}]}]},{"grupo":"Antibióticos","items":[{"id":"amoxiclav","nombre":"Amoxicilina-clavulánico","alias":["amoxicilina"],"pres":[{"id":"amoxiclav_vo","dosis":"875/125 mg VO"},{"id":"amoxiclav_ev","dosis":"1 g/200 mg EV"}]},{"id":"ceftriaxona","nombre":"Ceftriaxona","pres":[{"id":"ceftriaxona_1","dosis":"1 g EV"},{"id":"ceftriaxona_2","dosis":"2 g EV"}]}]},{"grupo":"Fluidos","items":[{"id":"fisiologica","nombre":"Solución fisiológica","alias":["suero","salina"],"pres":[{"id":"sf_vd","dosis":"300 a 600 mL EV en 10 a 15 min"}]},{"id":"ringer","nombre":"Ringer lactato","pres":[{"id":"ringer_500","dosis":"500 mL EV"},{"id":"ringer_1000","dosis":"1.000 mL EV"}]}]},{"grupo":"Procedimientos","items":[{"id":"via","nombre":"Vía periférica","alias":["acceso venoso","catéter"],"min":2,"pres":[{"id":"via_colocar","dosis":"colocar"}]},{"id":"monitor","nombre":"Monitor cardíaco","alias":["monitoreo","saturómetro"],"min":1,"hecho":"Listo, doctor: quedó monitorizado.","pres":[{"id":"monitor_continuo","dosis":"continuo"}]},{"id":"sonda","nombre":"Sonda vesical","alias":["foley"],"min":5,"hecho":"Listo, doctor: le pasé la sonda vesical.","pres":[{"id":"sonda_colocar","dosis":"colocar"}]}]}],"estudios":[{"grupo":"Electrocardiograma","items":[{"id":"ecg","nombre":"ECG de 12 derivaciones","alias":["electro","electrocardiograma"],"min":5,"titulo":"el electro"},{"id":"derechas","nombre":"Derivaciones derechas (V4R)","alias":["v4r","derechas"],"min":2,"titulo":"las derechas"}]},{"grupo":"Laboratorio","items":[{"id":"glucemia","nombre":"Glucemia capilar","alias":["hgt","hemoglucotest","azúcar"],"min":1,"titulo":"la glucemia"},{"id":"hemograma","nombre":"Hemograma","alias":["glóbulos blancos","hemoglobina"],"min":2,"demora":40,"titulo":"el hemograma"},{"id":"ionograma","nombre":"Ionograma","alias":["sodio","potasio"],"min":2,"demora":40,"titulo":"el ionograma"},{"id":"renal","nombre":"Función renal (urea y creatinina)","alias":["urea","creatinina"],"min":2,"demora":40,"titulo":"la función renal"},{"id":"hepatograma","nombre":"Hepatograma","alias":["transaminasas","bilirrubina"],"min":2,"demora":60,"titulo":"el hepatograma"},{"id":"amilasa","nombre":"Amilasa y lipasa","alias":["lipasa","páncreas"],"min":2,"demora":60,"titulo":"la amilasa y la lipasa"},{"id":"troponina","nombre":"Troponina","alias":["enzimas cardíacas","cpk"],"min":2,"demora":40,"titulo":"el laboratorio"},{"id":"coagulograma","nombre":"Coagulograma","alias":["kptt","tiempo de protrombina"],"min":2,"demora":40,"titulo":"el coagulograma"},{"id":"gasometria","nombre":"Gasometría arterial","alias":["gases","estado ácido base"],"min":3,"demora":15,"titulo":"la gasometría"},{"id":"dimero","nombre":"Dímero D","min":2,"demora":60,"titulo":"el dímero D"},{"id":"orina","nombre":"Orina completa","alias":["sedimento urinario"],"min":2,"demora":45,"titulo":"la orina"}]},{"grupo":"Imágenes","items":[{"id":"rx_torax","nombre":"Rx de tórax","alias":["radiografía de tórax","placa de tórax"],"min":2,"demora":25,"titulo":"la Rx de tórax"},{"id":"rx_abdomen","nombre":"Rx de abdomen","alias":["radiografía de abdomen"],"min":2,"demora":25,"titulo":"la Rx de abdomen"},{"id":"eco_abdomen","nombre":"Ecografía abdominal","alias":["eco","ecografía"],"min":3,"demora":50,"titulo":"la ecografía"}]}]},"examen":{"_nota":"Catálogo das manobras do exame físico, igual para todos os casos. A chave é o id do nó de exame do caso. label: o que se escreve na folha e no livro antes do achado; accion: o rótulo do ponto na camilla; at: onde fica o ponto no corpo desenhado de pé (CAMA.p leva para a janela); side: de que lado sai o rótulo; lamina: o número na lâmina do tórax do livro (200 x 280). A ordem daqui é a ordem da folha, do livro e da numeração.","maniobras":{"ex_piel":{"label":"Piel","accion":"Mirar la piel","at":[122,24],"side":"r","lamina":[26,112]},"ex_murphy":{"label":"Murphy","accion":"Buscar Murphy","at":[88,210],"side":"r","lamina":[68,166]},"ex_yugular":{"label":"Cuello","accion":"Mirar el cuello","at":[100,96],"side":"r","lamina":[114,26]},"ex_cor":{"label":"Corazón","accion":"Auscultar el corazón","at":[140,160],"side":"r","lamina":[122,122]},"ex_pulmon":{"label":"Pulmones","accion":"Auscultar pulmones","at":[90,146],"side":"r","lamina":[70,96]},"ex_abdomen":{"label":"Abdomen","accion":"Palpar el abdomen","at":[122,234],"side":"r","lamina":[108,206]},"ex_pulsos":{"label":"Pulsos, TA","accion":"Pulsos y presión","at":[44,264],"side":"r","lamina":[178,252]}}}},
+}));</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "_nota": "O que todo caso herda quando não diz nada. arma.mjs junta isto por baixo do caso: o que o caso escreve vale por cima, campo a campo (paciente, jefe, flags, zonas...), e nós e falas de charla entram só se o caso não tiver um com o mesmo id. Frases neutras: não dizem sexo, idade nem doença.",
+  "enfermera": { "nombre": "Marta" },
+  "camilla": { "flag": "en_camilla", "accion": "a_camilla" },
+  "requiere_msg": { "en_camilla": "¿Me acuesto, doctor?" },
+  "no_terminal": ["rechazado"],
+  "zonas": { "cara": "Cara y piel", "cuello": "Cuello", "torax": "Tórax", "abdomen": "Abdomen", "brazo": "Brazos" },
+  "herramientas": { "estetoscopio": "Estetoscopio", "tensiometro": "Tensiómetro" },
+  "flags": { "en_camilla": { "label": "En la camilla" } },
+  "paciente": {
+    "permiso": "Permiso, doctor.",
+    "ya": "Ya estoy, doctor.",
+    "igual": ["Sigo igual, doctor.", "No noto diferencia.", "Lo mismo, doctor."],
+    "desvios": ["¿Cómo dice, doctor? No le entendí.", "Perdón, ¿me lo repite?", "No sé qué decirle, doctor.", "Mire, de eso yo no sé nada."],
+    "quejas": ["¿Falta mucho, doctor?", "¿Me voy a poder ir a casa, doctor?", "Doctor, sigo con lo mismo."]
+  },
+  "jefe": {
+    "nombre": "Dr. Ibarra",
+    "entra": "A ver, contame.",
+    "presentar": ["Lo que tiene", "Lo que pienso", "Lo que quiero hacer"],
+    "min": 3,
+    "aprueba": "Bien presentado. Está todo: seguí.",
+    "hipotesis_errada": "Con todo lo que me contaste, ¿de verdad pensás eso? Volvé a leer tu hoja.",
+    "plan_errado": "Lo que tiene está bien visto. Ahora, eso que querés hacer, ¿lo trata?"
+  },
+  "nodos": [
+    {
+      "id": "a_camilla", "cat": "examen", "q": "Pasar a la camilla", "tipo": "accion", "min": 1,
+      "r": [{ "t": "Se levanta y se acuesta detrás del biombo." }],
+      "set": ["en_camilla"],
+      "alias": ["camilla", "acuéstese", "examinar", "revisar", "acuéstese en la camilla", "pase a la camilla", "lo voy a revisar", "la voy a revisar", "lo voy a examinar", "la voy a examinar", "recuéstese"]
+    }
+  ],
+  "charla": [
+    { "id": "ch_hola", "q": "Hola", "alias": ["buenas", "buen día", "buenas noches", "buenas tardes", "qué tal", "mucho gusto", "soy el doctor", "soy la doctora"], "t": "Buenas, doctor.", "hoja": false, "min": 0 },
+    { "id": "ch_gracias", "q": "Gracias", "alias": ["muchas gracias", "muy bien", "perfecto", "de acuerdo", "entiendo", "bueno", "ok"], "t": "De nada, doctor.", "hoja": false, "min": 0 },
+    { "id": "ch_calma", "q": "Quédese tranquilo", "alias": ["tranquilo", "tranquila", "no se preocupe", "va a estar bien", "lo vamos a ayudar", "la vamos a ayudar"], "t": "Trato, doctor.", "hoja": false, "min": 0 }
+  ]
+}

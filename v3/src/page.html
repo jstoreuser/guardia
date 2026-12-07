@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guardia: Rubén</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Jersey+15&family=Tiny5&family=VT323&display=block" rel="stylesheet">
+<style>
+/*@css*/
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tinta" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -3.6 0 0 2.75" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
+<main class="game" id="game" data-pos="fuera">
+  <section class="win" id="win" aria-label="Consultorio">
+    <div class="vista">
+      <div class="stage" id="stage" data-pos="fuera" data-tube="on">
+        <div class="world" id="world">
+          <div class="layer" id="room"></div>
+          <div class="layer" id="doorway"></div>
+          <div class="layer" id="biombo"></div>
+          <div class="fig hidden" id="ruben" aria-hidden="true"></div>
+          <div class="fig hidden" id="ibarra" aria-hidden="true"></div>
+          <div class="fig marta hidden" id="marta" aria-hidden="true"></div>
+          <canvas id="deskPlate" hidden></canvas>
+          <div class="light" id="light" aria-hidden="true"></div>
+          <div class="glow" id="glow" aria-hidden="true"></div>
+        </div>
+        <div class="repisa" aria-hidden="true"></div>
+        <div class="cama" id="cama">
+          <div class="lying" id="lying" aria-hidden="true"></div>
+          <div class="cama__luz" aria-hidden="true"></div>
+          <div id="zonas" role="group" aria-label="Qué revisar"></div>
+          <i class="zpulso" id="zonaPulso" aria-hidden="true"></i>
+          <div class="monitor" aria-hidden="true"><b>Electrocardiograma</b><svg viewBox="0 0 420 60" preserveAspectRatio="none"><path d="M0 40 L14 40 L18 34 L22 40 L28 40 L31 45 L35 8 L39 52 L43 26 L55 24 L64 40 L84 40 L88 34 L92 40 L98 40 L101 45 L105 8 L109 52 L113 26 L125 24 L134 40 L154 40 L158 34 L162 40 L168 40 L171 45 L175 8 L179 52 L183 26 L195 24 L204 40 L224 40 L228 34 L232 40 L238 40 L241 45 L245 8 L249 52 L253 26 L265 24 L274 40 L294 40 L298 34 L302 40 L308 40 L311 45 L315 8 L319 52 L323 26 L335 24 L344 40 L364 40 L368 34 L372 40 L378 40 L381 45 L385 8 L389 52 L393 26 L405 24 L414 40 L420 40"/></svg></div>
+        </div>
+      </div>
+      <button type="button" class="correr" id="btnCama" data-act="camilla" aria-pressed="false"><span>Camilla</span></button>
+      <div id="cuerpoP" role="group" aria-label="Señalar al paciente"><button type="button" data-d="frente" aria-label="La frente"></button><button type="button" data-d="bolsillo" aria-label="El bolsillo de la campera"></button></div>
+      <div class="da" aria-hidden="true"><span id="daT"></span></div>
+      <div class="grito" id="grito" aria-live="assertive"></div>
+      <div aria-live="polite">
+        <div class="bubble bubble--pac" id="bPac"></div>
+        <div class="bubble bubble--jefe" id="bJefe"></div>
+        <div class="bubble bubble--nurse" id="bNurse"></div>
+      </div>
+      <figure class="close" id="close" role="img" aria-label="" hidden><div class="close__art"></div><figcaption class="close__cap"></figcaption></figure>
+      <section id="seen" hidden><div id="seenList"></div></section>
+    </div>
+  </section>
+  <div class="ranura" id="salida" aria-live="polite"><p id="tbL"></p></div>
+  <section class="consola" id="consola" aria-label="Mostrador">
+    <span class="led"><b id="reloj">01:50</b><i id="relojMas"></i></span>
+    <button type="button" class="mate" id="mate" aria-label="Mate"></button>
+    <button type="button" class="llamador" id="btnProx" data-act="proximo"><span>Próximo</span></button>
+    <button type="button" class="gancho" id="tel" aria-label="Teléfono interno"></button>
+  </section>
+  <div class="internos" id="internos"></div>
+  <form class="linea" id="linea">
+    <div class="linea__r"><input id="ask" type="text" autocomplete="off" spellcheck="false" maxlength="240" placeholder="" aria-label="Decile algo al paciente"><button type="submit" id="askBtn">Decir</button></div>
+    <div class="repre" id="repre"></div>
+  </form>
+  <section class="mesa" id="mesa" aria-label="Escritorio"><div id="manchas" aria-hidden="true"></div></section>
+  <div id="papeles"></div>
+  <div class="luzmesa" aria-hidden="true"></div>
+  <div class="sug" id="sug" hidden></div>
+  <div class="bubble bubble--tel" id="bTel" aria-live="polite"></div>
+  <aside class="barra" id="barra" aria-label="Sellos"></aside>
+  <aside class="barra cajon" id="fichero" aria-label="Fichas de pacientes" hidden></aside>
+  <button type="button" class="pide" id="pide" aria-pressed="false" aria-label="¿Y esto? Preguntar por algo que está a la vista" disabled><i class="pxi" data-px="llave:0"></i><i class="pxi" data-px="llave:1"></i><i class="pxi" data-px="llave:2"></i><span>¿Y esto?</span></button>
+  <div class="mateup" id="mateUp" aria-hidden="true"></div>
+  <input type="file" id="casoArquivoIn" accept=".json,.txt,application/json,text/plain" hidden>
+  <details class="menu" id="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></summary><div class="menu__in" id="menuIn"></div></details>
+  <section class="elenco" id="elenco" role="dialog" aria-label="Personagens" hidden>
+    <div class="elenco__v"><canvas id="elencoCv"></canvas><div class="elenco__q" id="elencoQuien"></div></div>
+    <div class="elenco__d"><header><h2>Quem é o paciente?</h2><button type="button" class="tecla" id="elencoX">Voltar ao jogo</button></header>
+      <div class="elenco__c" id="elencoCaras"></div><div class="elenco__m" id="elencoClips"></div></div>
+  </section>
+</main>
+<script type="application/json" id="caso">/*@caso*/</script>
+<script type="application/json" id="casos-repo">/*@casos*/</script>
+<script>
+'use strict';
+/*@js*/
+</script>
+</body>
+</html>

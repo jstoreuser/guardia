@@ -1,0 +1,1847 @@
+{
+  "_nota": "Rascunho clínico para mockup. Não é conteúdo conferido: o caso de verdade sai das fontes pela skill de conteúdo.",
+  "id": "ruben-iam-inferior",
+  "apertura": "inicio",
+  "titulo": "Acidez a las dos de la mañana",
+  "sede": {
+    "hospital": "Hospital General de Agudos",
+    "consultorio": "Consultorio 3",
+    "hoja": "0417"
+  },
+  "paciente": {
+    "nombre": "Rubén A.",
+    "edad": 58,
+    "sexo": "m",
+    "figura": "chofer",
+    "especie": "perro",
+    "llega": "caminando, solo",
+    "hora": "01:50",
+    "entra": "epigastrio",
+    "sale": {
+      "alta": "Gracias, doctor. Me voy a dormir, entonces.",
+      "otro": "Gracias, doctor."
+    },
+    "bolsillo": "cigarrillos",
+    "presentacion": [
+      {
+        "dice": "Buenas noches. ¿Cómo anda?",
+        "responde": "Acá andamos, doctor. Buenas noches."
+      },
+      {
+        "dice": "¿Me dice su nombre y su edad?",
+        "responde": "Rubén, doctor. Cincuenta y ocho años.",
+        "escribe": "nombre"
+      },
+      {
+        "dice": "Cuénteme, Rubén, ¿qué lo trae?"
+      }
+    ],
+    "desvios": [
+      "¿Cómo dice, doctor? No le entendí.",
+      "Perdón, ¿me lo repite? Con este dolor no me concentro.",
+      "No sé qué decirle, doctor.",
+      "Mire, de eso yo no sé nada."
+    ],
+    "igual": [
+      "Sigo igual, doctor.",
+      "No me hizo nada.",
+      "Acá sigue, no se va.",
+      "Me duele lo mismo."
+    ],
+    "quejas": [
+      "¿Falta mucho, doctor?",
+      "Esto no se me va, doctor.",
+      "¿Me voy a poder ir a casa, doctor?",
+      "Doctor, sigo con lo mismo."
+    ],
+    "ya": "Ya estoy, doctor."
+  },
+  "personaje": {
+    "modelo": "Male_Adult_05"
+  },
+  "ia": {
+    "quien": "colectivero, en una guardia de Buenos Aires a las dos de la mañana. Dice que tiene acidez.",
+    "personalidad": "es terco, simpático, un poco asustado"
+  },
+  "triage": {
+    "color": "verde",
+    "motivo": "Acidez, dolor de estómago",
+    "enfermeria": "Epigastralgia, sudoroso"
+  },
+  "vitales": {
+    "TA": "150/90",
+    "FC": 98,
+    "FR": 18,
+    "SatO2": "96%",
+    "T": "36,4"
+  },
+  "estado": "dolor",
+  "verdad": "IAM inferior con supradesnivel del ST, Killip I. Diabético e hipertenso que dejó la medicación hace un mes. Tabaquista que dice haber dejado.",
+  "papeles_iniciales": [
+    {
+      "id": "hoja",
+      "titulo": "Hoja de guardia",
+      "campos": {
+        "motivo": "Acidez, dolor de estómago",
+        "triage": "Verde",
+        "enfermeria": "Epigastralgia, sudoroso"
+      }
+    },
+    {
+      "id": "receta",
+      "titulo": "Receta del CeSAC N.º 14",
+      "campos": {
+        "med1": "Metformina 850 mg c/12 h",
+        "med2": "Enalapril 10 mg c/12 h",
+        "fecha": "03/09/2026"
+      },
+      "nota": "La deja sobre el escritorio al sentarse, con la billetera.",
+      "llega": "Al sentarse, deja la billetera y un papel arrugado sobre el escritorio."
+    }
+  ],
+  "senalar": [
+    {
+      "en": "receta",
+      "pregunta": "receta"
+    },
+    {
+      "en": "paciente:frente",
+      "pregunta": "sudor",
+      "dice": "¿Y ese sudor?"
+    },
+    {
+      "en": "paciente:bolsillo",
+      "pregunta": "fuma_ni_uno",
+      "dice": "¿Y esos cigarrillos?"
+    }
+  ],
+  "flags": {
+    "opresivo": {
+      "label": "Dolor opresivo",
+      "roja": true
+    },
+    "irradia": {
+      "label": "Irradia a mandíbula",
+      "roja": true
+    },
+    "diaforesis": {
+      "label": "Sudoración",
+      "roja": true
+    },
+    "reposo": {
+      "label": "Empezó en reposo",
+      "roja": true
+    },
+    "no_cede": {
+      "label": "No cede con antiácidos",
+      "roja": true
+    },
+    "angor_previo": {
+      "label": "Dolor de esfuerzo previo",
+      "roja": true
+    },
+    "disnea": {
+      "label": "Algo de falta de aire"
+    },
+    "dbt": {
+      "label": "Diabético",
+      "factor": true
+    },
+    "hta": {
+      "label": "Hipertenso",
+      "factor": true
+    },
+    "sin_medicacion": {
+      "label": "Dejó la medicación hace un mes",
+      "factor": true
+    },
+    "tabaco": {
+      "label": "Fuma",
+      "factor": true
+    },
+    "fam_cardio": {
+      "label": "Padre muerto del corazón a los 60",
+      "factor": true
+    },
+    "colecistectomia": {
+      "label": "Sin vesícula (operado)"
+    },
+    "contradiccion": {
+      "label": "Mintió sobre la medicación"
+    },
+    "en_camilla": {
+      "label": "En la camilla"
+    },
+    "ecg": {
+      "label": "ECG hecho"
+    },
+    "aas": {
+      "label": "AAS cargada"
+    },
+    "v4r": {
+      "label": "Derivaciones derechas"
+    },
+    "via": {
+      "label": "Vía periférica"
+    }
+  },
+  "categorias": [
+    {
+      "id": "dolor",
+      "label": "Lo que siente"
+    },
+    {
+      "id": "acompanantes",
+      "label": "Lo que acompaña"
+    },
+    {
+      "id": "antecedentes",
+      "label": "Antecedentes"
+    },
+    {
+      "id": "habitos",
+      "label": "Hábitos y vida"
+    },
+    {
+      "id": "examen",
+      "label": "Examen (en la camilla)"
+    },
+    {
+      "id": "estudios",
+      "label": "Indicaciones del caso"
+    }
+  ],
+  "nodos": [
+    {
+      "id": "inicio",
+      "cat": "dolor",
+      "q": "¿Qué lo trae?",
+      "alias": [
+        "qué le pasa",
+        "motivo",
+        "qué le anda pasando",
+        "qué sucede",
+        "qué le sucede",
+        "qué ocurre",
+        "qué onda",
+        "qué tenés",
+        "cuénteme todo",
+        "cuénteme qué le pasa",
+        "qué le pasó",
+        "por qué vino",
+        "por qué vino a la guardia",
+        "por qué está acá",
+        "en qué lo puedo ayudar",
+        "cuál es el problema",
+        "qué siente",
+        "cómo se siente",
+        "cuénteme",
+        "qué tiene",
+        "cómo está",
+        "cómo le va",
+        "qué tal está",
+        "qué lo trajo",
+        "qué lo trajo hoy"
+      ],
+      "min": 1,
+      "r": [
+        {
+          "t": "Una acidez acá arriba, doctor. Comí un choripán y me cayó como una piedra.",
+          "anota": "Refiere acidez"
+        }
+      ],
+      "abre": [
+        "cuando",
+        "donde",
+        "como",
+        "comida"
+      ]
+    },
+    {
+      "id": "comida",
+      "cat": "habitos",
+      "q": "¿Qué comió y a qué hora?",
+      "alias": [
+        "comida",
+        "choripán",
+        "cena",
+        "qué comió",
+        "qué cenó",
+        "comió algo pesado",
+        "cuándo comió por última vez",
+        "hace cuánto comió"
+      ],
+      "oculto": true,
+      "min": 1,
+      "r": [
+        {
+          "t": "Un choripán a las nueve, con el partido.",
+          "anota": "Choripán a las 21"
+        }
+      ],
+      "nota": "Pista falsa: el paciente se aferra a la comida."
+    },
+    {
+      "id": "cuando",
+      "cat": "dolor",
+      "q": "¿Cuándo empezó?",
+      "alias": [
+        "desde cuándo",
+        "hace cuánto",
+        "aparición",
+        "a qué hora empezó",
+        "hace mucho que le duele",
+        "desde qué hora",
+        "cuánto hace que está así",
+        "hace cuánto empezó el dolor",
+        "cuándo le empezó el dolor",
+        "hace cuánto tiene ese ardor",
+        "hace cuánto tiene la acidez"
+      ],
+      "oculto": true,
+      "min": 1,
+      "r": [
+        {
+          "t": "Desde las once, más o menos. Estaba mirando el partido.",
+          "anota": "Desde las 23"
+        }
+      ],
+      "abre": [
+        "que_hacia"
+      ]
+    },
+    {
+      "id": "que_hacia",
+      "cat": "dolor",
+      "q": "¿Qué estaba haciendo cuando empezó?",
+      "alias": [
+        "actividad",
+        "esfuerzo",
+        "reposo",
+        "qué estaba haciendo",
+        "estaba haciendo fuerza",
+        "estaba en reposo",
+        "hizo algún esfuerzo",
+        "empezó de golpe",
+        "levantó algo pesado",
+        "estaba manejando",
+        "empezó mientras manejaba",
+        "empezó manejando"
+      ],
+      "oculto": true,
+      "min": 1,
+      "r": [
+        {
+          "t": "Nada, sentado en el sillón. Ni me había movido."
+        }
+      ],
+      "set": [
+        "reposo"
+      ]
+    },
+    {
+      "id": "donde",
+      "cat": "dolor",
+      "q": "¿Dónde le duele exactamente?",
+      "alias": [
+        "localización",
+        "dónde",
+        "dónde le duele",
+        "dónde es el dolor",
+        "señale dónde le duele",
+        "en qué parte",
+        "muéstreme dónde",
+        "le duele el pecho",
+        "le duele el estómago",
+        "le duele la panza",
+        "dolor en el pecho",
+        "le duele en el pecho"
+      ],
+      "oculto": true,
+      "min": 1,
+      "r": [
+        {
+          "t": "Acá, en la boca del estómago.",
+          "anota": "En epigastrio",
+          "gesto": "Apoya el puño cerrado sobre el pecho, no sobre el abdomen.",
+          "close": "puno"
+        }
+      ],
+      "abre": [
+        "irradia"
+      ]
+    },
+    {
+      "id": "irradia",
+      "cat": "dolor",
+      "q": "¿Se le va hacia algún lado?",
+      "alias": [
+        "irradiación",
+        "se corre",
+        "brazo",
+        "mandíbula",
+        "le duele el brazo",
+        "se le va al brazo",
+        "le duele la mandíbula",
+        "se irradia",
+        "el dolor se mueve",
+        "le baja al brazo izquierdo",
+        "le duele el cuello",
+        "el dolor va a otro lado"
+      ],
+      "min": 1,
+      "r": [
+        {
+          "t": "Un poco a la mandíbula. Será de masticar, digo yo."
+        }
+      ],
+      "set": [
+        "irradia"
+      ]
+    },
+    {
+      "id": "como",
+      "cat": "dolor",
+      "q": "¿Cómo es el dolor?",
+      "alias": [
+        "carácter",
+        "tipo de dolor",
+        "cómo es el dolor",
+        "qué tipo de dolor es",
+        "cómo lo describiría",
+        "describa el dolor",
+        "cómo siente el dolor"
+      ],
+      "oculto": true,
+      "min": 1,
+      "r": [
+        {
+          "t": "Como acidez. Me quema.",
+          "anota": "Quemante"
+        }
+      ],
+      "abre": [
+        "como_aprieta"
+      ],
+      "nota": "La respuesta abierta engaña; hay que preguntar de nuevo, distinto."
+    },
+    {
+      "id": "como_aprieta",
+      "cat": "dolor",
+      "q": "¿Le quema o le aprieta?",
+      "alias": [
+        "opresivo",
+        "presión",
+        "peso",
+        "aprieta",
+        "le aprieta el pecho",
+        "siente un peso en el pecho",
+        "siente presión en el pecho",
+        "es opresivo",
+        "le oprime",
+        "siente como un peso",
+        "le quema o le aprieta"
+      ],
+      "oculto": true,
+      "min": 1,
+      "r": [
+        {
+          "t": "Ahora que lo dice... aprieta. Como si se me sentara alguien encima."
+        }
+      ],
+      "set": [
+        "opresivo"
+      ]
+    },
+    {
+      "id": "intensidad",
+      "cat": "dolor",
+      "q": "Del 1 al 10, ¿cuánto le duele?",
+      "alias": [
+        "intensidad",
+        "escala",
+        "cuánto le duele",
+        "qué tan fuerte es",
+        "es muy fuerte el dolor",
+        "del uno al diez"
+      ],
+      "min": 1,
+      "r": [
+        {
+          "t": "Un siete. Nunca me dolió así.",
+          "anota": "7/10, nunca igual"
+        }
+      ]
+    },
+    {
+      "id": "calma",
+      "cat": "dolor",
+      "q": "¿Algo se lo calma?",
+      "alias": [
+        "atenuantes",
+        "antiácido",
+        "mejora",
+        "tomó algo para el dolor",
+        "qué tomó",
+        "se le pasa con algo",
+        "algo lo alivia",
+        "mejora con algo",
+        "los antiácidos le hicieron algo"
+      ],
+      "min": 1,
+      "r": [
+        {
+          "t": "Me tomé dos antiácidos y nada. Por eso vine."
+        }
+      ],
+      "set": [
+        "no_cede"
+      ]
+    },
+    {
+      "id": "empeora",
+      "cat": "dolor",
+      "q": "¿Algo se lo empeora?",
+      "alias": [
+        "agravantes",
+        "caminar",
+        "respirar",
+        "le duele más al caminar",
+        "le duele más al respirar",
+        "empeora con algo",
+        "duele más cuando respira hondo",
+        "cambia con la posición",
+        "se agrava al comer",
+        "empeora cuando se acuesta",
+        "es peor acostado"
+      ],
+      "min": 1,
+      "r": [
+        {
+          "t": "Caminar hasta acá me costó. Respirar hondo no lo cambia.",
+          "anota": "Peor al caminar, no al respirar"
+        }
+      ]
+    },
+    {
+      "id": "antes",
+      "cat": "dolor",
+      "q": "¿Le pasó otras veces?",
+      "alias": [
+        "episodios previos",
+        "antes",
+        "otras veces",
+        "le pasó antes",
+        "alguna vez le dolió así",
+        "es la primera vez",
+        "es la primera vez que le pasa",
+        "ya tuvo este dolor",
+        "le había pasado",
+        "cuándo fue la última vez",
+        "le pasó manejando",
+        "le duele al subir escaleras",
+        "le pasa cuando hace esfuerzo",
+        "le duele cuando maneja"
+      ],
+      "min": 1,
+      "r": [
+        {
+          "t": "Alguna vez, subiendo la escalera del subte. Me sentaba y se pasaba."
+        }
+      ],
+      "set": [
+        "angor_previo"
+      ],
+      "abre": [
+        "antes_cuando"
+      ]
+    },
+    {
+      "id": "antes_cuando",
+      "cat": "dolor",
+      "q": "¿Desde hace cuánto le pasa con la escalera?",
+      "alias": [
+        "hace cuánto escalera"
+      ],
+      "oculto": true,
+      "min": 1,
+      "r": [
+        {
+          "t": "Un par de meses. Pensé que era la edad.",
+          "anota": "Hace dos meses"
+        }
+      ],
+      "solo_despues": true
+    },
+    {
+      "id": "sudor",
+      "cat": "acompanantes",
+      "q": "¿Transpiró?",
+      "alias": [
+        "sudor",
+        "sudoración",
+        "está transpirado",
+        "está sudando",
+        "tuvo sudor frío",
+        "suda",
+        "está transpirando"
+      ],
+      "min": 1,
+      "r": [
+        {
+          "t": "Estoy empapado, mire. Y no hace calor.",
+          "close": "sudor"
+        }
+      ],
+      "set": [
+        "diaforesis"
+      ]
+    },
+    {
+      "id": "nauseas",
+      "cat": "acompanantes",
+      "q": "¿Náuseas o vómitos?",
+      "alias": [
+        "náuseas",
+        "vómitos",
+        "vomitó",
+        "tiene ganas de vomitar",
+        "tiene náuseas",
+        "está descompuesto",
+        "cuántas veces vomitó"
+      ],
+      "min": 1,
+      "r": [
+        {
+          "t": "Náuseas sí. Vomitar no.",
+          "anota": "Náuseas, sin vómitos"
+        }
+      ]
+    },
+    {
+      "id": "aire",
+      "cat": "acompanantes",
+      "q": "¿Le falta el aire?",
+      "alias": [
+        "disnea",
+        "respirar",
+        "aire",
+        "respira bien",
+        "le cuesta respirar",
+        "se agita",
+        "siente falta de aire"
+      ],
+      "min": 1,
+      "r": [
+        {
+          "t": "Un poco, sí. Como que no me llena."
+        }
+      ],
+      "set": [
+        "disnea"
+      ]
+    },
+    {
+      "id": "palpita",
+      "cat": "acompanantes",
+      "q": "¿Siente el corazón acelerado?",
+      "alias": [
+        "palpitaciones",
+        "tiene palpitaciones",
+        "le late rápido el corazón",
+        "siente que le salta el corazón",
+        "corazón irregular",
+        "siente el corazón irregular",
+        "arritmia"
+      ],
+      "min": 1,
+      "r": [
+        {
+          "t": "No, eso no.",
+          "anota": "Sin palpitaciones"
+        }
+      ]
+    },
+    {
+      "id": "fiebre",
+      "cat": "acompanantes",
+      "q": "¿Tuvo fiebre?",
+      "alias": [
+        "fiebre",
+        "temperatura",
+        "escalofríos",
+        "tiene fiebre",
+        "se tomó la temperatura",
+        "tuvo chuchos de frío"
+      ],
+      "min": 1,
+      "r": [
+        {
+          "t": "No.",
+          "anota": "Sin fiebre"
+        }
+      ]
+    },
+    {
+      "id": "materia",
+      "cat": "acompanantes",
+      "q": "¿La materia fecal es normal? ¿Negra?",
+      "alias": [
+        "melena",
+        "deposiciones",
+        "heces",
+        "negra",
+        "fue al baño normal",
+        "hizo caca negra",
+        "tiene diarrea",
+        "está constipado",
+        "cómo está yendo de cuerpo",
+        "sangre en la materia fecal",
+        "hace cuánto que no va al baño",
+        "evacuó hoy",
+        "cuándo evacuó"
+      ],
+      "min": 1,
+      "r": [
+        {
+          "t": "Normal, doctor. Nada raro.",
+          "anota": "Deposiciones normales"
+        }
+      ],
+      "nota": "Descarta sangrado digestivo alto."
+    },
+    {
+      "id": "desmayo",
+      "cat": "acompanantes",
+      "q": "¿Se mareó o se desmayó?",
+      "alias": [
+        "síncope",
+        "mareo",
+        "desmayo",
+        "perdió el conocimiento",
+        "está mareado",
+        "se mareó",
+        "se desmayó"
+      ],
+      "min": 1,
+      "r": [
+        {
+          "t": "Un mareíto al levantarme del sillón.",
+          "anota": "Mareo al pararse"
+        }
+      ]
+    },
+    {
+      "id": "medicacion",
+      "cat": "antecedentes",
+      "q": "¿Toma alguna medicación?",
+      "alias": [
+        "remedios",
+        "pastillas",
+        "medicamentos",
+        "toma remedios",
+        "qué medicación toma",
+        "toma pastillas",
+        "toma algo todos los días",
+        "está medicado",
+        "qué remedios toma",
+        "toma medicamentos para la presión",
+        "se olvidó de tomar la pastilla"
+      ],
+      "min": 1,
+      "r": [
+        {
+          "si": [
+            "contradiccion"
+          ],
+          "t": "Ya le dije: la metformina y el enalapril. Hace un mes que no las tomo.",
+          "anota": "Dejó metformina y enalapril hace un mes"
+        },
+        {
+          "t": "No, nada. Yo soy sano, no tomo remedios.",
+          "anota": "Niega remedios"
+        }
+      ],
+      "nota": "Miente. La receta sobre el escritorio lo contradice."
+    },
+    {
+      "id": "receta",
+      "cat": "antecedentes",
+      "q": "¿Y esta receta de metformina y enalapril?",
+      "alias": [
+        "receta",
+        "metformina",
+        "enalapril",
+        "y esta receta",
+        "qué es esta receta",
+        "de quién es esta receta",
+        "para qué toma metformina",
+        "para qué toma enalapril",
+        "esta receta dice metformina",
+        "acá dice que toma enalapril",
+        "qué es este papel"
+      ],
+      "oculto": true,
+      "min": 1,
+      "requiere_cruce": {
+        "frase": "medicacion",
+        "papel": "receta"
+      },
+      "r": [
+        {
+          "t": "Ah, eso... la presión y el azúcar. Se me terminaron hace un mes y no fui a buscar más."
+        }
+      ],
+      "set": [
+        "dbt",
+        "hta",
+        "sin_medicacion",
+        "contradiccion"
+      ],
+      "abre": [
+        "por_que_dejo"
+      ]
+    },
+    {
+      "id": "por_que_dejo",
+      "cat": "antecedentes",
+      "q": "¿Por qué no fue a buscarlas?",
+      "alias": [
+        "por qué dejó",
+        "por qué dejó la medicación",
+        "por qué dejó de tomarlas",
+        "por qué no las tomó más",
+        "por qué no compró más"
+      ],
+      "oculto": true,
+      "min": 1,
+      "r": [
+        {
+          "t": "No me daban los turnos del CeSAC con el trabajo. Y me sentía bien."
+        }
+      ],
+      "solo_despues": true
+    },
+    {
+      "id": "azucar",
+      "cat": "antecedentes",
+      "q": "¿Tiene diabetes?",
+      "alias": [
+        "diabetes",
+        "azúcar",
+        "glucosa",
+        "es diabético",
+        "tiene azúcar alta",
+        "tiene el azúcar alta"
+      ],
+      "min": 1,
+      "r": [
+        {
+          "si": [
+            "dbt"
+          ],
+          "t": "Sí, ya le dije."
+        },
+        {
+          "t": "Me dijeron que tenía el azúcar un poco alta. Pero diabetes no, ¿no?"
+        }
+      ],
+      "set": [
+        "dbt"
+      ],
+      "nota": "La pregunta específica saca lo que la genérica no."
+    },
+    {
+      "id": "presion",
+      "cat": "antecedentes",
+      "q": "¿Es hipertenso?",
+      "alias": [
+        "presión",
+        "hipertensión",
+        "tiene presión alta",
+        "sufre de la presión",
+        "cómo anda de la presión",
+        "es hipertenso"
+      ],
+      "min": 1,
+      "r": [
+        {
+          "si": [
+            "hta"
+          ],
+          "t": "Sí, la presión."
+        },
+        {
+          "t": "La presión a veces me da alta. Nada grave."
+        }
+      ],
+      "set": [
+        "hta"
+      ]
+    },
+    {
+      "id": "cirugias",
+      "cat": "antecedentes",
+      "q": "¿Lo operaron de algo?",
+      "alias": [
+        "cirugías",
+        "operaciones",
+        "tuvo alguna operación",
+        "lo operaron alguna vez",
+        "tiene alguna cirugía",
+        "tiene vesícula"
+      ],
+      "min": 1,
+      "r": [
+        {
+          "t": "De la vesícula, hace diez años."
+        }
+      ],
+      "set": [
+        "colecistectomia"
+      ],
+      "nota": "Le quita peso a una causa biliar."
+    },
+    {
+      "id": "alergias",
+      "cat": "antecedentes",
+      "q": "¿Es alérgico a algo?",
+      "alias": [
+        "alergias",
+        "tiene alergias",
+        "es alérgico a algún remedio",
+        "es alérgico a la aspirina",
+        "es alérgico a la penicilina",
+        "es alérgico a algún medicamento",
+        "tiene alergia a algún medicamento",
+        "alérgico a algo"
+      ],
+      "min": 1,
+      "r": [
+        {
+          "t": "No que yo sepa.",
+          "anota": "Sin alergias conocidas"
+        }
+      ],
+      "nota": "Necesaria antes de dar AAS."
+    },
+    {
+      "id": "familia",
+      "cat": "antecedentes",
+      "q": "¿Alguien en la familia con problemas del corazón?",
+      "alias": [
+        "antecedentes familiares",
+        "familia",
+        "padre",
+        "su papá tuvo problemas del corazón",
+        "hay infartos en la familia",
+        "de qué murió su padre",
+        "de qué murió su papá",
+        "de qué murió su viejo",
+        "sus padres viven",
+        "antecedentes familiares",
+        "enfermedades en la familia"
+      ],
+      "min": 1,
+      "r": [
+        {
+          "t": "Mi viejo murió del corazón. Tenía sesenta."
+        }
+      ],
+      "set": [
+        "fam_cardio"
+      ]
+    },
+    {
+      "id": "fuma",
+      "cat": "habitos",
+      "q": "¿Fuma?",
+      "alias": [
+        "tabaco",
+        "cigarrillo",
+        "es fumador",
+        "cuánto fuma",
+        "fumó alguna vez",
+        "fuma cigarrillos"
+      ],
+      "min": 1,
+      "r": [
+        {
+          "si": [
+            "tabaco"
+          ],
+          "t": "Ya me vio los cigarrillos, doctor. Alguno a la noche.",
+          "anota": "Fuma alguno a la noche"
+        },
+        {
+          "t": "Dejé hace dos años.",
+          "anota": "Dice que dejó de fumar"
+        }
+      ],
+      "abre": [
+        "fuma_ni_uno"
+      ]
+    },
+    {
+      "id": "fuma_ni_uno",
+      "cat": "habitos",
+      "q": "¿Ni uno?",
+      "alias": [
+        "ni uno",
+        "seguro que no fuma",
+        "nunca más fumó",
+        "ni un cigarrillo",
+        "de verdad dejó de fumar"
+      ],
+      "oculto": true,
+      "min": 1,
+      "r": [
+        {
+          "t": "Bueno... alguno a la noche, con el mate."
+        }
+      ],
+      "set": [
+        "tabaco"
+      ],
+      "solo_despues": true
+    },
+    {
+      "id": "alcohol",
+      "cat": "habitos",
+      "q": "¿Toma alcohol?",
+      "alias": [
+        "alcohol",
+        "vino",
+        "bebe alcohol",
+        "toma vino",
+        "cuánto toma",
+        "toma mucho alcohol",
+        "tomó alcohol hoy"
+      ],
+      "min": 1,
+      "r": [
+        {
+          "t": "Un vino los domingos.",
+          "anota": "Vino los domingos"
+        }
+      ]
+    },
+    {
+      "id": "drogas",
+      "cat": "habitos",
+      "q": "¿Consume alguna droga?",
+      "alias": [
+        "cocaína",
+        "drogas",
+        "consumió cocaína",
+        "usa drogas",
+        "se droga",
+        "fuma marihuana"
+      ],
+      "min": 1,
+      "r": [
+        {
+          "t": "No, doctor, por favor.",
+          "anota": "Niega drogas"
+        }
+      ]
+    },
+    {
+      "id": "trabajo",
+      "cat": "habitos",
+      "q": "¿De qué trabaja?",
+      "alias": [
+        "trabajo",
+        "ocupación",
+        "a qué se dedica",
+        "en qué trabaja",
+        "cuál es su trabajo",
+        "qué hace de su vida",
+        "es chofer",
+        "maneja colectivo",
+        "cuántas horas maneja",
+        "trabaja de noche",
+        "hace cuánto maneja",
+        "maneja la 60"
+      ],
+      "min": 1,
+      "r": [
+        {
+          "t": "Colectivero, en la 60. Doce horas sentado.",
+          "anota": "Colectivero"
+        }
+      ]
+    },
+    {
+      "id": "vive",
+      "cat": "habitos",
+      "q": "¿Con quién vive?",
+      "alias": [
+        "familia",
+        "vive solo",
+        "vive solo",
+        "vive con alguien",
+        "vive con su familia"
+      ],
+      "min": 1,
+      "r": [
+        {
+          "t": "Con mi hija. Está en casa, no la quise despertar.",
+          "anota": "Vive con la hija"
+        }
+      ]
+    },
+    {
+      "id": "a_camilla",
+      "cat": "examen",
+      "q": "Pasar a la camilla",
+      "tipo": "accion",
+      "min": 1,
+      "r": [
+        {
+          "t": "Se levanta despacio, con la mano en el pecho, y se acuesta detrás del biombo."
+        }
+      ],
+      "set": [
+        "en_camilla"
+      ],
+      "alias": [
+        "camilla",
+        "acuéstese",
+        "examinar",
+        "revisar",
+        "acuéstese en la camilla",
+        "pase a la camilla",
+        "lo voy a revisar",
+        "lo voy a examinar",
+        "recuéstese"
+      ]
+    },
+    {
+      "id": "ex_piel",
+      "cat": "examen",
+      "q": "Mirar la piel",
+      "tipo": "examen",
+      "min": 1,
+      "requiere": [
+        "en_camilla"
+      ],
+      "r": [
+        {
+          "t": "Pálido, frío y sudoroso.",
+          "close": "palidez"
+        }
+      ],
+      "set": [
+        "diaforesis"
+      ],
+      "zona": "cara",
+      "alias": [
+        "mirar la piel",
+        "está pálido"
+      ]
+    },
+    {
+      "id": "ex_cor",
+      "cat": "examen",
+      "q": "Auscultar el corazón",
+      "tipo": "examen",
+      "min": 2,
+      "requiere": [
+        "en_camilla"
+      ],
+      "r": [
+        {
+          "t": "Ruidos regulares, R4 audible. Sin soplos.",
+          "anota": "regular, R4, sin soplos"
+        }
+      ],
+      "zona": "torax",
+      "herramienta": "estetoscopio",
+      "alias": [
+        "auscultar el corazón",
+        "le voy a escuchar el corazón",
+        "quiero escucharle el corazón"
+      ]
+    },
+    {
+      "id": "ex_pulmon",
+      "cat": "examen",
+      "q": "Auscultar los pulmones",
+      "tipo": "examen",
+      "min": 2,
+      "requiere": [
+        "en_camilla"
+      ],
+      "r": [
+        {
+          "t": "Murmullo conservado, sin rales.",
+          "anota": "sin rales"
+        }
+      ],
+      "nota": "Killip I.",
+      "zona": "torax",
+      "herramienta": "estetoscopio",
+      "alias": [
+        "auscultar los pulmones",
+        "le voy a escuchar los pulmones"
+      ]
+    },
+    {
+      "id": "ex_abdomen",
+      "cat": "examen",
+      "q": "Palpar el abdomen",
+      "tipo": "examen",
+      "min": 2,
+      "requiere": [
+        "en_camilla"
+      ],
+      "r": [
+        {
+          "t": "Blando, depresible. Palpar el epigastrio no reproduce el dolor.",
+          "anota": "blando, palpar no reproduce el dolor"
+        }
+      ],
+      "nota": "Un dolor que no cambia al palpar no suena a estómago.",
+      "zona": "abdomen",
+      "alias": [
+        "le voy a tocar la panza",
+        "palpar la panza",
+        "le duele si aprieto acá"
+      ]
+    },
+    {
+      "id": "ex_murphy",
+      "cat": "examen",
+      "q": "Buscar Murphy",
+      "tipo": "examen",
+      "min": 1,
+      "requiere": [
+        "en_camilla"
+      ],
+      "r": [
+        {
+          "t": "Negativo."
+        }
+      ],
+      "zona": "abdomen"
+    },
+    {
+      "id": "ex_pulsos",
+      "cat": "examen",
+      "q": "Pulsos y presión en los dos brazos",
+      "tipo": "examen",
+      "min": 3,
+      "requiere": [
+        "en_camilla"
+      ],
+      "r": [
+        {
+          "t": "Pulsos simétricos. TA 150/90 derecho, 148/88 izquierdo.",
+          "anota": "simétricos, TA 150/90 y 148/88"
+        }
+      ],
+      "nota": "Le quita peso a una disección de aorta.",
+      "zona": "brazo",
+      "herramienta": "tensiometro",
+      "alias": [
+        "tomar la presión",
+        "le tomo la presión",
+        "tomarle el pulso"
+      ]
+    },
+    {
+      "id": "ex_yugular",
+      "cat": "examen",
+      "q": "Mirar las yugulares",
+      "tipo": "examen",
+      "min": 1,
+      "requiere": [
+        "en_camilla"
+      ],
+      "r": [
+        {
+          "t": "Sin ingurgitación a 45 grados.",
+          "anota": "sin ingurgitación"
+        }
+      ],
+      "zona": "cuello"
+    },
+    {
+      "id": "ecg",
+      "cat": "estudios",
+      "item": "ecg",
+      "q": "ECG de 12 derivaciones",
+      "tipo": "estudio",
+      "min": 5,
+      "r": [
+        {
+          "t": "Supradesnivel del ST en DII, DIII y aVF. Infradesnivel en aVL."
+        }
+      ],
+      "set": [
+        "ecg"
+      ],
+      "abre": [
+        "v4r"
+      ],
+      "papel": "ecg",
+      "alias": [
+        "electro",
+        "electrocardiograma"
+      ]
+    },
+    {
+      "id": "v4r",
+      "cat": "estudios",
+      "item": "derechas",
+      "q": "Derivaciones derechas (V4R)",
+      "tipo": "estudio",
+      "oculto": true,
+      "min": 2,
+      "r": [
+        {
+          "t": "V4R sin supradesnivel."
+        }
+      ],
+      "set": [
+        "v4r"
+      ],
+      "enfermera": "Le hice las derechas: V4R sin supradesnivel."
+    },
+    {
+      "id": "hgt",
+      "cat": "estudios",
+      "item": "glucemia",
+      "q": "Glucemia capilar",
+      "tipo": "estudio",
+      "min": 1,
+      "r": [
+        {
+          "t": "238 mg/dL."
+        }
+      ],
+      "set": [
+        "dbt"
+      ],
+      "alias": [
+        "hgt",
+        "glucosa"
+      ]
+    },
+    {
+      "id": "lab",
+      "cat": "estudios",
+      "item": "troponina",
+      "q": "Laboratorio con troponina",
+      "tipo": "estudio",
+      "min": 2,
+      "demora": 40,
+      "r": [
+        {
+          "t": "Troponina I 0,86 ng/mL (referencia menor de 0,04)."
+        }
+      ],
+      "papel": "lab",
+      "alias": [
+        "análisis",
+        "troponina",
+        "sangre"
+      ]
+    },
+    {
+      "id": "rx",
+      "cat": "estudios",
+      "item": "rx_torax",
+      "q": "Rx de tórax",
+      "tipo": "estudio",
+      "min": 2,
+      "demora": 25,
+      "r": [
+        {
+          "t": "Silueta cardíaca normal, sin infiltrados ni ensanchamiento del mediastino."
+        }
+      ],
+      "alias": [
+        "placa",
+        "radiografía"
+      ]
+    },
+    {
+      "id": "hemograma",
+      "cat": "estudios",
+      "item": "hemograma",
+      "q": "Hemograma",
+      "tipo": "estudio",
+      "papel": "hemograma",
+      "r": [
+        {
+          "t": "Glóbulos blancos 11.800. Hemoglobina 14,1 g/dL. Plaquetas 238.000."
+        }
+      ]
+    },
+    {
+      "id": "amilasa",
+      "cat": "estudios",
+      "item": "amilasa",
+      "q": "Amilasa y lipasa",
+      "tipo": "estudio",
+      "papel": "amilasa",
+      "r": [
+        {
+          "t": "Amilasa 62 U/L. Lipasa 38 U/L. Las dos normales."
+        }
+      ],
+      "nota": "Normales: le quita peso a una pancreatitis."
+    },
+    {
+      "id": "eco",
+      "cat": "estudios",
+      "item": "eco_abdomen",
+      "q": "Ecografía abdominal",
+      "tipo": "estudio",
+      "papel": "eco",
+      "r": [
+        {
+          "t": "Vesícula no visualizada (colecistectomía). Vía biliar fina. Hígado, páncreas y riñones sin alteraciones."
+        }
+      ],
+      "nota": "No explica el dolor; mientras tanto, el electro sigue esperando."
+    },
+    {
+      "id": "via",
+      "cat": "estudios",
+      "item": "via",
+      "q": "Vía periférica",
+      "tipo": "tratamiento",
+      "min": 2,
+      "r": [
+        {
+          "t": "La enfermera le coloca una vía en el brazo izquierdo."
+        }
+      ],
+      "set": [
+        "via"
+      ],
+      "enfermera": "Listo, doctor: le puse una vía en el brazo izquierdo.",
+      "paciente": "Uh. Pinchó, pero ya está."
+    },
+    {
+      "id": "aas",
+      "cat": "estudios",
+      "item": "aas_300",
+      "q": "AAS 300 mg para masticar",
+      "tipo": "tratamiento",
+      "min": 1,
+      "r": [
+        {
+          "t": "La mastica con cara de asco."
+        }
+      ],
+      "set": [
+        "aas"
+      ],
+      "alias": [
+        "aspirina"
+      ],
+      "enfermera": "Le di la aspirina para masticar.",
+      "paciente": "Puaj. Qué amarga, doctor."
+    },
+    {
+      "id": "nitro",
+      "cat": "estudios",
+      "alivia": true,
+      "item": "nitroglicerina",
+      "q": "Nitroglicerina",
+      "tipo": "tratamiento",
+      "min": 5,
+      "enfermera": "Listo la nitroglicerina. La presión se mantiene.",
+      "paciente": "Baja un poco, doctor. Pero sigue ahí.",
+      "r": [
+        {
+          "t": "El dolor baja un poco. La presión se mantiene."
+        }
+      ],
+      "nota": "Sin mirar el ventrículo derecho antes, Marta no la pasa."
+    },
+    {
+      "id": "omeprazol",
+      "cat": "estudios",
+      "item": "omeprazol_vo",
+      "q": "Omeprazol 20 mg VO",
+      "tipo": "tratamiento",
+      "min": 5,
+      "enfermera": "Listo el omeprazol, doctor.",
+      "paciente": "Sigo igual, doctor.",
+      "r": [
+        {
+          "t": "El dolor sigue igual."
+        }
+      ],
+      "nota": "No hace daño, pero no trata nada."
+    },
+    {
+      "id": "clopidogrel",
+      "cat": "estudios",
+      "item": "clopidogrel",
+      "q": "Clopidogrel",
+      "tipo": "tratamiento",
+      "min": 1,
+      "enfermera": "Listo el clopidogrel, doctor.",
+      "r": [
+        {
+          "t": "Lo toma con un poco de agua."
+        }
+      ]
+    },
+    {
+      "id": "morfina",
+      "cat": "estudios",
+      "alivia": true,
+      "item": "morfina",
+      "q": "Morfina",
+      "tipo": "tratamiento",
+      "min": 5,
+      "enfermera": "Le pasé la morfina despacio. Le sigo controlando la presión.",
+      "paciente": "Ahí afloja, doctor. Ya no me aprieta tanto.",
+      "r": [
+        {
+          "t": "El dolor afloja."
+        }
+      ]
+    },
+    {
+      "id": "tramadol",
+      "cat": "estudios",
+      "alivia": true,
+      "item": "tramadol",
+      "q": "Tramadol",
+      "tipo": "tratamiento",
+      "min": 5,
+      "enfermera": "Le pasé el tramadol despacio.",
+      "paciente": "Afloja un poco. Pero todavía lo siento.",
+      "r": [
+        {
+          "t": "El dolor afloja un poco."
+        }
+      ]
+    },
+    {
+      "id": "atenolol",
+      "cat": "estudios",
+      "item": "atenolol",
+      "q": "Atenolol",
+      "tipo": "tratamiento",
+      "min": 1,
+      "enfermera": "Listo el atenolol, doctor. Le sigo controlando el pulso y la presión.",
+      "r": [
+        {
+          "t": "Indicado, con control de pulso y presión."
+        }
+      ]
+    }
+  ],
+  "jefe": {
+    "presentar": [
+      "Lo que tiene",
+      "Lo que pienso",
+      "Lo que quiero hacer"
+    ],
+    "pistas": [
+      {
+        "falta": [
+          "ecg"
+        ],
+        "t": "¿Y el electro? Dolor arriba del ombligo en un hombre de 58: electro antes que nada."
+      },
+      {
+        "falta": [
+          "opresivo"
+        ],
+        "t": "Te dijo acidez y le creíste. ¿Le preguntaste de verdad cómo es ese dolor?"
+      },
+      {
+        "falta": [
+          "contradiccion"
+        ],
+        "t": "Mirá bien lo que dejó arriba de tu escritorio."
+      },
+      {
+        "falta": [
+          "diaforesis"
+        ],
+        "t": "Miralo. ¿Así está alguien con acidez?"
+      },
+      {
+        "falta": [
+          "aas"
+        ],
+        "t": "Ya sabés lo que tiene. ¿Qué le diste mientras tanto?"
+      },
+      {
+        "falta": [
+          "v4r"
+        ],
+        "t": "Es un inferior. Antes de cualquier nitrato, mirá el ventrículo derecho."
+      }
+    ],
+    "intercepta": [
+      {
+        "sello": "alta",
+        "falta": [
+          "ecg"
+        ],
+        "t": "Pará, no firmes todavía. ¿Y el electro?"
+      },
+      {
+        "sello": "observacion",
+        "falta": [
+          "ecg"
+        ],
+        "t": "No lo mandes a esperar a una cama sin electro."
+      }
+    ],
+    "min": 3,
+    "entra": "A ver, contame.",
+    "aprueba": "Bien presentado. Está todo: hacé el pase y no lo dejes solo.",
+    "hipotesis_errada": "Con todo lo que me contaste, ¿de verdad pensás eso? Volvé a leer tu hoja.",
+    "plan_errado": "Lo que tiene está bien visto. Ahora, eso que querés hacer, ¿lo trata?",
+    "hipotesis": [
+      {
+        "id": "reflujo",
+        "label": "Reflujo o gastritis"
+      },
+      {
+        "id": "biliar",
+        "label": "Cólico biliar"
+      },
+      {
+        "id": "sca",
+        "label": "Síndrome coronario agudo",
+        "correcta": true
+      },
+      {
+        "id": "aorta",
+        "label": "Disección de aorta"
+      },
+      {
+        "id": "pancreas",
+        "label": "Pancreatitis"
+      },
+      {
+        "id": "ansiedad",
+        "label": "Ansiedad"
+      }
+    ],
+    "planes": [
+      {
+        "id": "alta",
+        "label": "Alta con antiácido"
+      },
+      {
+        "id": "obs",
+        "label": "Dejarlo en observación"
+      },
+      {
+        "id": "esperar",
+        "label": "Esperar los estudios y después ver"
+      },
+      {
+        "id": "coronaria",
+        "label": "Pase a unidad coronaria, con AAS y vía",
+        "correcta": true
+      }
+    ],
+    "nombre": "Dr. Ibarra"
+  },
+  "destinos": {
+    "alta": {
+      "si": [
+        "ecg"
+      ],
+      "t": "Le diste el alta con un supradesnivel en la mano.",
+      "veredicto": "error grave"
+    },
+    "alta_sin_ecg": {
+      "t": "Volvió a las 04:10 en ambulancia, con el ECG que no le hiciste.",
+      "veredicto": "error grave"
+    },
+    "observacion": {
+      "t": "Una cama de observación no trata un infarto. Lo encontraron pálido a las 03:20.",
+      "veredicto": "error"
+    },
+    "pase_clinica": {
+      "t": "Clínica médica no recibe un supradesnivel: te devuelven el pase.",
+      "veredicto": "rechazado"
+    },
+    "pase_coronaria": {
+      "requiere": [
+        "ecg",
+        "aas",
+        "via"
+      ],
+      "t": "Unidad coronaria y hemodinamia: va directo a que le abran la arteria.",
+      "veredicto": "bien"
+    },
+    "pase_coronaria_incompleto": {
+      "t": "La coronaria lo acepta, pero llegó con cosas sin hacer.",
+      "veredicto": "con faltas"
+    },
+    "pase_cirugia": {
+      "t": "Cirugía no tiene nada que operar en un supradesnivel: te devuelven el pase.",
+      "veredicto": "rechazado"
+    },
+    "pase_terapia": {
+      "t": "Terapia intensiva lo recibe, pero un supradesnivel va a la unidad coronaria con hemodinamia. Se perdió media hora.",
+      "veredicto": "con faltas"
+    }
+  },
+  "medidas": [
+    {
+      "id": "puerta_ecg",
+      "label": "Minutos de la puerta al ECG",
+      "meta": 10
+    },
+    {
+      "id": "rojas",
+      "label": "Banderas rojas encontradas",
+      "de": [
+        "opresivo",
+        "irradia",
+        "diaforesis",
+        "reposo",
+        "no_cede",
+        "angor_previo"
+      ]
+    },
+    {
+      "id": "factores",
+      "label": "Factores de riesgo encontrados",
+      "de": [
+        "dbt",
+        "hta",
+        "tabaco",
+        "fam_cardio",
+        "sin_medicacion"
+      ]
+    },
+    {
+      "id": "pistas",
+      "label": "Pistas pedidas al jefe"
+    }
+  ],
+  "enfermera": {
+    "nombre": "Marta",
+    "presenta": "Doctor, tiene uno: Rubén A., 58, dice que acidez. Triage verde.",
+    "llama": "¡Rubén A.!"
+  },
+  "zonas": {
+    "cara": "Cara y piel",
+    "cuello": "Cuello",
+    "torax": "Tórax",
+    "abdomen": "Abdomen",
+    "brazo": "Brazos"
+  },
+  "herramientas": {
+    "estetoscopio": "Estetoscopio",
+    "tensiometro": "Tensiómetro"
+  },
+  "requiere_msg": {
+    "en_camilla": "¿Acá sentado, doctor? ¿No me tengo que acostar?"
+  },
+  "camilla": {
+    "flag": "en_camilla",
+    "accion": "a_camilla"
+  },
+  "sellos": {
+    "alta": {
+      "label": "Alta",
+      "pautas": [
+        "Dolor de pecho que vuelve o no cede",
+        "Falta de aire",
+        "Desmayo o mareo fuerte",
+        "Sudor frío",
+        "Vómitos que no paran"
+      ]
+    },
+    "observacion": {
+      "label": "Observación",
+      "camas": [
+        "Cama 1",
+        "Cama 2",
+        "Cama 4",
+        "Cama 6"
+      ],
+      "indicaciones": [
+        "Signos vitales cada hora",
+        "Repetir ECG en 30 minutos",
+        "Troponina seriada",
+        "Ayuno",
+        "Omeprazol"
+      ]
+    },
+    "pase": {
+      "label": "Pase a sala",
+      "servicios": [
+        {
+          "id": "clinica",
+          "label": "Clínica médica"
+        },
+        {
+          "id": "cirugia",
+          "label": "Cirugía"
+        },
+        {
+          "id": "coronaria",
+          "label": "Unidad coronaria"
+        },
+        {
+          "id": "terapia",
+          "label": "Terapia intensiva"
+        }
+      ]
+    }
+  },
+  "no_terminal": [
+    "rechazado"
+  ],
+  "papeles": {
+    "receta": {
+      "titulo": "la receta"
+    },
+    "ecg": {
+      "tipo": "ecg",
+      "titulo": "el electro",
+      "fc": 98,
+      "st": {
+        "II": 0.25,
+        "III": 0.35,
+        "aVF": 0.3,
+        "aVL": -0.2,
+        "I": -0.05,
+        "V2": -0.05
+      }
+    },
+    "lab": {
+      "tipo": "informe",
+      "titulo": "el laboratorio",
+      "encabezado": "Laboratorio central · urgencias"
+    },
+    "hemograma": {
+      "tipo": "informe",
+      "titulo": "el hemograma",
+      "encabezado": "Laboratorio central · urgencias"
+    },
+    "amilasa": {
+      "tipo": "informe",
+      "titulo": "la amilasa y la lipasa",
+      "encabezado": "Laboratorio central · urgencias"
+    },
+    "eco": {
+      "tipo": "informe",
+      "titulo": "la ecografía",
+      "encabezado": "Diagnóstico por imágenes"
+    }
+  },
+  "repasar": "Síndrome coronario agudo"
+}

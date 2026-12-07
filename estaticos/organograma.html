@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organograma do caso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500&display=swap">
+<style>
+  /* Layout: one column per category of the case; cards are nodes, curves are "abre" links. Click cards to walk a path. */
+  :root {
+    color-scheme: dark;
+    --night: #140d07;
+    --wall: #22170e;
+    --wall-2: #2d2014;
+    --line: #4d3a25;
+    --line-2: #6b5333;
+    --paper: #efe2c4;
+    --dust: #b8a582;
+    --mute: #8f7d5e;
+    --lamp: #f2c46b;
+    --red: #e0866f;
+    --red-soft: rgba(224, 134, 111, .16);
+    --tile: #9cc4ae;
+    --tile-soft: rgba(156, 196, 174, .14);
+    --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'Space Grotesk', ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--night); color: var(--paper); font-family: var(--body); font-size: 14px; line-height: 1.45; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
+
+  header { padding: 22px 24px 14px; display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: end; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 28px; color: var(--paper); }
+  .sub { margin: 4px 0 0; color: var(--dust); max-width: 80ch; }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .tools button { background: var(--wall); border: 1px solid var(--line-2); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+  .tools button:hover { border-color: var(--lamp); }
+  .legend { grid-column: 1 / -1; display: flex; gap: 16px; flex-wrap: wrap; color: var(--dust); font-size: 12.5px; }
+  .legend span { display: inline-flex; gap: 6px; align-items: center; }
+  .sw { width: 14px; height: 10px; border-radius: 2px; border: 1px solid var(--line-2); background: var(--wall-2); }
+  .sw.hid { border-style: dashed; background: transparent; }
+  .sw.done { background: var(--lamp); border-color: var(--lamp); }
+  .sw.red { background: var(--red-soft); border-color: var(--red); }
+  .sw.fac { background: var(--tile-soft); border-color: var(--tile); }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 0; min-height: calc(100vh - 120px); }
+  .board { position: relative; overflow-x: auto; padding: 18px 24px 40px; }
+  .cols { position: relative; display: grid; grid-template-columns: repeat(6, minmax(180px, 1fr)); gap: 22px; min-width: 1180px; z-index: 1; }
+  .col h2 { margin: 0 0 10px; font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .05em; color: var(--dust); padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .col .stack { display: flex; flex-direction: column; gap: 8px; }
+  svg.links { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 0; overflow: visible; }
+  svg.links path { fill: none; stroke: var(--line-2); stroke-width: 1.5; }
+  svg.links path.on { stroke: var(--lamp); stroke-width: 2; }
+  svg.links path.cross { stroke-dasharray: 5 4; }
+
+  .node { position: relative; text-align: left; width: 100%; background: var(--wall-2); border: 1px solid var(--line-2); border-radius: 6px; padding: 7px 9px 7px; cursor: pointer; }
+  .node:hover { border-color: var(--dust); }
+  .node .q { display: block; font-size: 13px; padding-right: 38px; }
+  .node .meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  .tag { font-family: var(--mono); font-size: 10.5px; color: var(--mute); }
+  .tag.red { color: var(--red); } .tag.fac { color: var(--tile); }
+  .node.hidden { background: transparent; border-style: dashed; color: var(--mute); }
+  .node.locked { opacity: .55; }
+  .node.done { border-color: var(--lamp); box-shadow: inset 3px 0 0 var(--lamp); }
+  .node.sel { outline: 2px solid var(--paper); outline-offset: 1px; }
+  .node .k { position: absolute; right: 8px; top: 7px; font-family: var(--mono); font-size: 10.5px; color: var(--mute); }
+
+  aside { border-left: 1px solid var(--line); background: var(--wall); padding: 18px 18px 40px; position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; }
+  aside h3 { margin: 0 0 6px; font-family: var(--display); font-weight: 600; font-size: 18px; }
+  aside h4 { margin: 18px 0 6px; font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .05em; color: var(--dust); }
+  .ans { background: var(--paper); color: #2b2113; border-radius: 3px; padding: 8px 10px; margin-bottom: 6px; font-family: var(--display); font-style: italic; font-size: 14px; }
+  .ans small { display: block; font-family: var(--mono); font-style: normal; font-size: 10.5px; color: #6b5a44; margin-bottom: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip { font-family: var(--mono); font-size: 11.5px; padding: 2px 7px; border-radius: 3px; border: 1px solid var(--line-2); color: var(--dust); }
+  .chip.red { border-color: var(--red); color: var(--red); background: var(--red-soft); }
+  .chip.fac { border-color: var(--tile); color: var(--tile); background: var(--tile-soft); }
+  .chip.on { color: var(--night); background: var(--lamp); border-color: var(--lamp); }
+  .note { color: var(--dust); font-size: 13px; border-left: 2px solid var(--line-2); padding-left: 8px; }
+  .hint { background: var(--wall-2); border: 1px solid var(--line-2); border-radius: 6px; padding: 9px 11px; font-size: 13.5px; }
+  .hint b { display: block; font-family: var(--mono); font-weight: 500; font-size: 11px; color: var(--dust); margin-bottom: 3px; }
+  .stat { display: flex; justify-content: space-between; font-size: 13px; padding: 3px 0; border-bottom: 1px dotted var(--line); }
+  .stat b { font-family: var(--mono); font-weight: 500; color: var(--lamp); }
+  .ends { padding: 0 24px 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+  .end { background: var(--wall); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+  .end b { font-family: var(--mono); font-weight: 500; font-size: 12px; color: var(--dust); }
+  .end p { margin: 4px 0 0; }
+  .end .v { font-family: var(--mono); font-size: 11px; }
+  .sec-title { padding: 6px 24px 10px; margin: 0; font-family: var(--display); font-weight: 600; font-size: 20px; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } aside { position: static; max-height: none; border-left: 0; border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="title">Organograma do caso</h1>
+    <p class="sub">Cada cartão é algo que o aluno pode perguntar, examinar ou pedir. As linhas mostram o que cada resposta abre. Clique nos cartões para percorrer um caminho: o painel mostra a resposta, o que mudou e o que o jefe diria naquele ponto.</p>
+  </div>
+  <div class="tools"><button type="button" id="reset">Recomeçar o caminho</button><button type="button" id="showAll">Mostrar ocultos</button></div>
+  <div class="legend">
+    <span><i class="sw"></i>disponível</span><span><i class="sw hid"></i>oculto até ser aberto</span><span><i class="sw done"></i>já perguntado</span>
+    <span><i class="sw red"></i>bandeira vermelha</span><span><i class="sw fac"></i>fator de risco</span><span>linha tracejada: só abre cruzando fala com papel</span>
+  </div>
+</header>
+<div class="layout">
+  <div class="board" id="board"><svg class="links" id="links"></svg><div class="cols" id="cols"></div></div>
+  <aside id="side"></aside>
+</div>
+<h2 class="sec-title">Destinos possíveis</h2>
+<div class="ends" id="ends"></div>
+
+<script>
+const CASO = {"_nota":"Rascunho clínico para mockup. Não é conteúdo conferido: o caso de verdade sai das fontes pela skill de conteúdo.","id":"ruben-iam-inferior","apertura":"inicio","titulo":"Acidez a las dos de la mañana","paciente":{"nombre":"Rubén A.","edad":58,"especie":"perro","llega":"caminando, solo","hora":"01:50"},"triage":{"color":"verde","motivo":"Acidez, dolor de estómago","enfermeria":"Epigastralgia, sudoroso"},"vitales":{"TA":"150/90","FC":98,"FR":18,"SatO2":"96%","T":"36,4"},"verdad":"IAM inferior con supradesnivel del ST, Killip I. Diabético e hipertenso que dejó la medicación hace un mes. Tabaquista que dice haber dejado.","papeles_iniciales":[{"id":"hoja","titulo":"Hoja de guardia","campos":{"motivo":"Acidez, dolor de estómago","triage":"Verde","enfermeria":"Epigastralgia, sudoroso"}},{"id":"receta","titulo":"Receta del CeSAC N.º 14","campos":{"med1":"Metformina 850 mg c/12 h","med2":"Enalapril 10 mg c/12 h","fecha":"03/09/2026"},"nota":"La deja sobre el escritorio al sentarse, con la billetera.","llega":"Al sentarse, deja la billetera y un papel arrugado sobre el escritorio."}],"flags":{"opresivo":{"label":"Dolor opresivo","roja":true},"irradia":{"label":"Irradia a mandíbula","roja":true},"diaforesis":{"label":"Sudoración","roja":true},"reposo":{"label":"Empezó en reposo","roja":true},"no_cede":{"label":"No cede con antiácidos","roja":true},"angor_previo":{"label":"Dolor de esfuerzo previo","roja":true},"disnea":{"label":"Algo de falta de aire"},"dbt":{"label":"Diabético","factor":true},"hta":{"label":"Hipertenso","factor":true},"sin_medicacion":{"label":"Dejó la medicación hace un mes","factor":true},"tabaco":{"label":"Fuma","factor":true},"fam_cardio":{"label":"Padre muerto del corazón a los 60","factor":true},"colecistectomia":{"label":"Sin vesícula (operado)"},"contradiccion":{"label":"Mintió sobre la medicación"},"en_camilla":{"label":"En la camilla"},"ecg":{"label":"ECG hecho"},"aas":{"label":"AAS cargada"},"v4r":{"label":"Derivaciones derechas"},"via":{"label":"Vía periférica"}},"categorias":[{"id":"dolor","label":"Lo que siente"},{"id":"acompanantes","label":"Lo que acompaña"},{"id":"antecedentes","label":"Antecedentes"},{"id":"habitos","label":"Hábitos y vida"},{"id":"examen","label":"Examen (en la camilla)"},{"id":"estudios","label":"Indicaciones del caso"}],"nodos":[{"id":"inicio","cat":"dolor","q":"¿Qué lo trae?","alias":["qué le pasa","motivo"],"min":1,"r":[{"t":"Una acidez acá arriba, doctor. Comí un choripán y me cayó como una piedra."}],"abre":["cuando","donde","como","comida"]},{"id":"comida","cat":"habitos","q":"¿Qué comió y a qué hora?","alias":["comida","choripán","cena"],"oculto":true,"min":1,"r":[{"t":"Un choripán a las nueve, con el partido."}],"nota":"Pista falsa: el paciente se aferra a la comida."},{"id":"cuando","cat":"dolor","q":"¿Cuándo empezó?","alias":["desde cuándo","hace cuánto","aparición"],"oculto":true,"min":1,"r":[{"t":"Desde las once, más o menos. Estaba mirando el partido."}],"abre":["que_hacia"]},{"id":"que_hacia","cat":"dolor","q":"¿Qué estaba haciendo cuando empezó?","alias":["actividad","esfuerzo","reposo"],"oculto":true,"min":1,"r":[{"t":"Nada, sentado en el sillón. Ni me había movido."}],"set":["reposo"]},{"id":"donde","cat":"dolor","q":"¿Dónde le duele exactamente?","alias":["localización","dónde"],"oculto":true,"min":1,"r":[{"t":"Acá, en la boca del estómago.","gesto":"Apoya el puño cerrado sobre el pecho, no sobre el abdomen.","close":"puno"}],"abre":["irradia"]},{"id":"irradia","cat":"dolor","q":"¿Se le va hacia algún lado?","alias":["irradiación","se corre","brazo","mandíbula"],"min":1,"r":[{"t":"Un poco a la mandíbula. Será de masticar, digo yo."}],"set":["irradia"]},{"id":"como","cat":"dolor","q":"¿Cómo es el dolor?","alias":["carácter","tipo de dolor"],"oculto":true,"min":1,"r":[{"t":"Como acidez. Me quema."}],"abre":["como_aprieta"],"nota":"La respuesta abierta engaña; hay que preguntar de nuevo, distinto."},{"id":"como_aprieta","cat":"dolor","q":"¿Le quema o le aprieta?","alias":["opresivo","presión","peso","aprieta"],"oculto":true,"min":1,"r":[{"t":"Ahora que lo dice... aprieta. Como si se me sentara alguien encima."}],"set":["opresivo"]},{"id":"intensidad","cat":"dolor","q":"Del 1 al 10, ¿cuánto le duele?","alias":["intensidad","escala"],"min":1,"r":[{"t":"Un siete. Nunca me dolió así."}]},{"id":"calma","cat":"dolor","q":"¿Algo se lo calma?","alias":["atenuantes","antiácido","mejora"],"min":1,"r":[{"t":"Me tomé dos antiácidos y nada. Por eso vine."}],"set":["no_cede"]},{"id":"empeora","cat":"dolor","q":"¿Algo se lo empeora?","alias":["agravantes","caminar","respirar"],"min":1,"r":[{"t":"Caminar hasta acá me costó. Respirar hondo no lo cambia."}]},{"id":"antes","cat":"dolor","q":"¿Le pasó otras veces?","alias":["episodios previos","antes","otras veces"],"min":1,"r":[{"t":"Alguna vez, subiendo la escalera del subte. Me sentaba y se pasaba."}],"set":["angor_previo"],"abre":["antes_cuando"]},{"id":"antes_cuando","cat":"dolor","q":"¿Desde hace cuánto le pasa con la escalera?","alias":["hace cuánto escalera"],"oculto":true,"min":1,"r":[{"t":"Un par de meses. Pensé que era la edad."}]},{"id":"sudor","cat":"acompanantes","q":"¿Transpiró?","alias":["sudor","sudoración"],"min":1,"r":[{"t":"Estoy empapado, mire. Y no hace calor.","close":"sudor"}],"set":["diaforesis"]},{"id":"nauseas","cat":"acompanantes","q":"¿Náuseas o vómitos?","alias":["náuseas","vómitos"],"min":1,"r":[{"t":"Náuseas sí. Vomitar no."}]},{"id":"aire","cat":"acompanantes","q":"¿Le falta el aire?","alias":["disnea","respirar","aire"],"min":1,"r":[{"t":"Un poco, sí. Como que no me llena."}],"set":["disnea"]},{"id":"palpita","cat":"acompanantes","q":"¿Siente el corazón acelerado?","alias":["palpitaciones"],"min":1,"r":[{"t":"No, eso no."}]},{"id":"fiebre","cat":"acompanantes","q":"¿Tuvo fiebre?","alias":["fiebre","temperatura","escalofríos"],"min":1,"r":[{"t":"No."}]},{"id":"materia","cat":"acompanantes","q":"¿La materia fecal es normal? ¿Negra?","alias":["melena","deposiciones","heces","negra"],"min":1,"r":[{"t":"Normal, doctor. Nada raro."}],"nota":"Descarta sangrado digestivo alto."},{"id":"desmayo","cat":"acompanantes","q":"¿Se mareó o se desmayó?","alias":["síncope","mareo","desmayo"],"min":1,"r":[{"t":"Un mareíto al levantarme del sillón."}]},{"id":"medicacion","cat":"antecedentes","q":"¿Toma alguna medicación?","alias":["remedios","pastillas","medicamentos"],"min":1,"r":[{"si":["contradiccion"],"t":"Ya le dije: la metformina y el enalapril. Hace un mes que no las tomo."},{"t":"No, nada. Yo soy sano, no tomo remedios."}],"nota":"Miente. La receta sobre el escritorio lo contradice."},{"id":"receta","cat":"antecedentes","q":"¿Y esta receta de metformina y enalapril?","alias":["receta","metformina","enalapril"],"oculto":true,"min":1,"requiere_cruce":{"frase":"medicacion","papel":"receta"},"r":[{"t":"Ah, eso... la presión y el azúcar. Se me terminaron hace un mes y no fui a buscar más."}],"set":["dbt","hta","sin_medicacion","contradiccion"],"abre":["por_que_dejo"]},{"id":"por_que_dejo","cat":"antecedentes","q":"¿Por qué no fue a buscarlas?","alias":["por qué dejó"],"oculto":true,"min":1,"r":[{"t":"No me daban los turnos del CeSAC con el trabajo. Y me sentía bien."}]},{"id":"azucar","cat":"antecedentes","q":"¿Tiene diabetes?","alias":["diabetes","azúcar","glucosa"],"min":1,"r":[{"si":["dbt"],"t":"Sí, ya le dije."},{"t":"Me dijeron que tenía el azúcar un poco alta. Pero diabetes no, ¿no?"}],"set":["dbt"],"nota":"La pregunta específica saca lo que la genérica no."},{"id":"presion","cat":"antecedentes","q":"¿Es hipertenso?","alias":["presión","hipertensión"],"min":1,"r":[{"si":["hta"],"t":"Sí, la presión."},{"t":"La presión a veces me da alta. Nada grave."}],"set":["hta"]},{"id":"cirugias","cat":"antecedentes","q":"¿Lo operaron de algo?","alias":["cirugías","operaciones"],"min":1,"r":[{"t":"De la vesícula, hace diez años."}],"set":["colecistectomia"],"nota":"Le quita peso a una causa biliar."},{"id":"alergias","cat":"antecedentes","q":"¿Es alérgico a algo?","alias":["alergias"],"min":1,"r":[{"t":"No que yo sepa."}],"nota":"Necesaria antes de dar AAS."},{"id":"familia","cat":"antecedentes","q":"¿Alguien en la familia con problemas del corazón?","alias":["antecedentes familiares","familia","padre"],"min":1,"r":[{"t":"Mi viejo murió del corazón. Tenía sesenta."}],"set":["fam_cardio"]},{"id":"fuma","cat":"habitos","q":"¿Fuma?","alias":["tabaco","cigarrillo"],"min":1,"r":[{"t":"Dejé hace dos años."}],"abre":["fuma_ni_uno"]},{"id":"fuma_ni_uno","cat":"habitos","q":"¿Ni uno?","alias":["ni uno"],"oculto":true,"min":1,"r":[{"t":"Bueno... alguno a la noche, con el mate."}],"set":["tabaco"]},{"id":"alcohol","cat":"habitos","q":"¿Toma alcohol?","alias":["alcohol","vino"],"min":1,"r":[{"t":"Un vino los domingos."}]},{"id":"drogas","cat":"habitos","q":"¿Consume alguna droga?","alias":["cocaína","drogas"],"min":1,"r":[{"t":"No, doctor, por favor."}]},{"id":"trabajo","cat":"habitos","q":"¿De qué trabaja?","alias":["trabajo","ocupación"],"min":1,"r":[{"t":"Colectivero, en la 60. Doce horas sentado."}]},{"id":"vive","cat":"habitos","q":"¿Con quién vive?","alias":["familia","vive solo"],"min":1,"r":[{"t":"Con mi hija. Está en casa, no la quise despertar."}]},{"id":"a_camilla","cat":"examen","q":"Pasar a la camilla","tipo":"accion","min":1,"r":[{"t":"Se levanta despacio, con la mano en el pecho, y se acuesta detrás del biombo."}],"set":["en_camilla"]},{"id":"ex_piel","cat":"examen","q":"Mirar la piel","tipo":"examen","min":1,"requiere":["en_camilla"],"r":[{"t":"Pálido, frío y sudoroso.","close":"palidez"}],"set":["diaforesis"]},{"id":"ex_cor","cat":"examen","q":"Auscultar el corazón","tipo":"examen","min":2,"requiere":["en_camilla"],"r":[{"t":"Ruidos regulares, R4 audible. Sin soplos."}]},{"id":"ex_pulmon","cat":"examen","q":"Auscultar los pulmones","tipo":"examen","min":2,"requiere":["en_camilla"],"r":[{"t":"Murmullo conservado, sin rales."}],"nota":"Killip I."},{"id":"ex_abdomen","cat":"examen","q":"Palpar el abdomen","tipo":"examen","min":2,"requiere":["en_camilla"],"r":[{"t":"Blando, depresible. Palpar el epigastrio no reproduce el dolor."}],"nota":"Un dolor que no cambia al palpar no suena a estómago."},{"id":"ex_murphy","cat":"examen","q":"Buscar Murphy","tipo":"examen","min":1,"requiere":["en_camilla"],"r":[{"t":"Negativo."}]},{"id":"ex_pulsos","cat":"examen","q":"Pulsos y presión en los dos brazos","tipo":"examen","min":3,"requiere":["en_camilla"],"r":[{"t":"Pulsos simétricos. TA 150/90 derecho, 148/88 izquierdo."}],"nota":"Le quita peso a una disección de aorta."},{"id":"ex_yugular","cat":"examen","q":"Mirar las yugulares","tipo":"examen","min":1,"requiere":["en_camilla"],"r":[{"t":"Sin ingurgitación a 45 grados."}]},{"id":"ecg","cat":"estudios","item":"ecg","q":"ECG de 12 derivaciones","tipo":"estudio","min":5,"r":[{"t":"Supradesnivel del ST en DII, DIII y aVF. Infradesnivel en aVL."}],"set":["ecg"],"abre":["v4r"],"papel":"ecg"},{"id":"v4r","cat":"estudios","item":"derechas","q":"Derivaciones derechas (V4R)","tipo":"estudio","oculto":true,"min":2,"r":[{"t":"V4R sin supradesnivel."}],"set":["v4r"]},{"id":"hgt","cat":"estudios","item":"glucemia","q":"Glucemia capilar","tipo":"estudio","min":1,"r":[{"t":"238 mg/dL."}],"set":["dbt"]},{"id":"lab","cat":"estudios","item":"troponina","q":"Laboratorio con troponina","tipo":"estudio","min":2,"demora":40,"r":[{"t":"Troponina I 0,86 ng/mL (referencia menor de 0,04)."}],"papel":"lab"},{"id":"rx","cat":"estudios","item":"rx_torax","q":"Rx de tórax","tipo":"estudio","min":2,"demora":25,"r":[{"t":"Silueta cardíaca normal, sin infiltrados ni ensanchamiento del mediastino."}]},{"id":"via","cat":"estudios","item":"via","q":"Vía periférica","tipo":"tratamiento","min":2,"r":[{"t":"La enfermera le coloca una vía en el brazo izquierdo."}],"set":["via"]},{"id":"aas","cat":"estudios","item":"aas_300","q":"AAS 300 mg para masticar","tipo":"tratamiento","min":1,"r":[{"t":"La mastica con cara de asco."}],"set":["aas"]},{"id":"nitro","cat":"estudios","alivia":true,"item":"nitroglicerina","q":"Nitroglicerina","tipo":"tratamiento","min":5,"enfermera":"Listo la nitroglicerina. La presión se mantiene.","paciente":"Baja un poco, doctor. Pero sigue ahí.","r":[{"t":"El dolor baja un poco. La presión se mantiene."}],"nota":"Sin mirar el ventrículo derecho antes, Marta no la pasa."},{"id":"omeprazol","cat":"estudios","item":"omeprazol_vo","q":"Omeprazol 20 mg VO","tipo":"tratamiento","min":5,"enfermera":"Listo el omeprazol, doctor.","paciente":"Sigo igual, doctor.","r":[{"t":"El dolor sigue igual."}],"nota":"No hace daño, pero no trata nada."},{"id":"hemograma","cat":"estudios","item":"hemograma","q":"Hemograma","tipo":"estudio","papel":"hemograma","r":[{"t":"Glóbulos blancos 11.800. Hemoglobina 14,1 g/dL. Plaquetas 238.000."}]},{"id":"amilasa","cat":"estudios","item":"amilasa","q":"Amilasa y lipasa","tipo":"estudio","papel":"amilasa","r":[{"t":"Amilasa 62 U/L. Lipasa 38 U/L. Las dos normales."}],"nota":"Normales: le quita peso a una pancreatitis."},{"id":"eco","cat":"estudios","item":"eco_abdomen","q":"Ecografía abdominal","tipo":"estudio","papel":"eco","r":[{"t":"Vesícula no visualizada (colecistectomía). Vía biliar fina. Hígado, páncreas y riñones sin alteraciones."}],"nota":"No explica el dolor; mientras tanto, el electro sigue esperando."},{"id":"clopidogrel","cat":"estudios","item":"clopidogrel","q":"Clopidogrel","tipo":"tratamiento","min":1,"enfermera":"Listo el clopidogrel, doctor.","r":[{"t":"Lo toma con un poco de agua."}]},{"id":"morfina","cat":"estudios","alivia":true,"item":"morfina","q":"Morfina","tipo":"tratamiento","min":5,"enfermera":"Le pasé la morfina despacio. Le sigo controlando la presión.","paciente":"Ahí afloja, doctor. Ya no me aprieta tanto.","r":[{"t":"El dolor afloja."}]},{"id":"tramadol","cat":"estudios","alivia":true,"item":"tramadol","q":"Tramadol","tipo":"tratamiento","min":5,"enfermera":"Le pasé el tramadol despacio.","paciente":"Afloja un poco. Pero todavía lo siento.","r":[{"t":"El dolor afloja un poco."}]},{"id":"atenolol","cat":"estudios","item":"atenolol","q":"Atenolol","tipo":"tratamiento","min":1,"enfermera":"Listo el atenolol, doctor. Le sigo controlando el pulso y la presión.","r":[{"t":"Indicado, con control de pulso y presión."}]}],"jefe":{"presentar":["Lo que tiene","Lo que pienso","Lo que quiero hacer"],"pistas":[{"falta":["ecg"],"t":"¿Y el electro? Dolor arriba del ombligo en un hombre de 58: electro antes que nada."},{"falta":["opresivo"],"t":"Te dijo acidez y le creíste. ¿Le preguntaste de verdad cómo es ese dolor?"},{"falta":["contradiccion"],"t":"Mirá bien lo que dejó arriba de tu escritorio."},{"falta":["diaforesis"],"t":"Miralo. ¿Así está alguien con acidez?"},{"falta":["aas"],"t":"Ya sabés lo que tiene. ¿Qué le diste mientras tanto?"},{"falta":["v4r"],"t":"Es un inferior. Antes de cualquier nitrato, mirá el ventrículo derecho."}],"intercepta":[{"sello":"alta","falta":["ecg"],"t":"Pará, no firmes todavía. ¿Y el electro?"},{"sello":"observacion","falta":["ecg"],"t":"No lo mandes a esperar a una cama sin electro."}]},"destinos":{"alta":{"si":["ecg"],"t":"Le diste el alta con un supradesnivel en la mano.","veredicto":"error grave"},"alta_sin_ecg":{"t":"Volvió a las 04:10 en ambulancia, con el ECG que no le hiciste.","veredicto":"error grave"},"observacion":{"t":"Una cama de observación no trata un infarto. Lo encontraron pálido a las 03:20.","veredicto":"error"},"pase_clinica":{"t":"Clínica médica no recibe un supradesnivel: te devuelven el pase.","veredicto":"rechazado"},"pase_coronaria":{"requiere":["ecg","aas","via"],"t":"Unidad coronaria y hemodinamia: va directo a que le abran la arteria.","veredicto":"bien"},"pase_coronaria_incompleto":{"t":"La coronaria lo acepta, pero te reclaman la aspirina y la vía.","veredicto":"con faltas"}},"medidas":[{"id":"puerta_ecg","label":"Minutos de la puerta al ECG","meta":10},{"id":"rojas","label":"Banderas rojas encontradas","de":["opresivo","irradia","diaforesis","reposo","no_cede","angor_previo"]},{"id":"factores","label":"Factores de riesgo encontrados","de":["dbt","hta","tabaco","fam_cardio","sin_medicacion"]},{"id":"pistas","label":"Pistas pedidas al jefe"}]};
+const $ = (s) => document.querySelector(s);
+const byId = Object.fromEntries(CASO.nodos.map((n) => [n.id, n]));
+const parents = {};
+CASO.nodos.forEach((n) => (n.abre || []).forEach((c) => { (parents[c] ??= []).push(n.id); }));
+CASO.nodos.forEach((n) => { if (n.requiere_cruce) (parents[n.id] ??= []).push(n.requiere_cruce.frase + '*'); });
+
+let asked = [], sel = null, showAll = false;
+const flagsNow = () => { const f = new Set(); asked.forEach((id) => (byId[id].set || []).forEach((x) => f.add(x))); return f; };
+function visible(n) {
+  if (!n.oculto) return true;
+  if (n.requiere_cruce) return asked.includes(n.requiere_cruce.frase);
+  return asked.some((a) => (byId[a].abre || []).includes(n.id));
+}
+const locked = (n, f) => (n.requiere || []).some((x) => !f.has(x));
+function answer(n, f) { return n.r.find((a) => (a.si || []).every((x) => f.has(x)) && a.si) || n.r.find((a) => !a.si); }
+const kind = (flag) => (CASO.flags[flag]?.roja ? 'red' : CASO.flags[flag]?.factor ? 'fac' : '');
+
+function render() {
+  const f = flagsNow();
+  $('#title').textContent = `Organograma · ${CASO.titulo}`;
+  $('#cols').innerHTML = CASO.categorias.map((c) => `<section class="col"><h2>${c.label}</h2><div class="stack">${
+    CASO.nodos.filter((n) => n.cat === c.id).map((n) => {
+      const vis = visible(n), done = asked.includes(n.id);
+      const cls = ['node', !vis && !done ? 'hidden' : '', vis && locked(n, f) ? 'locked' : '', done ? 'done' : '', sel === n.id ? 'sel' : ''].join(' ');
+      const tags = (n.set || []).map((s) => `<span class="tag ${kind(s)}">${CASO.flags[s].label}</span>`).join('');
+      return `<button type="button" class="${cls}" data-id="${n.id}" id="n-${n.id}"><span class="q">${n.q}</span><span class="k">${n.min} min</span>${tags ? `<span class="meta">${tags}</span>` : ''}</button>`;
+    }).join('')}</div></section>`).join('');
+  links();
+  side(f);
+}
+
+function links() {
+  const board = $('#board'), svg = $('#links'), cols = $('#cols');
+  const bb = cols.getBoundingClientRect();
+  svg.setAttribute('width', cols.scrollWidth); svg.setAttribute('height', cols.scrollHeight);
+  svg.style.left = cols.offsetLeft + 'px'; svg.style.top = cols.offsetTop + 'px';
+  const pos = (id) => { const r = $('#n-' + id).getBoundingClientRect(); return { l: r.left - bb.left, r: r.right - bb.left, y: r.top - bb.top + r.height / 2, t: r.top - bb.top, b: r.bottom - bb.top, cx: r.left - bb.left + r.width / 2 }; };
+  let d = '';
+  const curve = (a, b, cls) => {
+    const A = pos(a), B = pos(b);
+    let p;
+    if (Math.abs(A.cx - B.cx) < 20) { const x = A.r + 4, y1 = A.y, y2 = B.y; p = `M${A.r} ${y1} C${x + 26} ${y1} ${x + 26} ${y2} ${B.r} ${y2}`; }
+    else if (A.cx < B.cx) p = `M${A.r} ${A.y} C${A.r + 40} ${A.y} ${B.l - 40} ${B.y} ${B.l} ${B.y}`;
+    else p = `M${A.l} ${A.y} C${A.l - 40} ${A.y} ${B.r + 40} ${B.y} ${B.r} ${B.y}`;
+    d += `<path class="${cls}" d="${p}"/>`;
+  };
+  CASO.nodos.forEach((n) => (n.abre || []).forEach((c) => curve(n.id, c, asked.includes(n.id) ? 'on' : '')));
+  CASO.nodos.filter((n) => n.requiere_cruce).forEach((n) => curve(n.requiere_cruce.frase, n.id, `cross ${asked.includes(n.requiere_cruce.frase) ? 'on' : ''}`));
+  svg.innerHTML = d;
+}
+
+function side(f) {
+  const t = asked.reduce((s, id) => s + byId[id].min, 0);
+  const rojas = CASO.medidas.find((m) => m.id === 'rojas').de, fac = CASO.medidas.find((m) => m.id === 'factores').de;
+  const pista = CASO.jefe.pistas.find((p) => p.falta.some((x) => !f.has(x)));
+  const ecgAt = asked.includes('ecg') ? asked.slice(0, asked.indexOf('ecg') + 1).reduce((s, id) => s + byId[id].min, 0) : null;
+  let h = '';
+  if (sel) {
+    const n = byId[sel], vis = visible(n);
+    h += `<h3>${n.q}</h3><div class="tag">${n.tipo || 'pregunta'} · ${n.min} min${n.demora ? ` · resultado em ${n.demora} min` : ''}${n.oculto ? ' · oculto' : ''}</div>`;
+    if (n.alias?.length) h += `<h4>Também casa com</h4><div class="chips">${n.alias.map((a) => `<span class="chip">${a}</span>`).join('')}</div>`;
+    h += `<h4>Respostas</h4>${n.r.map((a) => `<div class="ans"><small>${a.si ? 'se já sabe: ' + a.si.map((x) => CASO.flags[x].label.toLowerCase()).join(', ') : 'resposta padrão'}</small>${a.t}${a.gesto ? `<br><small style="margin-top:4px">${a.gesto}</small>` : ''}</div>`).join('')}`;
+    if (n.set?.length) h += `<h4>O que o aluno descobre</h4><div class="chips">${n.set.map((s) => `<span class="chip ${kind(s)}">${CASO.flags[s].label}</span>`).join('')}</div>`;
+    if (n.abre?.length) h += `<h4>Abre</h4><div class="chips">${n.abre.map((s) => `<span class="chip">${byId[s].q}</span>`).join('')}</div>`;
+    if (n.requiere?.length) h += `<h4>Precisa antes</h4><div class="chips">${n.requiere.map((s) => `<span class="chip">${CASO.flags[s].label}</span>`).join('')}</div>`;
+    if (n.requiere_cruce) h += `<h4>Como aparece</h4><p class="note">Cruzando a frase de "${byId[n.requiere_cruce.frase].q}" com a receita na mesa.</p>`;
+    if (n.nota) h += `<h4>Por que existe</h4><p class="note">${n.nota}</p>`;
+    if (!vis && !asked.includes(sel)) h += `<p class="note" style="margin-top:12px">Ainda oculto neste caminho.</p>`;
+    h += `<hr style="border:0;border-top:1px solid var(--line);margin:18px 0 4px">`;
+  } else {
+    h += `<h3>${CASO.paciente.nombre}, ${CASO.paciente.edad}</h3><p class="note">Triage ${CASO.triage.color}: "${CASO.triage.motivo}". A verdade: ${CASO.verdad}</p>`;
+  }
+  h += `<h4>Este caminho até agora</h4>
+    <div class="stat"><span>Perguntas e ações</span><b>${asked.length}</b></div>
+    <div class="stat"><span>Tempo gasto</span><b>${t} min</b></div>
+    <div class="stat"><span>Porta até o ECG</span><b>${ecgAt == null ? '—' : ecgAt + ' min'}</b></div>
+    <div class="stat"><span>Bandeiras vermelhas</span><b>${rojas.filter((x) => f.has(x)).length} de ${rojas.length}</b></div>
+    <div class="stat"><span>Fatores de risco</span><b>${fac.filter((x) => f.has(x)).length} de ${fac.length}</b></div>`;
+  h += `<h4>O que se sabe</h4><div class="chips">${Object.keys(CASO.flags).map((k) => `<span class="chip ${f.has(k) ? 'on' : kind(k)}" style="${f.has(k) ? '' : 'opacity:.55'}">${CASO.flags[k].label}</span>`).join('')}</div>`;
+  h += `<h4>Se chamar o jefe agora</h4><div class="hint"><b>Dr. Ibarra</b>${pista ? pista.t : 'Está completo. Hacelo.'}</div>`;
+  h += `<h4>Se carimbar Alta agora</h4><div class="hint"><b>${f.has('ecg') ? 'Destino' : 'O jefe entra'}</b>${f.has('ecg') ? CASO.destinos.alta.t : CASO.jefe.intercepta[0].t}</div>`;
+  $('#side').innerHTML = h;
+}
+
+$('#cols').addEventListener('click', (e) => {
+  const b = e.target.closest('.node'); if (!b) return;
+  const id = b.dataset.id, n = byId[id], f = flagsNow();
+  sel = id;
+  if (!asked.includes(id) && (visible(n) || showAll) && !locked(n, f)) asked.push(id);
+  render();
+});
+$('#reset').addEventListener('click', () => { asked = []; sel = null; render(); });
+$('#showAll').addEventListener('click', (e) => { showAll = !showAll; e.target.textContent = showAll ? 'Respeitar ocultos' : 'Mostrar ocultos'; render(); });
+window.addEventListener('resize', links);
+$('#ends').innerHTML = Object.entries(CASO.destinos).map(([k, d]) => `<div class="end"><b>${k.replace(/_/g, ' ')}</b><p>${d.t}</p><span class="v">${d.veredicto}${d.requiere ? ' · precisa: ' + d.requiere.map((x) => CASO.flags[x].label.toLowerCase()).join(', ') : ''}${d.si ? ' · quando já tem: ' + d.si.join(', ') : ''}</span></div>`).join('');
+render();
+document.fonts?.ready.then(links);
+</script>
+</body>
+</html>

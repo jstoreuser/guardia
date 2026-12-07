@@ -1,0 +1,12 @@
+{
+  "_nota": "Conducta do caso sintético: textos marcadores, fontes falsas. Não é conteúdo clínico.",
+  "sabe": "e_ecg",
+  "antes": "Texto de prueba: todavía no sabemos qué tiene.",
+  "antes_sospecha": "Texto de prueba: usted sospecha {x}, falta confirmarlo.",
+  "sin_leer": "Texto de prueba: el estudio está hecho y no lo leyó.",
+  "temprano": "Texto de prueba: esto va, pero es temprano.",
+  "despues": ["paracetamol_vo"],
+  "frena": {
+    "ketorolac": { "porque": "Texto de prueba: esto no se pasa.", "fuente": { "doc": "prueba", "cita": "prueba" } }
+  }
+}

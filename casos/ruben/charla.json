@@ -1,0 +1,695 @@
+{
+  "charla": [
+    {
+      "id": "ch_hola",
+      "q": "Hola, buenas noches",
+      "alias": [
+        "buenas",
+        "buen día",
+        "qué tal",
+        "mucho gusto",
+        "soy el doctor",
+        "soy la doctora"
+      ],
+      "t": "Buenas noches, doctor. Gracias por atenderme.",
+      "hoja": false,
+      "min": 0
+    },
+    {
+      "id": "ch_gracias",
+      "q": "Gracias",
+      "alias": [
+        "muchas gracias",
+        "muy bien",
+        "perfecto",
+        "de acuerdo",
+        "entiendo",
+        "bueno",
+        "ok"
+      ],
+      "t": "De nada, doctor.",
+      "hoja": false,
+      "min": 0
+    },
+    {
+      "id": "ch_calma",
+      "q": "Quédese tranquilo",
+      "alias": [
+        "tranquilo",
+        "no se preocupe",
+        "va a estar bien",
+        "lo vamos a ayudar",
+        "ya lo vamos a atender",
+        "respire tranquilo",
+        "lo veo nervioso"
+      ],
+      "t": "Trato, doctor. Pero esto no me gusta nada.",
+      "hoja": false,
+      "min": 0
+    },
+    {
+      "id": "ch_nombre",
+      "q": "¿Cómo se llama?",
+      "alias": [
+        "su nombre",
+        "cuál es su nombre",
+        "me dice su nombre",
+        "apellido"
+      ],
+      "t": "Rubén, doctor. Rubén Acosta.",
+      "hoja": false,
+      "min": 0
+    },
+    {
+      "id": "ch_edad",
+      "q": "¿Cuántos años tiene?",
+      "alias": [
+        "edad",
+        "qué edad tiene",
+        "cuándo nació"
+      ],
+      "t": "Cincuenta y ocho. Cumplo en marzo.",
+      "hoja": false,
+      "min": 0
+    },
+    {
+      "id": "ch_barrio",
+      "q": "¿Dónde vive?",
+      "alias": [
+        "de qué barrio es",
+        "vive cerca",
+        "dirección",
+        "dónde queda su casa"
+      ],
+      "t": "Acá nomás, a tres cuadras.",
+      "hoja": false
+    },
+    {
+      "id": "ch_dni",
+      "q": "¿Tiene documento u obra social?",
+      "alias": [
+        "dni",
+        "documento",
+        "obra social",
+        "prepaga"
+      ],
+      "t": "El documento lo tengo en la billetera. Obra social, la de los colectiveros.",
+      "hoja": false
+    },
+    {
+      "id": "ch_como_vino",
+      "q": "¿Cómo vino hasta acá?",
+      "alias": [
+        "vino caminando",
+        "vino solo",
+        "quién lo trajo",
+        "vino en ambulancia",
+        "cómo llegó",
+        "vino alguien con usted"
+      ],
+      "t": "Caminando, solo. Son tres cuadras, pero tuve que parar dos veces."
+    },
+    {
+      "id": "ch_tarde",
+      "q": "¿Por qué no vino antes?",
+      "alias": [
+        "por qué tardó tanto",
+        "por qué esperó tanto",
+        "por qué vino recién ahora"
+      ],
+      "t": "Pensé que se me pasaba. Uno no va a la guardia por una acidez."
+    },
+    {
+      "id": "ch_llamar",
+      "q": "¿Quiere que llame a alguien?",
+      "alias": [
+        "avisamos a su hija",
+        "llamo a su hija",
+        "aviso a su familia",
+        "teléfono de un familiar",
+        "a quién llamamos"
+      ],
+      "t": "A mi hija, Carla. Pero no me la asuste, doctor.",
+      "hoja": false
+    },
+    {
+      "id": "ch_hijos",
+      "q": "¿Tiene hijos?",
+      "alias": [
+        "cuántos hijos",
+        "cómo se llama su hija",
+        "tiene familia"
+      ],
+      "t": "Una hija, Carla. Es maestra.",
+      "hoja": false
+    },
+    {
+      "id": "ch_pareja",
+      "q": "¿Está casado?",
+      "alias": [
+        "tiene pareja",
+        "tiene esposa",
+        "es viudo",
+        "separado",
+        "estado civil",
+        "su mujer"
+      ],
+      "t": "Separado, hace años.",
+      "hoja": false
+    },
+    {
+      "id": "ch_futbol",
+      "q": "¿De qué cuadro es?",
+      "alias": [
+        "qué partido miraba",
+        "cómo salió el partido",
+        "hincha de qué equipo",
+        "fútbol",
+        "vio el partido",
+        "le gusta el fútbol",
+        "river",
+        "boca"
+      ],
+      "t": "No me haga hablar del partido, doctor, que me duele más.",
+      "hoja": false
+    },
+    {
+      "id": "ch_miedo",
+      "q": "¿Está asustado?",
+      "alias": [
+        "tiene miedo",
+        "está nervioso",
+        "está preocupado",
+        "qué cree que tiene",
+        "qué piensa que es"
+      ],
+      "t": "Un poco, sí. Yo digo que es el choripán, pero nunca me sentí así."
+    },
+    {
+      "id": "ch_estres",
+      "q": "¿Anda estresado?",
+      "alias": [
+        "tiene ansiedad",
+        "ataques de pánico",
+        "está pasando un mal momento",
+        "discutió con alguien",
+        "problemas en el trabajo",
+        "depresión"
+      ],
+      "t": "Lo de siempre: el tránsito, las cuentas. Nada distinto."
+    },
+    {
+      "id": "ch_dormir",
+      "q": "¿Duerme bien?",
+      "alias": [
+        "cuántas horas duerme",
+        "cuántas almohadas usa",
+        "ronca",
+        "se despierta ahogado",
+        "durmió algo",
+        "pastilla para dormir",
+        "toma algo para dormir"
+      ],
+      "t": "Cinco o seis horas, con una almohada. Ahogado no me despierto."
+    },
+    {
+      "id": "ch_ejercicio",
+      "q": "¿Hace ejercicio?",
+      "alias": [
+        "actividad física",
+        "deporte",
+        "camina",
+        "es sedentario",
+        "va al gimnasio"
+      ],
+      "t": "Subir y bajar del colectivo, doctor. Eso es todo."
+    },
+    {
+      "id": "ch_dieta",
+      "q": "¿Cómo come habitualmente?",
+      "alias": [
+        "dieta",
+        "come sano",
+        "come con sal",
+        "qué suele comer",
+        "alimentación"
+      ],
+      "t": "Lo que encuentro en la terminal. Sándwich, pizza. Con sal, sí."
+    },
+    {
+      "id": "ch_peso",
+      "q": "¿Cuánto pesa?",
+      "alias": [
+        "peso",
+        "altura",
+        "cuánto mide",
+        "subió de peso",
+        "bajó de peso",
+        "perdió peso"
+      ],
+      "t": "Noventa y pico. Siempre lo mismo, no bajé."
+    },
+    {
+      "id": "ch_mate",
+      "q": "¿Toma mate o café?",
+      "alias": [
+        "cuánto café toma",
+        "mate",
+        "café",
+        "energizantes"
+      ],
+      "t": "Mate todo el día, doctor. Como usted, por lo que veo.",
+      "hoja": false
+    },
+    {
+      "id": "ch_cardiologo",
+      "q": "¿Fue alguna vez al cardiólogo?",
+      "alias": [
+        "tuvo un infarto",
+        "problemas del corazón",
+        "es cardíaco",
+        "le hicieron un electrocardiograma alguna vez",
+        "tiene stent",
+        "enfermedad cardíaca",
+        "sufre del corazón",
+        "tiene un soplo"
+      ],
+      "t": "Nunca. Del corazón nunca tuve nada, que yo sepa."
+    },
+    {
+      "id": "ch_control",
+      "q": "¿Cuándo fue su último control médico?",
+      "alias": [
+        "va al médico",
+        "se hace chequeos",
+        "tiene médico de cabecera",
+        "último chequeo",
+        "último análisis"
+      ],
+      "t": "Hace unos meses, en el CeSAC. Y antes, ni me acuerdo."
+    },
+    {
+      "id": "ch_colesterol",
+      "q": "¿Tiene el colesterol alto?",
+      "alias": [
+        "colesterol",
+        "triglicéridos",
+        "dislipemia"
+      ],
+      "t": "No sé, doctor. Hace años que no me hago análisis."
+    },
+    {
+      "id": "ch_enfermedades",
+      "q": "¿Tiene alguna enfermedad?",
+      "alias": [
+        "enfermedades previas",
+        "antecedentes",
+        "sufre de algo",
+        "tiene algún problema de salud",
+        "es sano",
+        "alguna enfermedad crónica"
+      ],
+      "r": [
+        {
+          "si": [
+            "contradiccion"
+          ],
+          "t": "La presión y el azúcar, ya le dije."
+        },
+        {
+          "t": "No, doctor. Yo soy sano."
+        }
+      ]
+    },
+    {
+      "id": "ch_internado",
+      "q": "¿Estuvo internado alguna vez?",
+      "alias": [
+        "internaciones",
+        "lo internaron",
+        "estuvo en terapia"
+      ],
+      "t": "Sólo cuando me operaron de la vesícula."
+    },
+    {
+      "id": "ch_acv",
+      "q": "¿Tuvo un ACV?",
+      "alias": [
+        "derrame cerebral",
+        "embolia",
+        "stroke",
+        "parálisis",
+        "isquemia"
+      ],
+      "t": "No, gracias a Dios."
+    },
+    {
+      "id": "ch_ulcera",
+      "q": "¿Tuvo úlcera o gastritis?",
+      "alias": [
+        "úlcera",
+        "gastritis",
+        "reflujo",
+        "sufre de acidez",
+        "problemas de estómago",
+        "le hicieron una endoscopía",
+        "hernia de hiato"
+      ],
+      "t": "Acidez de vez en cuando, como todos. Úlcera no, nunca."
+    },
+    {
+      "id": "ch_sangrado",
+      "q": "¿Sangró por algún lado?",
+      "alias": [
+        "hemorragia",
+        "sangrado",
+        "vomitó sangre",
+        "sangra fácil",
+        "problemas de coagulación",
+        "vómitos con sangre",
+        "vómito como borra de café",
+        "vomitó como café"
+      ],
+      "t": "No, nada de sangre."
+    },
+    {
+      "id": "ch_anticoag",
+      "q": "¿Toma anticoagulantes?",
+      "alias": [
+        "acenocumarol",
+        "anticoagulado",
+        "toma algo para la sangre",
+        "toma aspirina"
+      ],
+      "t": "No, eso no."
+    },
+    {
+      "id": "ch_viagra",
+      "q": "¿Tomó sildenafil?",
+      "alias": [
+        "viagra",
+        "usa viagra",
+        "usa sildenafil",
+        "pastilla azul",
+        "cialis",
+        "tadalafilo",
+        "algo para la erección"
+      ],
+      "t": "No, doctor, qué pregunta. No."
+    },
+    {
+      "id": "ch_asma",
+      "q": "¿Tiene asma o algún problema de pulmón?",
+      "alias": [
+        "asma",
+        "epoc",
+        "bronquitis",
+        "enfisema",
+        "neumonía",
+        "enfermedad pulmonar"
+      ],
+      "t": "No, de los pulmones nada."
+    },
+    {
+      "id": "ch_rinon",
+      "q": "¿Tiene algún problema del riñón?",
+      "alias": [
+        "insuficiencia renal",
+        "riñones",
+        "cálculos",
+        "piedras en el riñón",
+        "diálisis"
+      ],
+      "t": "No, que yo sepa."
+    },
+    {
+      "id": "ch_higado",
+      "q": "¿Tuvo hepatitis o problemas del hígado?",
+      "alias": [
+        "hepatitis",
+        "hígado",
+        "se puso amarillo",
+        "ictericia"
+      ],
+      "t": "No, nunca."
+    },
+    {
+      "id": "ch_cancer",
+      "q": "¿Tuvo cáncer?",
+      "alias": [
+        "tumor",
+        "cáncer",
+        "quimioterapia"
+      ],
+      "t": "No, por suerte."
+    },
+    {
+      "id": "ch_tos",
+      "q": "¿Tiene tos?",
+      "alias": [
+        "tose",
+        "catarro",
+        "flema",
+        "escupió sangre",
+        "está resfriado",
+        "mocos"
+      ],
+      "t": "No, tos no."
+    },
+    {
+      "id": "ch_espalda",
+      "q": "¿Le duele la espalda?",
+      "alias": [
+        "dolor de espalda",
+        "se le va a la espalda",
+        "dolor desgarrante",
+        "siente que se desgarra",
+        "dolor entre los omóplatos"
+      ],
+      "t": "No, la espalda no."
+    },
+    {
+      "id": "ch_cabeza",
+      "q": "¿Le duele la cabeza?",
+      "alias": [
+        "dolor de cabeza",
+        "cefalea",
+        "ve bien",
+        "ve borroso",
+        "zumbidos"
+      ],
+      "t": "No, la cabeza no."
+    },
+    {
+      "id": "ch_piernas",
+      "q": "¿Se le hinchan las piernas?",
+      "alias": [
+        "hinchazón en los pies",
+        "edemas",
+        "le duele la pierna",
+        "pantorrilla",
+        "trombosis",
+        "várices",
+        "piernas hinchadas"
+      ],
+      "t": "No. A la noche me aprietan un poco las medias, nada más."
+    },
+    {
+      "id": "ch_orina",
+      "q": "¿Orina bien?",
+      "alias": [
+        "hace pis",
+        "arde al orinar",
+        "orina mucho",
+        "se levanta a orinar",
+        "tiene mucha sed",
+        "orina oscura"
+      ],
+      "t": "Voy bastante al baño, sí. Y tomo mucha agua. No arde."
+    },
+    {
+      "id": "ch_gases",
+      "q": "¿Tiene gases o está hinchado?",
+      "alias": [
+        "hinchado",
+        "gases",
+        "eructa",
+        "distensión",
+        "agua en la boca"
+      ],
+      "t": "Un poco pesado, nada más. Quise eructar y no me alivia."
+    },
+    {
+      "id": "ch_tragar",
+      "q": "¿Le duele al tragar?",
+      "alias": [
+        "le cuesta tragar",
+        "se le atora la comida",
+        "duele la garganta",
+        "nudo en la garganta",
+        "le sube a la garganta"
+      ],
+      "t": "No, trago bien."
+    },
+    {
+      "id": "ch_hormigueo",
+      "q": "¿Siente hormigueo o falta de fuerza?",
+      "alias": [
+        "hormigueo",
+        "se le durmió el brazo",
+        "falta de fuerza",
+        "adormecido",
+        "calambres",
+        "hormigueo en el brazo",
+        "hormigueo en la mandíbula"
+      ],
+      "t": "No, fuerza tengo. Cansado, eso sí."
+    },
+    {
+      "id": "ch_cansancio",
+      "q": "¿Está cansado?",
+      "alias": [
+        "cansancio",
+        "debilidad",
+        "agotado",
+        "decaído"
+      ],
+      "t": "Como si hubiera corrido. Y no hice nada."
+    },
+    {
+      "id": "ch_golpe",
+      "q": "¿Se golpeó?",
+      "alias": [
+        "golpe en el pecho",
+        "se cayó",
+        "tuvo un accidente",
+        "traumatismo",
+        "tuvo algún golpe",
+        "tuvo una caída",
+        "golpe o caída"
+      ],
+      "t": "No, ningún golpe."
+    },
+    {
+      "id": "ch_viaje",
+      "q": "¿Viajó hace poco?",
+      "alias": [
+        "viaje",
+        "estuvo de viaje",
+        "dengue",
+        "mosquitos",
+        "salió del país"
+      ],
+      "t": "De Constitución a Tigre, todos los días. Afuera, no."
+    },
+    {
+      "id": "ch_contacto",
+      "q": "¿Hay alguien enfermo en su casa?",
+      "alias": [
+        "contacto con enfermos",
+        "comieron todos lo mismo",
+        "alguien más se descompuso",
+        "covid"
+      ],
+      "t": "No. Mi hija comió lo mismo y está lo más bien."
+    },
+    {
+      "id": "ch_vacunas",
+      "q": "¿Tiene las vacunas al día?",
+      "alias": [
+        "vacunas",
+        "vacunado",
+        "antigripal"
+      ],
+      "t": "Las del trabajo, sí."
+    },
+    {
+      "id": "ch_dolor_ahora",
+      "q": "¿Le sigue doliendo ahora?",
+      "alias": [
+        "todavía le duele",
+        "le duele ahora",
+        "sigue con dolor",
+        "se le pasó",
+        "es constante",
+        "va y viene",
+        "está mejor"
+      ],
+      "t": "Sigue, doctor. No afloja, es todo el tiempo."
+    },
+    {
+      "id": "ch_grave",
+      "q": "¿Qué me quiere preguntar usted?",
+      "alias": [
+        "tiene alguna duda",
+        "tiene alguna pregunta",
+        "quiere agregar algo",
+        "algo más",
+        "me quiere contar algo más"
+      ],
+      "t": "¿Es grave, doctor? Dígame la verdad.",
+      "hoja": false
+    },
+    {
+      "id": "ch_internar",
+      "q": "Se va a tener que quedar",
+      "alias": [
+        "lo vamos a internar",
+        "se tiene que quedar internado",
+        "no se puede ir a su casa"
+      ],
+      "t": "¿Internado? Yo mañana entro a las seis, doctor.",
+      "hoja": false,
+      "min": 0
+    },
+    {
+      "id": "ch_estudio",
+      "q": "Le vamos a hacer unos estudios",
+      "alias": [
+        "le voy a pedir estudios",
+        "vamos a hacer análisis",
+        "lo vamos a estudiar"
+      ],
+      "t": "Haga lo que tenga que hacer, doctor.",
+      "hoja": false,
+      "min": 0
+    },
+    {
+      "id": "ch_agua",
+      "q": "¿Quiere agua?",
+      "alias": [
+        "necesita algo",
+        "quiere tomar algo",
+        "está cómodo",
+        "tiene frío",
+        "hace frío",
+        "quiere una frazada"
+      ],
+      "t": "No, doctor. Quiero que se me vaya esto.",
+      "hoja": false,
+      "min": 0
+    },
+    {
+      "id": "ch_apetito",
+      "q": "¿Tiene apetito?",
+      "alias": [
+        "tiene hambre",
+        "ganas de comer",
+        "perdió el apetito"
+      ],
+      "t": "Hasta anoche comía de todo. Ahora no me entra nada."
+    },
+    {
+      "id": "ch_aines",
+      "q": "¿Toma antiinflamatorios?",
+      "alias": [
+        "ibuprofeno",
+        "diclofenac",
+        "ketorolac",
+        "toma algo para el dolor habitualmente",
+        "analgésicos"
+      ],
+      "t": "No. Aguanto, doctor."
+    }
+  ]
+}

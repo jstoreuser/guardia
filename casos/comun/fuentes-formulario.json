@@ -1,0 +1,1865 @@
+[
+  {
+    "id": "paracetamol_vo",
+    "item": "Paracetamol",
+    "dosis_actual": "1 g VO",
+    "dosis_verificada": "500 mg a 1 g VO cada 6-8 h; máximo 4 g/día",
+    "via": "VO",
+    "forma": "Comprimido con agua",
+    "uso": "Dolor leve a moderado o fiebre",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/70310/FT_70310.html",
+      "cita": "Administrar 500 mg-1g de paracetamol (medio o 1 comprimido) cada 6-8 horas según la intensidad de los síntomas.",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "inocua",
+    "condicion": null,
+    "porque": "No calma el dolor isquémico de un infarto. No hace daño, pero te hace perder tiempo con el dolor que tenés que aliviar.",
+    "fuente_veredicto": null,
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "paracetamol_ev",
+    "item": "Paracetamol",
+    "dosis_actual": "1 g EV en 15 min",
+    "dosis_verificada": "1 g EV en perfusión de 15 min (adulto de más de 50 kg)",
+    "via": "EV",
+    "forma": "Perfusión diluida, en 15 min",
+    "uso": "Dolor o fiebre cuando no hay vía oral",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/74477/FT_74477.html",
+      "cita": "perfusión int ravenosa de 500 mg y de 1 g de paracetamol durante 15 minutos",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "inocua",
+    "condicion": null,
+    "porque": "Es un analgésico leve: no corta el dolor de un infarto. No es peligroso, pero no resuelve nada acá.",
+    "fuente_veredicto": null,
+    "diverge": false,
+    "nota": "La cita viene de la sección de farmacocinética (la posología por peso está en una tabla sin frase continua).",
+    "en_formulario": true
+  },
+  {
+    "id": "dipirona_1",
+    "item": "Dipirona",
+    "dosis_actual": "1 g EV lento",
+    "dosis_verificada": "Hasta 1 g (1000 mg) por dosis única EV; máximo 4 g/día",
+    "via": "EV",
+    "forma": "Inyección muy lenta por riesgo de hipotensión",
+    "uso": "Dolor o fiebre",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/63430/FT_63430.html",
+      "cita": "se pueden administrar hasta 1000 mg en una dosis única.",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "inocua",
+    "condicion": null,
+    "porque": "No sirve para el dolor isquémico y, si se pasa rápido, puede bajar la presión. Sin indicación en el infarto.",
+    "fuente_veredicto": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/63430/FT_63430.html",
+      "cita": "La inyección intravenosa debe administrarse muy lentamente para reducir al mínimo el riesgo de una reacción de hipotensión.",
+      "linea": null
+    },
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "dipirona_2",
+    "item": "Dipirona",
+    "dosis_actual": "2 g EV lento",
+    "dosis_verificada": "1 g por dosis única EV (la ficha española no autoriza 2 g por dosis); verificar el prospecto ANMAT de la ampolla argentina de 2 g",
+    "via": "EV",
+    "forma": "Inyección muy lenta",
+    "uso": "Dolor o fiebre",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/63430/FT_63430.html",
+      "cita": "se pueden administrar hasta 1000 mg en una dosis única.",
+      "linea": null
+    },
+    "estado": "corregir",
+    "veredicto": "inocua",
+    "condicion": null,
+    "porque": "Sin indicación en el infarto, y 2 g de una vez pasan la dosis única de la ficha. El riesgo es hipotensión si se pasa rápido.",
+    "fuente_veredicto": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/63430/FT_63430.html",
+      "cita": "La inyección intravenosa debe administrarse muy lentamente para reducir al mínimo el riesgo de una reacción de hipotensión.",
+      "linea": null
+    },
+    "diverge": false,
+    "en_formulario": false
+  },
+  {
+    "id": "ketorolac_ev",
+    "item": "Ketorolac",
+    "dosis_actual": "30 mg EV",
+    "dosis_verificada": "10 mg de inicio y luego 10-30 mg cada 4-6 h; 30 mg si el dolor es intenso; máximo 90 mg/día, 2 días",
+    "via": "EV",
+    "forma": "EV o IM, en medio hospitalario",
+    "uso": "Dolor agudo moderado a intenso (posoperatorio)",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/70103/FT_70103.html",
+      "cita": "En casos de dolor más intenso la dosis inicial recomendada es de 30 mg de ketorolaco.",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "frenar",
+    "condicion": "Siempre en el infarto, que ya lleva aspirina y heparina",
+    "porque": "La ficha de la FDA dice evitar el ketorolac en el infarto reciente salvo que el beneficio supere el riesgo, y la española no lo permite junto con aspirina. En este infarto no va.",
+    "fuente_veredicto": {
+      "doc": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=62591551-a644-4b2c-a0de-982e906fabc3",
+      "cita": "Avoid the use of ketorolac tromethamine in patients with a recent MI unless the benefits are expected to outweigh the risk",
+      "linea": null
+    },
+    "diverge": false,
+    "fuente_veredicto_2": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/70103/FT_70103.html",
+      "cita": "Ketorolaco, como otros AINEs no debe utilizarse asociado con otros AINEs ni con ácido acetilsalicílico",
+      "linea": null
+    },
+    "en_formulario": true
+  },
+  {
+    "id": "ketorolac_vo",
+    "item": "Ketorolac",
+    "dosis_actual": "10 mg VO",
+    "dosis_verificada": "1 comprimido (10 mg) cada 4-6 h; máximo 40 mg/día",
+    "via": "VO",
+    "forma": "Comprimido",
+    "uso": "Dolor agudo moderado a intenso",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/70105/FT_70105.html",
+      "cita": "La dosis oral recomendada de ketorolaco trometamol es de 1 comprimido (10 mg) cada 4 a 6 horas",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "frenar",
+    "condicion": "Siempre en el infarto, que ya lleva aspirina",
+    "porque": "La ficha de la FDA dice evitar el ketorolac en el infarto reciente salvo que el beneficio supere el riesgo, y la española no lo permite junto con aspirina. En este infarto no va.",
+    "fuente_veredicto": {
+      "doc": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=62591551-a644-4b2c-a0de-982e906fabc3",
+      "cita": "Avoid the use of ketorolac tromethamine in patients with a recent MI unless the benefits are expected to outweigh the risk",
+      "linea": null
+    },
+    "diverge": false,
+    "fuente_veredicto_2": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/70103/FT_70103.html",
+      "cita": "Ketorolaco, como otros AINEs no debe utilizarse asociado con otros AINEs ni con ácido acetilsalicílico",
+      "linea": null
+    },
+    "en_formulario": true
+  },
+  {
+    "id": "diclofenac_im",
+    "item": "Diclofenac",
+    "dosis_actual": "75 mg IM",
+    "dosis_verificada": null,
+    "via": "IM",
+    "forma": "Intramuscular profunda",
+    "uso": "Dolor agudo osteoarticular o cólico",
+    "fuente": null,
+    "estado": "sin_fuente",
+    "veredicto": "frenar",
+    "condicion": "Siempre con cardiopatía isquémica",
+    "porque": "El diclofenaco está contraindicado en la cardiopatía isquémica: aumenta el riesgo de infarto y de eventos trombóticos. No va.",
+    "fuente_veredicto": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/62161/FT_62161.html",
+      "cita": "Insuficiencia cardiaca congestiva establecida (clasificación II-IV de NYHA), cardiopatía isquémica",
+      "linea": null
+    },
+    "diverge": false,
+    "nota": "No hay ficha de la presentación IM en CIMA ni en DailyMed.",
+    "en_formulario": false
+  },
+  {
+    "id": "diclofenac_vo",
+    "item": "Diclofenac",
+    "dosis_actual": "50 mg VO",
+    "dosis_verificada": "50 mg VO, 3 veces por día",
+    "via": "VO",
+    "forma": "Comprimido",
+    "uso": "Dolor osteoarticular o inflamatorio",
+    "fuente": {
+      "doc": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=1aa3d8d6-dd1c-46c7-96f9-2b5c9d72764a",
+      "cita": "For treatment of pain or primary dysmenorrhea the recommended dosage is 50 mg three times a day."
+    },
+    "estado": "ok",
+    "veredicto": "frenar",
+    "condicion": "Siempre con cardiopatía isquémica",
+    "porque": "Contraindicado en cardiopatía isquémica. En un infarto, un AINE es mala conducta.",
+    "fuente_veredicto": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/62161/FT_62161.html",
+      "cita": "Insuficiencia cardiaca congestiva establecida (clasificación II-IV de NYHA), cardiopatía isquémica",
+      "linea": null
+    },
+    "diverge": false,
+    "nota": "Degradada a sin_fuente por el script: la cita no muestra la dosis o la via de esta presentacion (numero 50000ug ausente).",
+    "fuente_veredicto_2": {
+      "doc": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=1aa3d8d6-dd1c-46c7-96f9-2b5c9d72764a",
+      "cita": "Avoid the use of diclofenac potassium tablets in patients with a recent MI unless the benefits are expected to outweigh the risk of recurrent CV thrombotic events."
+    },
+    "en_formulario": true
+  },
+  {
+    "id": "tramadol_50",
+    "item": "Tramadol",
+    "dosis_actual": "50 mg EV lento",
+    "dosis_verificada": "Dolor intenso: 100 mg de inicio; luego 50 mg cada 10-20 min durante la primera hora (máx. 250 mg); luego 50-100 mg cada 4-6 h",
+    "via": "EV",
+    "forma": "Inyección lenta de 2-3 minutos, o diluido en perfusión",
+    "uso": "Dolor moderado a intenso",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/63734/FT_63734.html",
+      "cita": "pueden administrarse dosis complementarias de 50 mg cada 10-20 minutos, sin sobrepasar una dosis total de 250 mg",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "va",
+    "condicion": "Dolor intenso que el paciente no tolera; la guía prefiere morfina",
+    "porque": "El libro lo cita entre los opiáceos aceptables si el dolor es intenso. Si el dolor sigue, la morfina titulada es la primera opción.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "puede administrar opiáceos como la nubaína, el tramadol o el dextropropoxifeno.",
+      "linea": 51
+    },
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "tramadol_100",
+    "item": "Tramadol",
+    "dosis_actual": "100 mg EV lento",
+    "dosis_verificada": "100 mg es la dosis inicial habitual en dolor intenso; máximo 400 mg/día",
+    "via": "EV",
+    "forma": "Inyección lenta de 2-3 minutos, o diluido en perfusión",
+    "uso": "Dolor intenso",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/63734/FT_63734.html",
+      "cita": "En dolores intensos la dosis inicial es normalmente de 100 mg.",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "va",
+    "condicion": "Dolor intenso que el paciente no tolera; la guía prefiere morfina",
+    "porque": "Aceptable en dolor intenso según el libro, pero para el dolor del infarto la morfina titulada es mejor opción.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "puede administrar opiáceos como la nubaína, el tramadol o el dextropropoxifeno.",
+      "linea": 51
+    },
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "morfina_2",
+    "item": "Morfina",
+    "dosis_actual": "2 mg EV",
+    "dosis_verificada": "2 a 4 mg EV cada 5 min, titulando (cátedra); ficha: 1-3 mg cada 5 min, y en infarto 2-15 mg",
+    "via": "EV",
+    "forma": "Diluida en 4-5 mL de agua o SF, lenta en 4-5 minutos",
+    "uso": "Dolor del infarto que persiste o no se tolera",
+    "fuente": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "vía intravenosa en dosis de 2 a 4 mg cada 5 minutos.",
+      "linea": 57
+    },
+    "estado": "ok",
+    "veredicto": "va",
+    "condicion": "Dolor intenso persistente (acá 7/10) que el paciente no tolera; presión estable; vigilar frecuencia respiratoria y TA",
+    "porque": "El dolor y la ansiedad suben el consumo de oxígeno, y con 7/10 conviene aliviarlo. Titulá de a poco y mirá la presión.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "Si se usa morfina será administrada por",
+      "linea": 56
+    },
+    "diverge": true,
+    "guia": {
+      "doc": "https://academic.oup.com/eurheartj/article/44/38/3720/7243210",
+      "cita": "Intravenous opioids (e.g. morphine 5–10 mg) should be considered for the relief of severe chest pain.",
+      "linea": null
+    },
+    "en_formulario": true
+  },
+  {
+    "id": "morfina_4",
+    "item": "Morfina",
+    "dosis_actual": "4 mg EV",
+    "dosis_verificada": "2 a 4 mg EV cada 5 min, titulando (cátedra); ficha: 1-3 mg cada 5 min, y en infarto 2-15 mg",
+    "via": "EV",
+    "forma": "Diluida en 4-5 mL de agua o SF, lenta en 4-5 minutos",
+    "uso": "Dolor del infarto que persiste o no se tolera",
+    "fuente": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "vía intravenosa en dosis de 2 a 4 mg cada 5 minutos.",
+      "linea": 57
+    },
+    "estado": "ok",
+    "veredicto": "va",
+    "condicion": "Dolor intenso persistente (acá 7/10); presión estable; mejor empezar por 2 mg y repetir",
+    "porque": "Alivia el dolor, que acá es 7/10. Como primera dosis 4 mg es mucho: empezá más bajo y repetí cada 5 minutos.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "Si se usa morfina será administrada por",
+      "linea": 56
+    },
+    "diverge": true,
+    "guia": {
+      "doc": "https://academic.oup.com/eurheartj/article/44/38/3720/7243210",
+      "cita": "Intravenous opioids (e.g. morphine 5–10 mg) should be considered for the relief of severe chest pain.",
+      "linea": null
+    },
+    "en_formulario": true
+  },
+  {
+    "id": "morfina_5",
+    "item": "morfina",
+    "dosis_actual": "5 mg EV",
+    "dosis_verificada": "5 a 10 mg EV si el dolor es insoportable (apunte, ESC 2023); el libro da 2 a 4 mg cada 5 min",
+    "via": "EV",
+    "forma": "lento",
+    "uso": "dolor insoportable en el infarto",
+    "fuente": {
+      "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+      "linea": 1302,
+      "cita": "Si se usa morfina, 5 a 10 mg endovenosa"
+    },
+    "estado": "ok",
+    "veredicto": "va",
+    "condicion": "dolor que no tolera, sin hipotensión",
+    "porque": "Se reserva para el dolor que no se aguanta.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+      "linea": 1324,
+      "cita": "cuando es insoportable se alivia"
+    },
+    "diverge": true,
+    "en_formulario": true
+  },
+  {
+    "id": "omeprazol_vo",
+    "item": "Omeprazol",
+    "dosis_actual": "20 mg VO",
+    "dosis_verificada": "20 mg VO una vez al día",
+    "via": "VO",
+    "forma": "Cápsula gastrorresistente, en ayunas",
+    "uso": "Gastroprotección, úlcera, reflujo",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/63983/FT_63983.html",
+      "cita": "La dosis recomendada para los pacientes con úlcera duodenal activa es de 20 mg de omeprazol una vez al día.",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "inocua",
+    "condicion": "Con clopidogrel, mejor otro inhibidor de bomba (pantoprazol)",
+    "porque": "No trata el infarto. Si va clopidogrel, el omeprazol le baja el efecto: la ficha desaconseja juntarlos.",
+    "fuente_veredicto": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/71622/FT_71622.html",
+      "cita": "Como precaución debe desaconsejarse el uso concomitante de omeprazol o esomeprazol",
+      "linea": null
+    },
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "omeprazol_ev",
+    "item": "Omeprazol",
+    "dosis_actual": "40 mg EV",
+    "dosis_verificada": "40 mg EV una vez al día",
+    "via": "EV",
+    "forma": "Perfusión intravenosa en 20-30 minutos",
+    "uso": "Cuando no se puede usar la vía oral",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/67270/FT_67270.html",
+      "cita": "se recomienda administrar omeprazol IV 40 mg una vez al día.",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "inocua",
+    "condicion": "Con clopidogrel, mejor otro inhibidor de bomba (pantoprazol)",
+    "porque": "Sin indicación inmediata en el infarto. Si va clopidogrel, el omeprazol interfiere con su activación.",
+    "fuente_veredicto": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/71622/FT_71622.html",
+      "cita": "Como precaución debe desaconsejarse el uso concomitante de omeprazol o esomeprazol",
+      "linea": null
+    },
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "antiacido_30",
+    "item": "Antiácido líquido",
+    "dosis_actual": "30 mL VO",
+    "dosis_verificada": "30 mL VO (1 dosis), hasta 2 veces al día (etiqueta FDA de hidróxido de aluminio con magnesio)",
+    "via": "VO",
+    "forma": "Suspensión oral",
+    "uso": "Acidez, dispepsia",
+    "fuente": {
+      "doc": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b1f2d137-f5f7-4800-a1df-ef5d25544bc9",
+      "cita": "adults and children 12 years of age and older: 30 mL (1 dose) up to 2 times a day or as directed by a doctor",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "inocua",
+    "condicion": "No debe demorar nada: el dolor torácico con supradesnivel es un infarto, no acidez",
+    "porque": "No hace daño, pero si lo usás como tratamiento del dolor estás perdiendo tiempo de reperfusión.",
+    "fuente_veredicto": null,
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "hioscina_ev",
+    "item": "Hioscina",
+    "dosis_actual": "20 mg EV",
+    "dosis_verificada": "20-40 mg EV lenta, IM o SC; máximo 100 mg/día",
+    "via": "EV",
+    "forma": "Inyección intravenosa lenta",
+    "uso": "Cólico o espasmo abdominal",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/86236/FT_86236.html",
+      "cita": "La dosis es de 20 ? 40 mg (1 ? 2 ampollas) administradas por vía intravenosa lenta",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "inocua",
+    "condicion": null,
+    "porque": "No hay espasmo abdominal acá. No hace daño relevante, aunque puede subir la frecuencia cardíaca, que ya está en 98.",
+    "fuente_veredicto": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/86236/FT_86236.html",
+      "cita": "Taquicardia.",
+      "linea": null
+    },
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "hioscina_vo",
+    "item": "Hioscina",
+    "dosis_actual": "10 mg VO",
+    "dosis_verificada": "10 a 20 mg VO (1 o 2 comprimidos de 10 mg), 3 a 5 veces por día",
+    "via": "VO",
+    "forma": "Comprimido recubierto",
+    "uso": "Cólico o espasmo abdominal",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/85946/FT_85946.html",
+      "cita": "Un comprimido recubierto contiene 10 mg de butilescopolamina"
+    },
+    "estado": "ok",
+    "veredicto": "inocua",
+    "condicion": null,
+    "porque": "No hay indicación. Poco riesgo, pero tampoco aporta al infarto.",
+    "fuente_veredicto": null,
+    "diverge": false,
+    "nota": "Degradada a sin_fuente por el script: la cita no muestra la dosis o la via de esta presentacion (numero 10000ug ausente).",
+    "fuente_2": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/85946/FT_85946.html",
+      "cita": "Adultos: 1 o 2 comprimidos recubiertos, 3 a 5 veces al día."
+    },
+    "en_formulario": true
+  },
+  {
+    "id": "metoclopramida_ev",
+    "item": "Metoclopramida",
+    "dosis_actual": "10 mg EV",
+    "dosis_verificada": "10 mg EV, hasta 3 veces al día",
+    "via": "EV",
+    "forma": "Bolo lento, en más de 3 minutos",
+    "uso": "Náuseas y vómitos",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/78556/FT_78556.html",
+      "cita": "se recomienda una dosis única de 10 mg, que se puede repetir hasta tres veces al día.",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "inocua",
+    "condicion": "Pasa a aceptable si aparecen náuseas o vómitos, frecuentes en el infarto inferior",
+    "porque": "Sin náuseas no hay indicación. Si el paciente vomita por el infarto inferior, es una opción segura.",
+    "fuente_veredicto": null,
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "ondansetron_4",
+    "item": "Ondansetrón",
+    "dosis_actual": "4 mg EV",
+    "dosis_verificada": "4 mg EV en dosis única en náuseas y vómitos que no son de quimioterapia",
+    "via": "EV",
+    "forma": "Inyección lenta, en no menos de 30 segundos",
+    "uso": "Náuseas y vómitos",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/72117/FT_72117.html",
+      "cita": "Se recomienda administrar una sola dosis de 4 mg por vía intramuscular o mediante inyección intravenosa.",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "inocua",
+    "condicion": "Pasa a aceptable si hay náuseas o vómitos; puede alargar el QT",
+    "porque": "Sin náuseas no hace falta. Si aparecen, es aceptable, pero mirá el QT.",
+    "fuente_veredicto": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/72117/FT_72117.html",
+      "cita": "No debe administrarse una dosis única superior a 16 mg por aumento dosis dependiente de riesgo de prolongación QT",
+      "linea": null
+    },
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "ondansetron_8",
+    "item": "Ondansetrón",
+    "dosis_actual": "8 mg EV",
+    "dosis_verificada": "4 mg EV en dosis única en náuseas no oncológicas; 8 mg es la dosis para quimioterapia o radioterapia",
+    "via": "EV",
+    "forma": "Inyección lenta, en no menos de 30 segundos",
+    "uso": "Náuseas y vómitos de quimioterapia",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/72117/FT_72117.html",
+      "cita": "Se recomienda administrar una sola dosis de 4 mg por vía intramuscular o mediante inyección intravenosa.",
+      "linea": null
+    },
+    "estado": "corregir",
+    "veredicto": "inocua",
+    "condicion": "Pasa a aceptable si hay náuseas o vómitos; puede alargar el QT",
+    "porque": "8 mg es dosis de quimioterapia; para náuseas comunes alcanza con 4 mg. Sin náuseas no hace falta.",
+    "fuente_veredicto": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/72117/FT_72117.html",
+      "cita": "No debe administrarse una dosis única superior a 16 mg por aumento dosis dependiente de riesgo de prolongación QT",
+      "linea": null
+    },
+    "diverge": false,
+    "en_formulario": false
+  },
+  {
+    "id": "aas_100",
+    "item": "AAS",
+    "dosis_actual": "100 mg VO",
+    "dosis_verificada": "Carga de 160-325 mg masticada (cátedra) o 150-300 mg (ESC 2023); 100 mg es la dosis de mantenimiento posterior",
+    "via": "VO",
+    "forma": "Masticada y tragada; el comprimido entérico de 100 mg se tritura o se mastica",
+    "uso": "Dosis de mantenimiento después de la carga",
+    "fuente": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "recomendada es de 160 a 325 mg, debiendo ser masticada por el paciente",
+      "linea": 31
+    },
+    "estado": "ok",
+    "veredicto": "frenar",
+    "condicion": "Frena como primera dosis; 100 mg sirve recién después de la carga",
+    "porque": "Como dosis inicial es poco: la carga es de 160 a 325 mg masticada. Con 100 mg el efecto antiplaquetario tarda y el infarto no espera.",
+    "fuente_veredicto": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/76287/FT_76287.html",
+      "cita": "Por su forma galénica de liberación diferida, ácido acetilsalicílico no está indicado en el infarto agudo de miocardio.",
+      "linea": null
+    },
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "aas_300",
+    "item": "AAS",
+    "dosis_actual": "300 mg VO, masticada",
+    "dosis_verificada": "Carga de 160-325 mg masticada, y luego 75-200 mg/día indefinidos",
+    "via": "VO",
+    "forma": "Masticada y tragada, para absorción rápida",
+    "uso": "IAM con supradesnivel: primera medida",
+    "fuente": {
+      "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+      "cita": "Aspirina 150 a 300 mg masticada",
+      "linea": 1298
+    },
+    "estado": "ok",
+    "veredicto": "va",
+    "condicion": "Sin alergia a aspirina ni sangrado activo",
+    "porque": "Es la primera medida del infarto: masticada, así llega antes al nivel terapéutico. No tiene alergias, entonces va.",
+    "fuente_veredicto": {
+      "doc": "https://academic.oup.com/eurheartj/article/44/38/3720/7243210",
+      "cita": "LD of 150–300 mg orally or 75–250 mg i.v. if oral ingestion is not possible",
+      "linea": null
+    },
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "clopidogrel_75",
+    "item": "Clopidogrel",
+    "dosis_actual": "75 mg VO",
+    "dosis_verificada": "75 mg/día sin carga en el IAM con supra (cátedra); la guía y la ficha indican carga de 300-600 mg",
+    "via": "VO",
+    "forma": "Comprimido con agua, junto con aspirina",
+    "uso": "IAM con supradesnivel, con aspirina",
+    "fuente": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "cloplidogrel 75 mg por día también para inhibir la agregación plaquetaria.",
+      "linea": 39
+    },
+    "estado": "ok",
+    "veredicto": "va",
+    "condicion": "Con aspirina; ticagrelor o prasugrel son de elección en la angioplastia primaria; sin sangrado activo",
+    "porque": "La cátedra lo da en 75 mg por día en el infarto con supra. La guía actual pide carga y prefiere ticagrelor o prasugrel si hay angioplastia.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "cloplidogrel 75 mg por día también para inhibir la agregación plaquetaria.",
+      "linea": 39
+    },
+    "diverge": true,
+    "guia": {
+      "doc": "https://academic.oup.com/eurheartj/article/44/38/3720/7243210",
+      "cita": "LD of 300–600 mg orally, followed by an MD of 75 mg o.d.",
+      "linea": null
+    },
+    "en_formulario": true
+  },
+  {
+    "id": "clopidogrel_300",
+    "item": "Clopidogrel",
+    "dosis_actual": "300 mg VO, carga",
+    "dosis_verificada": "Carga de 300 mg con fibrinolisis (600 mg en ICP primaria) y luego 75 mg/día (guía y ficha); la cátedra da 75 mg/día sin carga",
+    "via": "VO",
+    "forma": "Comprimidos con agua, junto con aspirina",
+    "uso": "IAM con supradesnivel",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/71622/FT_71622.html",
+      "cita": "clopidogrel se debe administrar como dosis única de 75 mg, una vez al día, comenzando con una dosis de carga de 300 mg",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "va",
+    "condicion": "Aceptable según la guía; la cátedra no da carga; decide el hemodinamista (ticagrelor o prasugrel de elección en ICP primaria)",
+    "porque": "La carga de 300 mg está respaldada por la guía y la ficha. La cátedra usa 75 mg sin carga: ninguna de las dos versiones es peligrosa.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "cloplidogrel 75 mg por día también para inhibir la agregación plaquetaria.",
+      "linea": 39
+    },
+    "diverge": true,
+    "guia": {
+      "doc": "https://academic.oup.com/eurheartj/article/44/38/3720/7243210",
+      "cita": "LD of 300–600 mg orally, followed by an MD of 75 mg o.d.",
+      "linea": null
+    },
+    "en_formulario": true
+  },
+  {
+    "id": "nitro_sl",
+    "item": "Nitroglicerina",
+    "dosis_actual": "0,4 mg SL",
+    "dosis_verificada": "0,3-0,4 mg SL; se repite cada 5 min hasta 3 veces si sigue el dolor",
+    "via": "SL",
+    "forma": "Debajo de la lengua, con el paciente sentado",
+    "uso": "Dolor anginoso, diagnóstico diferencial y IAM con TA normal o alta",
+    "fuente": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/1-cotidiano-cap06-nitratos.md",
+      "cita": "b) Spray sublingual: Libera 0.4 mg/dosis",
+      "linea": 97
+    },
+    "estado": "ok",
+    "veredicto": "va",
+    "condicion": "Solo con TA sistólica normal o alta, sin infarto de VD (V4R sin supra, ya descartado), sin sildenafil o similar en 24-48 h, FC sin extremos",
+    "porque": "Acá la TA es 150/90 y no hay VD: se puede dar. Con hipotensión, infarto de VD o sildenafil previo no se da: se cae la presión.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap01-sindrome-coronario-agudo-sin-elevacion-st.md",
+      "cita": "b) paciente con hipotensión c) paciente con infarto de ventrículo derecho.",
+      "linea": 393
+    },
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "nitro_ev",
+    "item": "Nitroglicerina",
+    "dosis_actual": "5 µg/min EV en bomba, para titular",
+    "dosis_verificada": "Empezar con 5 µg/min y subir de a 5 µg/min cada 3-5 min según TA (cátedra); la ficha CIMA indica 10-20 µg/min de inicio",
+    "via": "EV",
+    "forma": "Microgotero o bomba, con monitoreo de la presión",
+    "uso": "IAM con hipertensión, insuficiencia cardíaca o dolor persistente",
+    "fuente": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/1-cotidiano-cap06-nitratos.md",
+      "cita": "pierde su efecto hemodinámico. La dosis inicial es de 5 µg/min pudiendo aumentarse hasta un máximo de 10 µg/kg/min.",
+      "linea": 104
+    },
+    "estado": "ok",
+    "veredicto": "va",
+    "condicion": "TA sistólica normal o alta, sin infarto de VD, sin sildenafil en 24-48 h; titular y no bajar la TA más de 10-15 mmHg",
+    "porque": "Con TA 150/90 sin VD es una buena opción para el dolor y la presión. Empezá bajo y subí de a 5 µg/min.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "También tendrá utilidad en presencia de insuficiencia cardíaca congestiva (ICC) o hipertensión arterial.",
+      "linea": 45
+    },
+    "diverge": true,
+    "guia": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/57127/FT_57127.html",
+      "cita": "La dosis inicial debe comenzar con una perfusión de 10-20 microgramos/minuto.",
+      "linea": null
+    },
+    "en_formulario": true
+  },
+  {
+    "id": "atenolol_ev",
+    "item": "Atenolol",
+    "dosis_actual": "10 mg EV, a 1 mg por minuto",
+    "dosis_verificada": "10 mg EV a razón de 1 mg/min y, a la hora, 50-100 mg/día por vía oral",
+    "via": "EV",
+    "forma": "Infusión lenta de 1 mg por minuto",
+    "uso": "IAM sin contraindicación, primer día",
+    "fuente": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "Atenolol: 10 mg vía intravenosa a razón de 1 mg/ minuto.",
+      "linea": 75
+    },
+    "estado": "ok",
+    "veredicto": "va",
+    "condicion": "TAS de 100 o más, FC de 60 o más, PR menor de 0,24 s sin bloqueo AV, sin insuficiencia cardíaca ni asma o EPOC; vigilar bloqueo AV en el inferior",
+    "porque": "Killip I, TA 150/90 y FC 98: el libro lo da por vía EV y después oral, y no hay ninguna de las contraindicaciones. Vigilá el PR por el infarto inferior.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "cardíaca moderada a severa, hipotensión arterial, (TAS < 100 mmHg), frecuencia",
+      "linea": 88
+    },
+    "diverge": false,
+    "guia": {
+      "doc": "https://academic.oup.com/eurheartj/article/44/38/3720/7243210",
+      "cita": "i.v. beta-blockers (preferably metoprolol) should be considered at the time of presentation",
+      "linea": null
+    },
+    "nota": "Id nuevo, no está en el formulario.",
+    "en_formulario": true
+  },
+  {
+    "id": "atenolol_25",
+    "item": "Atenolol",
+    "dosis_actual": "25 mg VO",
+    "dosis_verificada": "25 mg cada 12 h VO como inicio; luego 50-100 mg/día",
+    "via": "VO",
+    "forma": "Comprimido",
+    "uso": "IAM sin contraindicación, primer día",
+    "fuente": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "inicia tratamiento por vía oral con dosis de 50 a 100 mg día (puede iniciarse administrando 25 mg cada 12 horas)",
+      "linea": 76
+    },
+    "estado": "ok",
+    "veredicto": "va",
+    "condicion": "TAS de 100 o más, FC de 60 o más, PR menor de 0,24 s sin bloqueo AV, sin insuficiencia cardíaca ni asma o EPOC; vigilar bloqueo AV en el inferior",
+    "porque": "Killip I, TA 150/90 y FC 98: no tiene ninguna contraindicación y baja el consumo de oxígeno. Vigilá el PR por el infarto inferior.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "cardíaca moderada a severa, hipotensión arterial, (TAS < 100 mmHg), frecuencia",
+      "linea": 88
+    },
+    "diverge": false,
+    "guia": {
+      "doc": "https://academic.oup.com/eurheartj/article/44/38/3720/7243210",
+      "cita": "i.v. beta-blockers (preferably metoprolol) should be considered at the time of presentation",
+      "linea": null
+    },
+    "en_formulario": true
+  },
+  {
+    "id": "atenolol_50",
+    "item": "Atenolol",
+    "dosis_actual": "50 mg VO",
+    "dosis_verificada": "50 a 100 mg/día VO",
+    "via": "VO",
+    "forma": "Comprimido",
+    "uso": "IAM sin contraindicación, primer día",
+    "fuente": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "inicia tratamiento por vía oral con dosis de 50 a 100 mg día (puede iniciarse administrando 25 mg cada 12 horas)",
+      "linea": 76
+    },
+    "estado": "ok",
+    "veredicto": "va",
+    "condicion": "TAS de 100 o más, FC de 60 o más, PR menor de 0,24 s sin bloqueo AV, sin insuficiencia cardíaca ni asma o EPOC",
+    "porque": "Dosis habitual de mantenimiento. Está estable, sin congestión y con FC de 98: es una buena conducta.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "cardíaca moderada a severa, hipotensión arterial, (TAS < 100 mmHg), frecuencia",
+      "linea": 88
+    },
+    "diverge": false,
+    "guia": {
+      "doc": "https://academic.oup.com/eurheartj/article/44/38/3720/7243210",
+      "cita": "i.v. beta-blockers (preferably metoprolol) should be considered at the time of presentation",
+      "linea": null
+    },
+    "en_formulario": true
+  },
+  {
+    "id": "enalapril_5",
+    "item": "Enalapril",
+    "dosis_actual": "5 mg VO",
+    "dosis_verificada": "5 a 10 mg VO una vez al día en hipertensión leve (ficha); en el IAM el libro empieza con 2,5 mg",
+    "via": "VO",
+    "forma": "Comprimido",
+    "uso": "IAM estable, después de las primeras 12-24 h",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/63377/FT_63377.html",
+      "cita": "En la hipertensión leve, la dosis inicial recomendada es de 5 a 10 mg.",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "frenar",
+    "condicion": "Esperar las primeras 24 h de evolución, con paciente estable y sin hipotensión (tomo 7, cap. 3)",
+    "porque": "El libro indica empezar el IECA recién pasadas las primeras 24 horas de evolución, con el paciente estable y sin hipotensión. Todavía no es el momento.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "comenzar a recibir un IECA (enalapril o derivado) una vez transcurridas las primeras 24 hs de evolución",
+      "linea": 252
+    },
+    "diverge": false,
+    "nota": "Veredicto frenar por decisión de Claude al revisar la tabla, por el libro de la cátedra (ronda 2).",
+    "en_formulario": true
+  },
+  {
+    "id": "enalapril_10",
+    "item": "Enalapril",
+    "dosis_actual": "10 mg VO",
+    "dosis_verificada": "5 a 10 mg VO una vez al día en hipertensión leve (ficha); en el IAM el libro empieza con 2,5 mg",
+    "via": "VO",
+    "forma": "Comprimido",
+    "uso": "IAM estable, después de las primeras 12-24 h",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/63377/FT_63377.html",
+      "cita": "En la hipertensión leve, la dosis inicial recomendada es de 5 a 10 mg.",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "frenar",
+    "condicion": "Esperar las primeras 24 h de evolución, con paciente estable y sin hipotensión (tomo 7, cap. 3)",
+    "porque": "El libro indica empezar el IECA recién pasadas las primeras 24 horas de evolución, con el paciente estable y sin hipotensión. Todavía no es el momento.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "comenzar a recibir un IECA (enalapril o derivado) una vez transcurridas las primeras 24 hs de evolución",
+      "linea": 252
+    },
+    "diverge": false,
+    "nota": "Veredicto frenar por decisión de Claude al revisar la tabla, por el libro de la cátedra (ronda 2).",
+    "en_formulario": true
+  },
+  {
+    "id": "enalapril_25",
+    "item": "Enalapril",
+    "dosis_actual": "2,5 mg VO",
+    "dosis_verificada": "Empezar con 2,5 mg cada 24 h y subir, pasadas las primeras 24 h",
+    "via": "VO",
+    "forma": "Comprimido",
+    "uso": "IAM estable, después de las primeras 24 h",
+    "fuente": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/4-cotidiano-cap12-drogas-uso-frecuente-tratamiento-hipertensi.md",
+      "cita": "Comenzar siempre la administración con dosis bajas (enalapril 2,5 mg cada 24 horas)",
+      "linea": 223
+    },
+    "estado": "ok",
+    "veredicto": "frenar",
+    "condicion": "Esperar las primeras 24 h de evolución, con paciente estable y sin hipotensión (tomo 7, cap. 3)",
+    "porque": "El libro indica empezar el IECA recién pasadas las primeras 24 horas de evolución, con el paciente estable y sin hipotensión. Todavía no es el momento.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "comenzar a recibir un IECA (enalapril o derivado) una vez transcurridas las primeras 24 hs de evolución",
+      "linea": 252
+    },
+    "diverge": false,
+    "nota": "Id nuevo, no está en el formulario; veredicto frenar por decisión de Claude al revisar la tabla, por el libro de la cátedra (ronda 2).",
+    "en_formulario": true
+  },
+  {
+    "id": "furosemida_20",
+    "item": "Furosemida",
+    "dosis_actual": "20 mg EV",
+    "dosis_verificada": "20-40 mg EV en bolo (ficha, como dosis inicial); solo con congestión",
+    "via": "EV",
+    "forma": "Bolo intravenoso lento",
+    "uso": "Congestión pulmonar o insuficiencia cardíaca",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/69097/FT_69097.html",
+      "cita": "La dosis inicial recomendada en crisis hipertensivas es de 20 mg a 40 mg administrados en bolus por inyección intravenosa.",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "frenar",
+    "condicion": "Solo con congestión pulmonar; si hay infarto de VD con compromiso hemodinámico, se evita (tomo 7, cap. 6)",
+    "porque": "No hay congestión pulmonar (Killip I) y el libro pide evitar los diuréticos cuando falla el ventrículo derecho porque bajan la precarga. Sin indicación, no va.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap06-infarto-ventriculo-derecho.md",
+      "cita": "deben evitarse drogas que habitualmente se utilizan en el manejo del infarto y que disminuyen la precarga del VD, como la nitroglicerina y diuréticos.",
+      "linea": 121
+    },
+    "diverge": false,
+    "nota": "Veredicto frenar por decisión de Claude al revisar la tabla, por el libro de la cátedra (ronda 2).",
+    "en_formulario": true
+  },
+  {
+    "id": "furosemida_40",
+    "item": "Furosemida",
+    "dosis_actual": "40 mg EV",
+    "dosis_verificada": "20-40 mg EV en bolo (ficha, como dosis inicial); solo con congestión",
+    "via": "EV",
+    "forma": "Bolo intravenoso lento",
+    "uso": "Congestión pulmonar o insuficiencia cardíaca",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/69097/FT_69097.html",
+      "cita": "La dosis inicial recomendada en crisis hipertensivas es de 20 mg a 40 mg administrados en bolus por inyección intravenosa.",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "frenar",
+    "condicion": "Solo con congestión pulmonar; si hay infarto de VD con compromiso hemodinámico, se evita (tomo 7, cap. 6)",
+    "porque": "No hay congestión pulmonar (Killip I) y el libro pide evitar los diuréticos cuando falla el ventrículo derecho porque bajan la precarga. Sin indicación, no va.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap06-infarto-ventriculo-derecho.md",
+      "cita": "deben evitarse drogas que habitualmente se utilizan en el manejo del infarto y que disminuyen la precarga del VD, como la nitroglicerina y diuréticos.",
+      "linea": 121
+    },
+    "diverge": false,
+    "nota": "Veredicto frenar por decisión de Claude al revisar la tabla, por el libro de la cátedra (ronda 2).",
+    "en_formulario": true
+  },
+  {
+    "id": "heparina_bolo",
+    "item": "Heparina sódica",
+    "dosis_actual": "5.000 UI EV en bolo",
+    "dosis_verificada": "5.000 UI EV en bolo y luego infusión (ficha CIMA, IAM sin trombolisis); ESC 2023: 70-100 UI/kg en angioplastia primaria",
+    "via": "EV",
+    "forma": "Bolo y luego infusión continua con control de KPTT",
+    "uso": "Al reperfundir (angioplastia o fibrinolisis)",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/58693/FT_58693.html",
+      "cita": "Se recomienda administrar inicialmente un bolo intravenoso de 5.000 UI de heparina sódica seguido de 32.000 UI/24h en infusión intravenosa continua",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "frenar",
+    "condicion": "Cuando se decide la reperfusión; la cátedra la indica después de lograr la reperfusión",
+    "porque": "En el infarto con supradesnivel la heparina llega después de abrir la arteria. De entrada va en el otro, el que no tiene supradesnivel.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+      "linea": 1311,
+      "cita": "en el supra ST la heparina llega después del procedimiento, una vez lograda la reperfusión"
+    },
+    "diverge": true,
+    "guia": {
+      "doc": "https://academic.oup.com/eurheartj/article/44/38/3720/7243210",
+      "cita": "70–100 U/kg i.v. bolus or according to ACT in case of UFH pre-treatment",
+      "linea": null
+    },
+    "en_formulario": true
+  },
+  {
+    "id": "heparina_sc",
+    "item": "Heparina sódica",
+    "dosis_actual": "5.000 UI SC",
+    "dosis_verificada": "5.000 UI SC cada 12 h para profilaxis de trombosis venosa (cátedra); la ficha dice cada 8-10 h",
+    "via": "SC",
+    "forma": "Inyección subcutánea",
+    "uso": "Profilaxis de trombosis venosa profunda",
+    "fuente": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "Se colocará heparina a dosis profilactica 5000 U cada 12 hs subcutánea",
+      "linea": 247
+    },
+    "estado": "ok",
+    "veredicto": "frenar",
+    "condicion": "No reemplaza la anticoagulación del infarto",
+    "porque": "En el infarto con supradesnivel la heparina llega después de abrir la arteria. De entrada va en el otro, el que no tiene supradesnivel.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+      "linea": 1311,
+      "cita": "en el supra ST la heparina llega después del procedimiento, una vez lograda la reperfusión"
+    },
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "amiodarona_150",
+    "item": "Amiodarona",
+    "dosis_actual": "150 mg EV en 10 min",
+    "dosis_verificada": "150 mg EV en los primeros 10 minutos (15 mg/min), diluidos en 100 mL de dextrosa 5%, y luego infusión lenta (FDA)",
+    "via": "EV",
+    "forma": "Diluida en 100 mL de dextrosa 5%, en perfusión de 10 minutos",
+    "uso": "Arritmias ventriculares",
+    "fuente": {
+      "doc": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=3a53668c-adda-44c2-a743-e79e467437e3",
+      "cita": "150 mg over the FIRST 10 minutes (15 mg/min).",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "frenar",
+    "condicion": "Salvo arritmia ventricular instalada",
+    "porque": "Sin arritmia no se dan antiarrítmicos profilácticos, y la amiodarona EV puede dar hipotensión y bradicardia. No va.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "No se usarán antiarritmicos profilácticos de ningún tipo.",
+      "linea": 246
+    },
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "amiodarona_5",
+    "item": "Amiodarona",
+    "dosis_actual": "5 mg/kg EV en 20 min",
+    "dosis_verificada": "5 mg/kg EV en 20 minutos y luego 500-1000 mg en 24 h (cátedra); la ficha admite 20 min a 2 h",
+    "via": "EV",
+    "forma": "Diluida en dextrosa 5%",
+    "uso": "Arritmias ventriculares o fibrilación auricular",
+    "fuente": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/1-cotidiano-cap20-drogas-antiarritmicas-uso-usual-clasificacion.md",
+      "cita": "se administran 5 mg/kg en 20 minutos",
+      "linea": 275
+    },
+    "estado": "ok",
+    "veredicto": "frenar",
+    "condicion": "Salvo arritmia ventricular instalada",
+    "porque": "No hay arritmia y la cátedra prohíbe los antiarrítmicos profilácticos en el infarto. No va.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "No se usarán antiarritmicos profilácticos de ningún tipo.",
+      "linea": 246
+    },
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "salbutamol_puf",
+    "item": "Salbutamol",
+    "dosis_actual": "4 puffs con aerocámara",
+    "dosis_verificada": "4 puffs de 100 mcg, de a uno por vez con aerocámara, repetibles durante la primera hora (GINA 2026, adultos, p. 180)",
+    "via": "Inhalada",
+    "forma": "Aerocámara, un puff por vez",
+    "uso": "Broncoespasmo",
+    "fuente": {
+      "doc": "materiais/5 ano/med interna/fontes/secundarias/guias/s03-gina-2026.txt",
+      "cita": "administration of inhaled SABA, e.g., 4 puffs (one at a time) for a mild presentation, repeated",
+      "linea": 8579,
+      "pagina": "p180"
+    },
+    "estado": "ok",
+    "veredicto": "frenar",
+    "condicion": "Sin broncoespasmo no tiene indicación",
+    "porque": "Sin broncoespasmo no hay motivo. La ficha de la FDA pide cautela con simpaticomiméticos en la insuficiencia coronaria, y la española describe isquemia miocárdica asociada al salbutamol.",
+    "fuente_veredicto": {
+      "doc": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=adb8d669-b91c-46f1-8a86-19f504840eff",
+      "cita": "should be used with caution in patients with underlying cardiovascular disorders, especially coronary insufficiency, cardiac arrhythmias, and hypertension.",
+      "linea": null
+    },
+    "diverge": false,
+    "fuente_veredicto_2": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/55147/FT_55147.html",
+      "cita": "Hay algunas evidencias obtenidas a partir de datos poscomercialización y publicaciones científicas de isquemia miocárdica asociada a salbutamol.",
+      "linea": null
+    },
+    "en_formulario": true
+  },
+  {
+    "id": "salbutamol_neb",
+    "item": "Salbutamol",
+    "dosis_actual": "2,5 mg en nebulización",
+    "dosis_verificada": "2,5-5 mg diluidos en 2-2,5 mL de SF, hasta 4 veces al día",
+    "via": "Inhalada",
+    "forma": "Nebulización con solución salina",
+    "uso": "Broncoespasmo",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/55147/FT_55147.html",
+      "cita": "Diluir de 0,5 ml a 1,0 ml de Ventolin 5 mg/ml solución para inhalación por nebulizador (2,5 mg a 5,0 mg de salbutamol)",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "frenar",
+    "condicion": "Sin broncoespasmo no tiene indicación",
+    "porque": "Sin broncoespasmo no hay motivo. La ficha de la FDA pide cautela con simpaticomiméticos en la insuficiencia coronaria, y la española describe isquemia miocárdica asociada al salbutamol.",
+    "fuente_veredicto": {
+      "doc": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=adb8d669-b91c-46f1-8a86-19f504840eff",
+      "cita": "should be used with caution in patients with underlying cardiovascular disorders, especially coronary insufficiency, cardiac arrhythmias, and hypertension.",
+      "linea": null
+    },
+    "diverge": false,
+    "fuente_veredicto_2": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/55147/FT_55147.html",
+      "cita": "Hay algunas evidencias obtenidas a partir de datos poscomercialización y publicaciones científicas de isquemia miocárdica asociada a salbutamol.",
+      "linea": null
+    },
+    "en_formulario": true
+  },
+  {
+    "id": "ipratropio_neb",
+    "item": "Ipratropio",
+    "dosis_actual": "0,5 mg en nebulización",
+    "dosis_verificada": "0,5 mg (una ampolla) en nebulización; se repite hasta estabilizar",
+    "via": "Inhalada",
+    "forma": "Nebulización",
+    "uso": "Broncoespasmo agudo, con beta-adrenérgico",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/70939/FT_70939.html",
+      "cita": "La dosis de BROMURO DE IPRATROPIO ALDO-UNIÓN 500 microgramos, en este caso, es de una ampolla monodosis",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "inocua",
+    "condicion": "Sin broncoespasmo no tiene indicación",
+    "porque": "No hay obstrucción bronquial: no corresponde, aunque no hace daño.",
+    "fuente_veredicto": null,
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "ipratropio_puf",
+    "item": "Ipratropio",
+    "dosis_actual": "2 puffs",
+    "dosis_verificada": "2 inhalaciones (17 mcg c/u) 4 veces al día en EPOC (ficha FDA); GINA da 4 puffs de 20 mcg solo para niños de 5 años o menos",
+    "via": "Inhalada",
+    "forma": "Inhalador presurizado",
+    "uso": "Broncoespasmo",
+    "fuente": {
+      "doc": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=170e98ef-5560-4068-be7d-e649068eb884",
+      "cita": "The usual starting dosage of ATROVENT HFA is two inhalations four times a day.",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "inocua",
+    "condicion": "Sin broncoespasmo no tiene indicación",
+    "porque": "No hay obstrucción bronquial. No hace daño, pero no va.",
+    "fuente_veredicto": null,
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "o2_canula",
+    "item": "Oxígeno",
+    "dosis_actual": "por cánula nasal a 2 L/min",
+    "dosis_verificada": "Cánula nasal a 2 L/min = FiO2 de 28% (apunte de Neumología); en IAM el libro indica máscara al 40% y la guía solo con SatO2 menor de 90%",
+    "via": "Inhalada",
+    "forma": "Cánula nasal",
+    "uso": "Hipoxemia (SatO2 menor de 90%) o insuficiencia cardíaca",
+    "fuente": {
+      "doc": "materiais/5 ano/med interna/apuntes/01-neumonologia/epoc-consultorio-descompensado.html",
+      "cita": "Con cánula nasal, 1 litro por minuto equivale a una fracción inspirada de 24 % y 2 litros por minuto a 28 %.",
+      "linea": 1255
+    },
+    "estado": "ok",
+    "veredicto": "frenar",
+    "condicion": "Con SatO2 de 96% no hace falta; sí si baja de 90%",
+    "porque": "Satura 96%. En el infarto el oxígeno va si está por debajo de 90%.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+      "linea": 1296,
+      "cita": "Oxígeno si la saturación es menor del 90 %"
+    },
+    "diverge": true,
+    "guia": {
+      "doc": "https://academic.oup.com/eurheartj/article/44/38/3720/7243210",
+      "cita": "Oxygen supplementation is recommended in ACS patients with hypoxaemia (oxygen saturations <90%).",
+      "linea": null
+    },
+    "en_formulario": true
+  },
+  {
+    "id": "o2_mascara",
+    "item": "Oxígeno",
+    "dosis_actual": "con máscara al 40%",
+    "dosis_verificada": "Máscara de oxígeno al 40% (cátedra); no figura el reservorio a 10 L/min",
+    "via": "Inhalada",
+    "forma": "Máscara al 40%; si es EPOC, no más de 24%",
+    "uso": "IAM (cátedra); la guía lo reserva para SatO2 menor de 90%",
+    "fuente": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "Se colocará una máscara de oxígeno al 40% para mejorar la oxigenación del miocardio",
+      "linea": 25
+    },
+    "estado": "ok",
+    "veredicto": "frenar",
+    "condicion": "Según la cátedra se coloca a todos; según la guía solo con SatO2 menor de 90%, y acá es 96%",
+    "porque": "Satura 96%. En el infarto el oxígeno va si está por debajo de 90%.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+      "linea": 1296,
+      "cita": "Oxígeno si la saturación es menor del 90 %"
+    },
+    "diverge": true,
+    "guia": {
+      "doc": "https://academic.oup.com/eurheartj/article/44/38/3720/7243210",
+      "cita": "Oxygen supplementation is recommended in ACS patients with hypoxaemia (oxygen saturations <90%).",
+      "linea": null
+    },
+    "en_formulario": true
+  },
+  {
+    "id": "hidrocortisona_100",
+    "item": "Hidrocortisona",
+    "dosis_actual": "100 mg EV",
+    "dosis_verificada": "100-500 mg EV en 1 a 10 min, repetible cada 2, 4 o 6 h",
+    "via": "EV",
+    "forma": "Inyección intravenosa de 1 a 10 minutos",
+    "uso": "Asma, anafilaxia",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/90505/FT_90505.html",
+      "cita": "La dosis generalmente varía de 100 mg a 500 mg según la gravedad de la afección",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "frenar",
+    "condicion": "Sin indicación; sube la glucemia, que ya está en 238",
+    "porque": "Un corticoide traba la cicatrización del infarto y favorece que se rompa la pared. Y no tiene nada que un corticoide trate ahora.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+      "linea": 1604,
+      "cita": "Corticoides y AINE, que impiden la cicatrización y la fibrosis del infarto"
+    },
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "hidrocortisona_200",
+    "item": "Hidrocortisona",
+    "dosis_actual": "200 mg EV",
+    "dosis_verificada": "100-500 mg EV en 1 a 10 min, repetible cada 2, 4 o 6 h",
+    "via": "EV",
+    "forma": "Inyección intravenosa de 1 a 10 minutos",
+    "uso": "Asma, anafilaxia",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/90505/FT_90505.html",
+      "cita": "La dosis generalmente varía de 100 mg a 500 mg según la gravedad de la afección",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "frenar",
+    "condicion": "Sin indicación; sube la glucemia, que ya está en 238",
+    "porque": "Un corticoide traba la cicatrización del infarto y favorece que se rompa la pared. Y no tiene nada que un corticoide trate ahora.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+      "linea": 1604,
+      "cita": "Corticoides y AINE, que impiden la cicatrización y la fibrosis del infarto"
+    },
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "dexametasona_ev",
+    "item": "Dexametasona",
+    "dosis_actual": "8 mg EV",
+    "dosis_verificada": "Dosis inicial de 0,5 a 9 mg por día IV o IM según la enfermedad (ficha FDA)",
+    "via": "EV",
+    "forma": "Inyección intravenosa",
+    "uso": "Edema cerebral, anafilaxia (después de adrenalina)",
+    "fuente": {
+      "doc": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=4fedef4f-ec96-4f36-b2f0-01e243e3b89e",
+      "cita": "The initial dosage of dexamethasone sodium phosphate injection varies from 0.5 to 9 mg a day depending on the disease being treated.",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "frenar",
+    "condicion": "Sin indicación; sube la glucemia",
+    "porque": "Un corticoide traba la cicatrización del infarto y favorece que se rompa la pared. Y no tiene nada que un corticoide trate ahora.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+      "linea": 1604,
+      "cita": "Corticoides y AINE, que impiden la cicatrización y la fibrosis del infarto"
+    },
+    "diverge": false,
+    "nota": "8 mg cae dentro del rango diario de 0,5 a 9 mg de la ficha.",
+    "en_formulario": true
+  },
+  {
+    "id": "dexametasona_im",
+    "item": "Dexametasona",
+    "dosis_actual": "4 mg IM",
+    "dosis_verificada": "Dosis inicial de 0,5 a 9 mg por día IV o IM según la enfermedad (ficha FDA)",
+    "via": "IM",
+    "forma": "Intramuscular",
+    "uso": "Corticoide sistémico",
+    "fuente": {
+      "doc": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=4fedef4f-ec96-4f36-b2f0-01e243e3b89e",
+      "cita": "The initial dosage of dexamethasone sodium phosphate injection varies from 0.5 to 9 mg a day depending on the disease being treated.",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "frenar",
+    "condicion": "Sin indicación; sube la glucemia",
+    "porque": "Un corticoide traba la cicatrización del infarto y favorece que se rompa la pared. Y no tiene nada que un corticoide trate ahora.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/apuntes/02-cardiologia/sindrome-coronario-agudo-complicaciones-iam.html",
+      "linea": 1604,
+      "cita": "Corticoides y AINE, que impiden la cicatrización y la fibrosis del infarto"
+    },
+    "diverge": false,
+    "nota": "4 mg cae dentro del rango diario de 0,5 a 9 mg de la ficha.",
+    "en_formulario": true
+  },
+  {
+    "id": "difenhidramina_ev",
+    "item": "Difenhidramina",
+    "dosis_actual": "50 mg EV",
+    "dosis_verificada": "10 a 50 mg EV a no más de 25 mg/min, o IM profunda; máximo 400 mg/día (ficha FDA)",
+    "via": "EV",
+    "forma": "Inyección lenta, no más de 25 mg/min",
+    "uso": "Reacción alérgica",
+    "fuente": {
+      "doc": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b6f7426f-157a-43c9-a3d3-9501a65c61c5",
+      "cita": "10 to 50 mg intravenously at a rate generally not exceeding 25 mg/min, or deep intramuscularly, 100 mg if required",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "inocua",
+    "condicion": "Sin alergia no hay indicación",
+    "porque": "No hay reacción alérgica. Sedante y anticolinérgico: no suma nada en el infarto.",
+    "fuente_veredicto": null,
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "difenhidramina_im",
+    "item": "Difenhidramina",
+    "dosis_actual": "25 mg IM",
+    "dosis_verificada": "10 a 50 mg IM profunda, 100 mg si hace falta; máximo 400 mg/día (ficha FDA)",
+    "via": "IM",
+    "forma": "Intramuscular profunda",
+    "uso": "Reacción alérgica",
+    "fuente": {
+      "doc": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b6f7426f-157a-43c9-a3d3-9501a65c61c5",
+      "cita": "10 to 50 mg intravenously at a rate generally not exceeding 25 mg/min, or deep intramuscularly, 100 mg if required",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "inocua",
+    "condicion": "Sin alergia no hay indicación",
+    "porque": "No hay reacción alérgica. No hace daño relevante, pero no va.",
+    "fuente_veredicto": null,
+    "diverge": false,
+    "nota": "25 mg cae dentro del rango de 10 a 50 mg de la ficha; el script lo acepta por pertenecer al rango.",
+    "en_formulario": true
+  },
+  {
+    "id": "adrenalina_im",
+    "item": "Adrenalina",
+    "dosis_actual": "0,5 mg IM",
+    "dosis_verificada": "0,3-0,5 mg IM en anafilaxia o asma aguda",
+    "via": "IM",
+    "forma": "Intramuscular",
+    "uso": "Anafilaxia",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/68552/FT_68552.html",
+      "cita": "ataques agudos de asma y las reacciones alérgicas en adultos es de 0,3-0,5 mg (0,3-0,5 ml) por vía IM",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "frenar",
+    "condicion": "Siempre con isquemia coronaria activa",
+    "porque": "La ficha la contraindica en la insuficiencia coronaria: sube el consumo de oxígeno del miocardio y puede dar arritmias. Acá no hay anafilaxia.",
+    "fuente_veredicto": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/68552/FT_68552.html",
+      "cita": "insuficiencia coronaria y en la mayoría de los pacientes con arritmias cardíacas",
+      "linea": null
+    },
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "adrenalina_ev",
+    "item": "Adrenalina",
+    "dosis_actual": "1 mg EV",
+    "dosis_verificada": "1 mg EV diluida solo en paro cardíaco (reanimación)",
+    "via": "EV",
+    "forma": "Dilución 1:10.000",
+    "uso": "Paro cardiorrespiratorio",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/68552/FT_68552.html",
+      "cita": "la dosis recomendada de epinefrina (adrenalina) es de 1 mg por vía IV",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "frenar",
+    "condicion": "Salvo paro cardíaco",
+    "porque": "Es la dosis del paro. En un paciente que está despierto y con ritmo puede desencadenar una taquiarritmia o una fibrilación ventricular.",
+    "fuente_veredicto": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/68552/FT_68552.html",
+      "cita": "insuficiencia coronaria y en la mayoría de los pacientes con arritmias cardíacas",
+      "linea": null
+    },
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "diazepam_ev",
+    "item": "Diazepam",
+    "dosis_actual": "10 mg EV lento",
+    "dosis_verificada": "2 a 10 mg IM o EV en ansiedad, repetibles a las 3-4 h",
+    "via": "EV",
+    "forma": "Lento; riesgo de hipotensión y depresión respiratoria, sobre todo con morfina",
+    "uso": "Ansiedad intensa, abstinencia, convulsión",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/89559/FT_89559.html",
+      "cita": "Estados de ansiedad media/grave: La dosis para adultos es 2 a 10 mg vía intramuscular o vía intravenosa",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "inocua",
+    "condicion": "Solo si hay ansiedad marcada, con la dosis más baja; precaución si ya recibió morfina",
+    "porque": "No hay indicación clara. Si estuviera muy ansioso, el libro admite una sedación leve; con 10 mg EV sumás riesgo de hipotensión.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "puede ser útil la sedación leve con clonazepam",
+      "linea": 244
+    },
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "diazepam_vo",
+    "item": "Diazepam",
+    "dosis_actual": "5 mg VO",
+    "dosis_verificada": "2 a 10 mg, 2 a 4 veces al día en ansiedad",
+    "via": "VO",
+    "forma": "Comprimido",
+    "uso": "Ansiedad",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/80698/FT_80698.html",
+      "cita": "Síntomas de ansiedad: 2 a 10 mg, 2 a 4 veces al día, dependiendo de la gravedad de los síntomas.",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "inocua",
+    "condicion": "Si hay ansiedad marcada, sedación leve",
+    "porque": "El libro admite una sedación leve en el paciente ansioso. Si no lo está, no hace falta.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "puede ser útil la sedación leve con clonazepam",
+      "linea": 244
+    },
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "lorazepam_sl",
+    "item": "Lorazepam",
+    "dosis_actual": "2 mg SL",
+    "dosis_verificada": null,
+    "via": "SL",
+    "forma": null,
+    "uso": "Ansiedad aguda",
+    "fuente": null,
+    "estado": "sin_fuente",
+    "veredicto": "inocua",
+    "condicion": "Si hay ansiedad marcada, sedación leve",
+    "porque": "No hay ansiedad descripta. Una sedación leve no daña, pero no es prioridad.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "puede ser útil la sedación leve con clonazepam",
+      "linea": 244
+    },
+    "diverge": false,
+    "nota": "La ficha FDA de lorazepam inyectable solo trae IM o EV de 2 a 4 mg; no hay presentación SL en CIMA ni en DailyMed.",
+    "en_formulario": false
+  },
+  {
+    "id": "lorazepam_vo",
+    "item": "Lorazepam",
+    "dosis_actual": "1 mg VO",
+    "dosis_verificada": "1 a 3 mg por día, divididos en 2 o 3 tomas",
+    "via": "VO",
+    "forma": "Comprimido",
+    "uso": "Ansiedad",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/64972/FT_64972.html",
+      "cita": "La dosis recomendada en los estados de ansiedad es de 1 a 3 mg diarios, divididos en 2 ó 3 tomas",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "inocua",
+    "condicion": "Si hay ansiedad marcada, sedación leve",
+    "porque": "No hay ansiedad descripta; si la hubiera, una sedación leve es aceptable.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "puede ser útil la sedación leve con clonazepam",
+      "linea": 244
+    },
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "haloperidol_im",
+    "item": "Haloperidol",
+    "dosis_actual": "5 mg IM",
+    "dosis_verificada": "5 mg IM en agitación psicótica; máximo 20 mg/día",
+    "via": "IM",
+    "forma": "Intramuscular",
+    "uso": "Agitación psicomotriz",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/58345/FT_58345.html",
+      "cita": "5 mg por vía intramuscular.",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "frenar",
+    "condicion": "Siempre con infarto reciente",
+    "porque": "La ficha lo contraindica en el infarto de miocardio reciente: alarga el QT y puede dar arritmias ventriculares. No va.",
+    "fuente_veredicto": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/58345/FT_58345.html",
+      "cita": "Infarto de miocardio reciente.",
+      "linea": null
+    },
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "haloperidol_ev",
+    "item": "Haloperidol",
+    "dosis_actual": "2,5 mg EV",
+    "dosis_verificada": null,
+    "via": "EV",
+    "forma": "La ficha solo recomienda la vía IM",
+    "uso": "Agitación psicomotriz",
+    "fuente": null,
+    "estado": "sin_fuente",
+    "veredicto": "frenar",
+    "condicion": "Siempre con infarto reciente",
+    "porque": "Contraindicado en el infarto reciente; la ficha de Europa solo recomienda la vía IM y por EV exige monitoreo continuo, y la de la FDA asocia la vía EV con más QT largo y torsades.",
+    "fuente_veredicto": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/58345/FT_58345.html",
+      "cita": "Infarto de miocardio reciente.",
+      "linea": null
+    },
+    "diverge": false,
+    "fuente_veredicto_2": {
+      "doc": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b1ad2abd-a9d6-44e3-957b-36a73260f4f5",
+      "cita": "Higher than recommended doses of any formulation and intravenous administration of haloperidol injection appear to be associated with",
+      "linea": null
+    },
+    "nota": "Sin dosis EV en ninguna ficha: CIMA solo recomienda la vía IM (2 a 5 mg).",
+    "en_formulario": false
+  },
+  {
+    "id": "amoxiclav_vo",
+    "item": "Amoxicilina-clavulánico",
+    "dosis_actual": "875/125 mg VO",
+    "dosis_verificada": "875/125 mg VO cada 12 h (cada 8 h en infecciones más graves)",
+    "via": "VO",
+    "forma": "Comprimido",
+    "uso": "Infección bacteriana",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/67892/FT_67892.html",
+      "cita": "Dosis estándar (para todas las indicaciones): 875 mg/125 mg administrada dos veces al día;",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "inocua",
+    "condicion": null,
+    "porque": "No hay infección. No hace daño, pero no tiene lugar en el infarto.",
+    "fuente_veredicto": null,
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "amoxiclav_ev",
+    "item": "Amoxicilina-clavulánico",
+    "dosis_actual": "1 g/200 mg EV",
+    "dosis_verificada": "1.000 mg/200 mg EV cada 8 horas (ficha CIMA)",
+    "via": "EV",
+    "forma": null,
+    "uso": "Infección bacteriana",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/65136/FT_65136.html",
+      "cita": "Para el tratamiento de infecciones indicadas en la sección 4.1: 1.000 mg/200 mg cada 8 horas",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "inocua",
+    "condicion": null,
+    "porque": "No hay infección. No hace daño relevante, pero no tiene lugar acá.",
+    "fuente_veredicto": null,
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "ceftriaxona_1",
+    "item": "Ceftriaxona",
+    "dosis_actual": "1 g EV",
+    "dosis_verificada": "1-2 g EV una vez al día en adultos",
+    "via": "EV",
+    "forma": "EV o IM",
+    "uso": "Neumonía y otras infecciones",
+    "fuente": {
+      "doc": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+      "cita": "The usual adult daily dose is 1 to 2 grams given once a day",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "inocua",
+    "condicion": null,
+    "porque": "No hay infección. No hace daño, pero no corresponde.",
+    "fuente_veredicto": null,
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "ceftriaxona_2",
+    "item": "Ceftriaxona",
+    "dosis_actual": "2 g EV",
+    "dosis_verificada": "1-2 g EV una vez al día en adultos",
+    "via": "EV",
+    "forma": "EV o IM",
+    "uso": "Neumonía y otras infecciones",
+    "fuente": {
+      "doc": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+      "cita": "The usual adult daily dose is 1 to 2 grams given once a day",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "inocua",
+    "condicion": null,
+    "porque": "No hay infección. No hace daño, pero no corresponde.",
+    "fuente_veredicto": null,
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "sf_500",
+    "item": "Solución fisiológica",
+    "dosis_actual": "500 mL EV en 30 min",
+    "dosis_verificada": null,
+    "via": "EV",
+    "forma": null,
+    "uso": "Reposición de volumen; en el infarto de VD con hipotensión",
+    "fuente": null,
+    "estado": "sin_fuente",
+    "veredicto": "inocua",
+    "condicion": "Se justifica con infarto de VD e hipotensión (300-600 mL en 10-15 min) o hipovolemia",
+    "porque": "No hay hipotensión ni VD. Un bolo sin necesidad puede congestionar un corazón que acaba de infartarse.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap06-infarto-ventriculo-derecho.md",
+      "cita": "sobrecarga de volumen inicial de 300-600 ml de solución fisiológica en un período de 10 a 15 minutos",
+      "linea": 110
+    },
+    "diverge": false,
+    "nota": "Degradada a sin_fuente por el script: la cita no muestra la dosis o la via de esta presentacion (numero 500ml ausente).",
+    "en_formulario": false
+  },
+  {
+    "id": "sf_1000",
+    "item": "Solución fisiológica",
+    "dosis_actual": "1.000 mL EV en 8 h",
+    "dosis_verificada": null,
+    "via": "EV",
+    "forma": null,
+    "uso": "Mantener la vía y reposición",
+    "fuente": null,
+    "estado": "sin_fuente",
+    "veredicto": "inocua",
+    "condicion": "Mantener la vía permeable alcanza; el volumen alto no hace falta",
+    "porque": "Una vía permeable es parte del tratamiento. 1.000 mL en 8 horas sobra y suma volumen sin necesidad.",
+    "fuente_veredicto": null,
+    "diverge": false,
+    "nota": "Degradada a sin_fuente por el script: la cita no muestra la dosis o la via de esta presentacion (numero 1000ml ausente).",
+    "en_formulario": false
+  },
+  {
+    "id": "sf_vd",
+    "item": "Solución fisiológica",
+    "dosis_actual": "300 a 600 mL EV en 10 a 15 min",
+    "dosis_verificada": "300-600 mL de solución fisiológica EV en 10 a 15 minutos, solo en el infarto de VD con hipotensión",
+    "via": "EV",
+    "forma": "Sobrecarga de volumen inicial",
+    "uso": "Infarto de ventrículo derecho con compromiso hemodinámico",
+    "fuente": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap06-infarto-ventriculo-derecho.md",
+      "cita": "sobrecarga de volumen inicial de 300-600 ml de solución fisiológica en un período de 10 a 15 minutos",
+      "linea": 110
+    },
+    "estado": "ok",
+    "veredicto": "inocua",
+    "condicion": "Se indica si hay infarto de VD con hipotensión; acá V4R no tiene supra y la TA es 150/90",
+    "porque": "Es el tratamiento del infarto de ventrículo derecho con hipotensión. Sin VD y con TA de 150/90 no hace falta.",
+    "fuente_veredicto": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap06-infarto-ventriculo-derecho.md",
+      "cita": "sobrecarga de volumen inicial de 300-600 ml de solución fisiológica en un período de 10 a 15 minutos",
+      "linea": 110
+    },
+    "diverge": false,
+    "nota": "Id nuevo, no está en el formulario.",
+    "en_formulario": true
+  },
+  {
+    "id": "ringer_500",
+    "item": "Ringer lactato",
+    "dosis_actual": "500 mL EV",
+    "dosis_verificada": "500 a 3000 mL por día EV (ficha CIMA); la velocidad se ajusta a la clínica, la ficha no da \"en 30 min\"",
+    "via": "EV",
+    "forma": null,
+    "uso": "Reposición de volumen",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/67843/FT_67843.html",
+      "cita": "Dosis diaria recomendada: adultos:500-3000 ml/día",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "inocua",
+    "condicion": "Sin hipotensión ni hipovolemia no hace falta",
+    "porque": "No hay hipotensión ni deshidratación. No hace daño relevante, pero sobra.",
+    "fuente_veredicto": null,
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "ringer_1000",
+    "item": "Ringer lactato",
+    "dosis_actual": "1.000 mL EV",
+    "dosis_verificada": "500 a 3000 mL por día EV (ficha CIMA); la velocidad se ajusta a la clínica, la ficha no da \"en 8 h\"",
+    "via": "EV",
+    "forma": null,
+    "uso": "Reposición de volumen",
+    "fuente": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/67843/FT_67843.html",
+      "cita": "Dosis diaria recomendada: adultos:500-3000 ml/día",
+      "linea": null
+    },
+    "estado": "ok",
+    "veredicto": "inocua",
+    "condicion": "Sin hipotensión ni hipovolemia no hace falta",
+    "porque": "Volumen innecesario en un infarto sin hipotensión. No es peligroso en una dosis.",
+    "fuente_veredicto": null,
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "dextrosa_250",
+    "item": "Dextrosa al 10%",
+    "dosis_actual": "250 mL EV",
+    "dosis_verificada": null,
+    "via": "EV",
+    "forma": null,
+    "uso": "Hipoglucemia",
+    "fuente": null,
+    "estado": "sin_fuente",
+    "veredicto": "frenar",
+    "condicion": "Siempre con glucemia alta (238 mg/dl)",
+    "porque": "La glucemia ya es 238: una carga de glucosa la sube más y la ficha la contraindica en la hiperglucemia.",
+    "fuente_veredicto": {
+      "doc": "https://cima.aemps.es/cima/dochtml/ft/67796/FT_67796.html",
+      "cita": "Hiperglucemia.",
+      "linea": null
+    },
+    "diverge": false,
+    "nota": "La ficha CIMA da dosis máxima por peso (20 mL/kg/día), no el volumen de 250 mL. Degradada a sin_fuente por el script: la cita no muestra la dosis o la via de esta presentacion (numero 250ml ausente).",
+    "en_formulario": false
+  },
+  {
+    "id": "insulina_sc",
+    "item": "Insulina corriente",
+    "dosis_actual": "10 UI SC",
+    "dosis_verificada": null,
+    "via": "SC",
+    "forma": null,
+    "uso": "Hiperglucemia",
+    "fuente": null,
+    "estado": "sin_fuente",
+    "veredicto": "inocua",
+    "condicion": "Solo si la glucemia sigue alta; dosis baja de corrección y control de glucemia",
+    "porque": "Con 238 no hace falta correr: 10 UI es mucho para un diabético que no usa nada hace un mes. Si corregís, hacelo con poco y controlá.",
+    "fuente_veredicto": null,
+    "diverge": false,
+    "nota": "La ficha FDA no da una dosis fija de 10 UI (dosis individualizada). Sin dosis fija en la ficha.",
+    "en_formulario": false
+  },
+  {
+    "id": "insulina_ev",
+    "item": "Insulina corriente",
+    "dosis_actual": "0,1 UI/kg EV",
+    "dosis_verificada": null,
+    "via": "EV",
+    "forma": null,
+    "uso": "Cetoacidosis diabética",
+    "fuente": null,
+    "estado": "sin_fuente",
+    "veredicto": "frenar",
+    "condicion": "Salvo cetoacidosis o hiperglucemia grave, con infusión y controles",
+    "porque": "La ficha de la FDA solo prevé la insulina EV en infusión diluida (0,1 a 1 UI/mL) y bajo supervisión médica; un bolo de 0,1 UI/kg no figura.",
+    "fuente_veredicto": {
+      "doc": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b519bd83-038c-4ec5-a231-a51ec5cc291f",
+      "cita": "Intravenous infusion: administer intravenously ONLY under medical supervision at concentrations from 0.1 unit/mL to 1 unit/mL",
+      "linea": null
+    },
+    "diverge": false,
+    "nota": "Sin fuente para la dosis de 0,1 UI/kg EV; el veredicto frenar es juicio clínico apoyado solo en que la ficha limita la vía EV a la infusión diluida.",
+    "en_formulario": false
+  },
+  {
+    "id": "via_colocar",
+    "item": "Vía periférica",
+    "dosis_actual": "colocar",
+    "dosis_verificada": null,
+    "via": "EV",
+    "forma": "Vía permeable desde el ingreso",
+    "uso": "Administrar la medicación del infarto",
+    "fuente": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "A su ingreso se colocará una vía periférica o central que",
+      "linea": 12
+    },
+    "estado": "sin_dosis",
+    "veredicto": "va",
+    "condicion": null,
+    "porque": "Una vía permeable desde el ingreso es parte del tratamiento. El calibre no figura en las fuentes; 18 G sirve para volumen y fármacos.",
+    "fuente_veredicto": null,
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "via_20",
+    "item": "Vía periférica",
+    "dosis_actual": "20 G",
+    "dosis_verificada": null,
+    "via": "EV",
+    "forma": "Vía permeable desde el ingreso",
+    "uso": "Administrar la medicación del infarto",
+    "fuente": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "A su ingreso se colocará una vía periférica o central que",
+      "linea": 12
+    },
+    "estado": "sin_fuente",
+    "veredicto": "va",
+    "condicion": null,
+    "porque": "La vía es obligatoria; el calibre no figura en las fuentes. Con 20 G alcanza para la medicación, aunque es menos cómoda si hay que pasar volumen.",
+    "fuente_veredicto": null,
+    "diverge": false,
+    "en_formulario": false
+  },
+  {
+    "id": "monitor_continuo",
+    "item": "Monitor cardíaco",
+    "dosis_actual": "continuo",
+    "dosis_verificada": "Monitoreo continuo del ritmo, con desfibrilador cerca",
+    "via": "Superficial",
+    "forma": "Tres electrodos, monitor conectado a una consola central",
+    "uso": "Detectar arritmias ventriculares, la causa más común de muerte en las primeras horas",
+    "fuente": {
+      "doc": "materiais/5 ano/med interna/fontes/libros-rey/t07-cardiologia-iam-arritmias/3-agudo-cap03-tratamiento-infarto-agudo-miocardio.md",
+      "cita": "Se conectarán los tres electrodos para efectuar el monitoreo continuo del ritmo",
+      "linea": 14
+    },
+    "estado": "sin_dosis",
+    "veredicto": "va",
+    "condicion": null,
+    "porque": "Es lo primero: la arritmia ventricular es la causa más común de muerte en las primeras horas del infarto.",
+    "fuente_veredicto": null,
+    "diverge": false,
+    "en_formulario": true
+  },
+  {
+    "id": "sonda_colocar",
+    "item": "Sonda vesical",
+    "dosis_actual": "colocar",
+    "dosis_verificada": null,
+    "via": "Vesical",
+    "forma": null,
+    "uso": "Control de diuresis en el paciente grave",
+    "fuente": null,
+    "estado": "sin_dosis",
+    "veredicto": "inocua",
+    "condicion": "No hace falta en un paciente estable, sin shock ni insuficiencia cardíaca",
+    "porque": "Está estable, así que no hace falta. No es peligrosa, pero es un gesto que no ayuda a reperfundir.",
+    "fuente_veredicto": null,
+    "diverge": false,
+    "en_formulario": true
+  }
+]
