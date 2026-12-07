@@ -415,6 +415,9 @@
           "cita": "prueba"
         }
       }
+    },
+    "destinos": {
+      "inventado": "bien"
     }
   },
   "sospechas": {
