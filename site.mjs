@@ -13,7 +13,7 @@ const roda = (script, env) => execFileSync(process.execPath, [path.join(R, scrip
 
 rmSync(S, { recursive: true, force: true });
 mkdirSync(S);
-roda('v3/build.mjs', { PROTO: path.relative(path.join(R, 'v3'), path.join(S, 'index.html')), CASO: '' });
+roda('v3/build.mjs', { PROTO: path.relative(path.join(R, 'v3'), path.join(S, 'index.html')), CASO: '', PEDIDO: '1' });
 roda('casos/ficha-curta-html.mjs', { GUARDIA_JOGO: 'index.html', FICHA_SAIDA: path.join(S, 'pedido.html') });
 cpSync(path.join(R, 'estaticos'), S, { recursive: true });
 for (const f of ['aspecto.js', 'gestos.js']) copyFileSync(path.join(R, 'visual', 'cine', f), path.join(S, f));

@@ -24,7 +24,9 @@ const html = read('src/page.html')
   .replace('/*@css*/', () => `${read('src/scene.css')}\n${read('src/style.css')}`)
   .replace('/*@caso*/', () => caso)
   .replace('/*@casos*/', () => repo)
-  .replace('/*@js*/', () => fuentes(js));
+  .replace('/*@js*/', () => fuentes(js))
+  // the request page only exists next to the game on the site (site.mjs sets PEDIDO)
+  .replace(/<a href="pedido\.html"[^>]*>[^<]*<\/a>/, (a) => (process.env.PEDIDO ? a : ''));
 for (const u of html.matchAll(/https?:\/\/[^"'\s)]+/g)) if (!/^https:\/\/fonts\.(googleapis|gstatic)\.com|^http:\/\/www\.w3\.org\/2000\/svg/.test(u[0])) throw new Error(`external URL in build: ${u[0]}`);
 writeFileSync(path.join(dir, process.env.PROTO || 'prototipo.html'), process.env.ABRE ? html.replace('<html lang="es">', `<html lang="es" data-abre="${process.env.ABRE}">`) : html);
 console.log('ok', (html.length / 1024).toFixed(0), 'KB,', 1 + outros.length, 'caso(s)');
