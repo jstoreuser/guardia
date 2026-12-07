@@ -4,12 +4,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { armaCaso } from '../casos/arma.mjs';
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const src = readFileSync(path.join(dir, 'src/engine.js'), 'utf8');
 const createEngine = new Function(`${src}\nreturn createEngine;`)();
-const html = readFileSync(path.join(dir, 'prototipo.html'), 'utf8');
-const raw = html.match(/<script type="application\/json" id="caso">([\s\S]*?)<\/script>/)[1];
+const raw = JSON.stringify(armaCaso('ruben'));
 const nuevo = () => { const G = createEngine(JSON.parse(raw)); G.run('inicio'); G.run('a_camilla'); return G; };
 const conEcg = () => { const G = nuevo(); G.firmar(['ecg']); while (!G.has('ecg')) G.wait(); G.notePaper(G.s.papers.find((p) => p.id === 'ecg')); return G; };
 const at = (G, id) => G.s.orden.find((o) => o.pres === id);

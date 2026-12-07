@@ -1,15 +1,16 @@
-// What the player types, understood by the game itself (without any AI). Run from the repo root, after the build:
+// What the player types, understood by the game itself (without any AI). Run from the repo root:
 //   node --test .agent/guardia/v2/pregunta.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { armaCaso } from '../casos/arma.mjs';
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const src = readFileSync(path.join(dir, 'src/engine.js'), 'utf8');
 const createEngine = new Function(`${src}\nreturn createEngine;`)();
-const raw = readFileSync(path.join(dir, 'prototipo.html'), 'utf8').match(/<script type="application\/json" id="caso">([\s\S]*?)<\/script>/)[1];
+const raw = JSON.stringify(armaCaso('ruben'));
 const nuevo = () => createEngine(JSON.parse(raw));
 
 // Wordings that are in no list: written as a student would type them, in voseo, in usted, without accents, with typos.
