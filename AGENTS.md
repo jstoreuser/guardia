@@ -26,4 +26,4 @@ Este repositório é o jogo Guardia acompañada e os seus casos clínicos. O tra
 
 ## Mudanças no jogo
 
-Rode os testes de Node (`node --test casos/*.test.mjs v2/engine.test.mjs v2/pregunta.test.mjs`). Os testes de navegador ficam em `v3/*.mjs` e precisam de Playwright com o Edge; `bash v3/todo.sh` roda todos.
+Rode os testes de Node (`node --test casos/*.test.mjs v2/engine.test.mjs v2/pregunta.test.mjs`). Os testes de navegador ficam em `v3/*.mjs` e precisam de Playwright com o Edge (`cd v3 && npm ci`); `bash v3/todo.sh` roda todos. Um personagem novo no elenco (`visual/cine/elenco.js`) precisa do seu `modelos/<id>.glb`; `casos/elenco.test.mjs` cobra.

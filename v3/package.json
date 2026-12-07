@@ -1,0 +1,9 @@
+{
+  "name": "guardia-v3-checks",
+  "private": true,
+  "description": "Browser checks of the game (bash todo.sh, node ao-vivo.mjs). They drive Microsoft Edge through Playwright.",
+  "type": "module",
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

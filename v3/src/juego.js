@@ -890,7 +890,7 @@ function renderMenu() {
     <p>Ir direto para</p>${ESCENAS.slice(1).map(([id, t]) => `<button type="button" data-escena="${id}">${t}</button>`).join('')}
     <p>Visual</p>${[['pixel', 'Pixel'], ['3d', '3D']].map(([id, t]) => `<button type="button" data-visual="${id}" aria-pressed="${VISUAL.actual === id}">${t}</button>`).join('')}
     <p>Voz</p>${SND.STYLE_IDS.map((id) => `<button type="button" data-voz="${id}" aria-pressed="${SND.style === id}">${VOZES[id] || id}</button>`).join('')}
-    ${FICHERO.fichas.length ? `<p>Arquivo</p><button type="button" id="vaciaFichas">Apagar as fichas (${FICHERO.fichas.length})</button>` : ''}<p>Outras telas</p><a href="pedido.html" target="_blank" rel="noopener">Pedir ou conferir um caso</a><button type="button" data-elenco="1">Personagens</button><a href="organograma.html">Organograma do caso</a><a href="v2.html">Versão anterior</a>`;
+    ${FICHERO.fichas.length ? `<p>Arquivo</p><button type="button" id="vaciaFichas">Apagar as fichas (${FICHERO.fichas.length})</button>` : ''}<p>Outras telas</p><a href="pedido.html" target="_blank" rel="noopener">Pedir ou conferir um caso</a><button type="button" data-elenco="1">Personagens</button>`;
 }
 $('menuIn').addEventListener('click', (e) => {
   const t = e.target.closest('[data-caso],[data-tira],#casoArquivo');

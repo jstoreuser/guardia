@@ -20,7 +20,6 @@ casos/
   ficha-ruben.md          o Rubén como ficha (gerada: node casos/ficha.mjs para-ficha ruben ficha-ruben.md)
   FICHA-CURTA.md          o pedido do dono: o essencial, em português
   ficha-curta-html.mjs    FICHA-CURTA.md -> FICHA-CURTA.html, o mesmo pedido como página (opções de marcar, vários casos guardados no navegador, API para agentes de IA, e a conferência de um caso completo); escreve também PROMPT-GPT.md e PROMPT-CASO.md
-  ficha-curta-docx.py     FICHA-CURTA.md -> FICHA-CURTA.docx
   PARA-IA.md              como o Claude (ou outra IA) completa a ficha
   ficha.mjs               ficha ⇄ caso, nos dois sentidos
   arma.mjs                armaCaso(id) → o objeto CASO do jogo (com o padrão comum por baixo)

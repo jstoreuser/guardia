@@ -58,7 +58,7 @@ for (const q of perguntas) {
 const ESQUEMA = {
   formulario: 'Pedido de caso clínico para o jogo Guardia',
   repo: 'https://github.com/jstoreuser/guardia/tree/main/casos/novos',
-  jogo: process.env.GUARDIA_JOGO || 'https://claude.ai/artifact/8kKcCeuVmSiYtudbDSTi8G', // the site (site.mjs) links its own copy
+  jogo: process.env.GUARDIA_JOGO || 'https://jstoreuser.github.io/guardia/', // the site (site.mjs) links its own copy
   instrucoes: 'Preencha só com o que a pessoa disse ou decidiu. O que ela não disse fica em branco: é completado depois a partir dos apuntes e dos livros de referência. Não invente dados clínicos.',
   geral: [{ nome: 'quem', tipo: 'linha', rotulo: 'Quem preenche' }],
   perguntas,

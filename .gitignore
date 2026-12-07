@@ -8,20 +8,45 @@
 !/CLAUDE.md
 !/site.mjs
 !/estaticos/
+!/modelos/
 !/casos/
 !/v2/
 !/v3/
 !/visual/
 
+# v2: only the engine the game runs on, and its tests
 /v2/*
 !/v2/src/
 !/v2/*.test.mjs
-!/v2/ruben.*.json
+/v2/src/*
+!/v2/src/engine.js
+!/v2/src/ia.js
+!/v2/src/audio.js
 
-/v3/node_modules/
-/v3/out/
-/v3/*.html
-/v3/*.png
+# v3: the game, its build, the generators and the checks todo.sh runs
+/v3/*
+!/v3/src/
+!/v3/build.mjs
+!/v3/todo.sh
+!/v3/ao-vivo.mjs
+!/v3/anim.mjs
+!/v3/medidas.mjs
+!/v3/estado.mjs
+!/v3/evolucion.mjs
+!/v3/elenco-test.mjs
+!/v3/libro-mostrador.mjs
+!/v3/parcial.mjs
+!/v3/flow2.mjs
+!/v3/arquivo.mjs
+!/v3/repo.mjs
+!/v3/senal.mjs
+!/v3/ficha.mjs
+!/v3/libro.mjs
+!/v3/flow.mjs
+!/v3/pregunta.mjs
+!/v3/caso2.mjs
+!/v3/package.json
+!/v3/package-lock.json
 
 /visual/*
 !/visual/cine/
@@ -31,6 +56,8 @@
 !/visual/cine/elenco.js
 
 /casos/FICHA-CURTA.docx
+/casos/ficha-curta-docx.py
+/casos/migra-ruben.mjs
 _site/
 node_modules/
 *.bak

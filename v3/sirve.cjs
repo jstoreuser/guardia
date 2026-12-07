@@ -1,3 +1,0 @@
-// Serves out/pub (the published files) on 127.0.0.1:3888 while a test runs: node sirve.cjs
-const http = require('http'), fs = require('fs'), path = require('path'), pub = path.resolve(__dirname, 'out/pub');
-http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0].split('#')[0]), f = path.join(pub, u === '/' ? 'index.html' : u); if (!f.startsWith(pub) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json' }[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(3888, '127.0.0.1');

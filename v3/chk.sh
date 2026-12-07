@@ -1,1 +1,0 @@
-node build.mjs && node -e "const fs=require('fs');const h=fs.readFileSync('prototipo.html','utf8');fs.writeFileSync('out/b.js',h.match(/<script>\n'use strict';([\s\S]*?)<\/script>/)[1])" && node --check out/b.js 2>&1 | head -5
