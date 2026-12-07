@@ -47,6 +47,7 @@
 !/v3/caso2.mjs
 !/v3/package.json
 !/v3/package-lock.json
+!/v3/fixtures/
 
 /visual/*
 !/visual/cine/

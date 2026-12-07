@@ -33,3 +33,24 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v4
+  # the published site, from the outside: the game, the request page and every character's model
+  confere-no-ar:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: v3/package-lock.json
+      - name: Playwright e o Edge
+        working-directory: v3
+        run: |
+          npm ci
+          npx playwright install --with-deps msedge
+      - name: Confere o site publicado
+        working-directory: v3
+        run: |
+          mkdir -p out
+          node ao-vivo.mjs

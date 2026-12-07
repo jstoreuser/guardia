@@ -1,0 +1,38 @@
+# The game in a real browser (Microsoft Edge through Playwright), on every pull request and on main: bash v3/todo.sh.
+# Public repository: GitHub-hosted runners cost nothing here, so the whole suite runs every time.
+name: navegador
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: navegador-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  todo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: v3/package-lock.json
+      - name: Playwright e o Edge
+        working-directory: v3
+        run: |
+          npm ci
+          npx playwright install --with-deps msedge
+      - name: Todas as checagens de navegador
+        run: bash v3/todo.sh
+      - name: Fotos das telas, se algo falhou
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: telas
+          path: v3/out/*.png
+          retention-days: 7
