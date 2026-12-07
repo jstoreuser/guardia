@@ -22,7 +22,7 @@ ok(await page.evaluate(() => [...document.querySelectorAll('[data-cara]')].filte
 for (const k of await page.$$eval('[data-cara]', (l) => l.map((x) => x.dataset.cara))) { await page.click(`[data-cara="${k}"]`); await page.waitForTimeout(150); ok(await page.evaluate((v) => RBV === v && localStorage.getItem(`guardia-cara:${CASO.id}`) === v, k), `choose ${k}`); }
 for (const k of await page.$$eval('#elencoClips [data-clip]', (l) => l.map((x) => x.dataset.clip))) { await page.click(`#elencoClips [data-clip="${k}"]`); await page.waitForTimeout(220); }
 ok(!errs.length, `clips of the game play ${errs}`);
-await page.setInputFiles('#elencoSuelta input', path.join(dir, '../../anim-dl/UAL1_Standard.glb'));
+await page.setInputFiles('#elencoSuelta input', path.join(dir, 'fixtures/UAL1_Standard.glb'));
 await page.waitForTimeout(1500);
 ok((await page.$$('.elenco__propios button')).length === 43, 'the free pack brings 43 clips');
 await page.click('[data-huesos]');

@@ -24,3 +24,6 @@ SOFTWARE.
 ----
 
 three.js: MIT, Copyright 2010-2024 three.js authors
+
+---
+v3/fixtures/UAL1_Standard.glb (test file only, not served by the site): Universal Animation Library by Quaternius, CC0 1.0 Universal (public domain). See v3/fixtures/UAL1-License.txt.
